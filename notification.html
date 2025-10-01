@@ -1,0 +1,640 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Mute Notifications - Tech Sathi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+      * {
+        font-family: 'Poppins', Arial, sans-serif;
+      }
+
+      .hero-bg {
+        background: #A0D9E3;
+        position: relative;
+      }
+
+      .warm-bg {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
+      }
+
+      .warm-card {
+        background: white;
+        border-radius: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+      }
+
+      .warm-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      }
+
+      .large-button {
+        min-height: 4rem;
+        min-width: 8rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 1rem;
+      }
+
+      .extra-large-text {
+        font-size: 1.125rem;
+        line-height: 1.75;
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #3b82f6;
+        border-radius: 4px;
+      }
+      
+      /* Fixed buttons positioned at top-right like Screenshot.html */
+      .fixed-buttons {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        z-index: 9999;
+      }
+
+      .senior-mode {
+        font-size: 1.25rem !important;
+      }
+      .senior-mode h1 { font-size: 2.5rem !important; }
+      .senior-mode h2 { font-size: 2rem !important; }
+      .senior-mode h3 { font-size: 1.75rem !important; }
+      .senior-mode p { font-size: 1.5rem !important; }
+      .senior-mode button { font-size: 1.25rem !important; }
+      
+      .step-number {
+        width: 3rem;
+        height: 3rem;
+      }
+      
+      .step-text {
+        flex: 1;
+      }
+      
+      .step-image-container {
+        flex: 1;
+      }
+      
+      .step-image {
+        width: 100%;
+        height: auto;
+        border-radius: 1rem;
+        margin-top: 1rem;
+      }
+
+      .step-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      @media (min-width: 768px) {
+        .step-content {
+          flex-direction: row;
+          text-align: left;
+          gap: 2rem;
+        }
+        .step-image {
+          margin-top: 0;
+        }
+      }
+
+      /* Animations */
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-in {
+        animation: fadeInDown 0.6s ease-out forwards;
+      }
+
+      /* Galaxy Orb */
+      .galaxy-orb {
+        position: fixed;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        background: radial-gradient(
+          circle at 40% 40%,
+          rgba(100, 200, 255, 0.5),
+          rgba(150, 100, 255, 0.4) 40%,
+          rgba(255, 100, 200, 0.3) 70%,
+          transparent 90%
+        );
+        filter: blur(6px);
+        animation: pulse-orb 4s ease-in-out infinite;
+        opacity: 0.4;
+      }
+      @keyframes pulse-orb {
+        0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.7; }
+        50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.9; }
+      }
+
+      /* Sparkles */
+      .sparkle {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translate(0, 0) rotate(0deg); }
+        25% { transform: translate(50px, -30px) rotate(90deg); }
+        50% { transform: translate(0, -60px) rotate(180deg); }
+        75% { transform: translate(-50px, -30px) rotate(270deg); }
+      }
+
+      .progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0%;
+        height: 4px;
+        background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+        z-index: 1000;
+        transition: width 0.3s ease;
+      }
+    </style>
+</head>
+<body class="warm-bg min-h-screen">
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Galaxy Orb Element -->
+    <div id="following-orb" class="galaxy-orb"></div>
+
+    <!-- Fixed Buttons -->
+    <div class="fixed-buttons">
+        <button id="toggle-senior-mode" 
+                class="large-button text-white rounded-full shadow-lg transition-all duration-300" 
+                style="background-color: #0aff99;"
+                title="Toggle Senior Mode"
+                aria-label="Toggle Senior Mode">
+            <i class="fas fa-universal-access text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header class="hero-bg text-white shadow-lg relative z-10 overflow-hidden">
+      <div class="container mx-auto px-6 py-6">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
+              <i class="fas fa-heart text-xl text-white"></i>
+            </div>
+            <div>
+              <h1 class="text-2xl" style="color: #de3163; font-family: 'Pacifico', cursive;" data-en="Tech Sathi" data-hi="टेक साथी" data-mr="टेक साथी">Tech Sathi</h1>
+              <p class="text-sm" style="color: #1D3557;" data-en="Easy Tech for Everyone" data-hi="सबके लिए आसान तकनीक" data-mr="सर्वांसाठी सोपे तंत्रज्ञान">Easy Tech for Everyone</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="flex items-center space-x-4">
+          <button onclick="window.history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
+            <i class="fas fa-arrow-left text-xl"></i>
+          </button>
+          <div>
+            <h2 class="text-3xl font-bold" style="color: #1e3a8a;" 
+                data-en="How to Mute App Notifications"
+                data-hi="ऐप नोटिफिकेशन कैसे म्यूट करें"
+                data-mr="अॅप सूचना कशा म्यूट करायच्या">
+              How to Mute App Notifications
+            </h2>
+            <p class="extra-large-text" style="color: #1D3557;" 
+               data-en="Stop unwanted alerts and enjoy peace"
+               data-hi="अनचाहे अलर्ट बंद करें और शांति का आनंद लें"
+               data-mr="अवांछित सूचना थांबवा आणि शांतीचा आनंद घ्या">
+              Stop unwanted alerts and enjoy peace
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Background Icons -->
+      <div class="absolute top-10 left-10 text-6xl" style="color: rgba(255, 107, 0, 0.3);">
+        <i class="fas fa-bell-slash"></i>
+      </div>
+      <div class="absolute bottom-10 right-10 text-6xl" style="color: rgba(30, 58, 138, 0.3);">
+        <i class="fas fa-mobile-screen"></i>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-4 py-8 md:px-6 md:py-12 max-w-6xl mx-auto">
+
+        <!-- Intro Section -->
+        <section class="mb-8 md:mb-12">
+            <div class="warm-card p-6 md:p-8 animate-in">
+                <div class="text-center mb-6 md:mb-8">
+                    <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-red-500 to-pink-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-bell-slash text-2xl md:text-3xl text-white"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4"
+                        data-en="Control Your Notifications"
+                        data-hi="अपनी नोटिफिकेशन को नियंत्रित करें"
+                        data-mr="तुमच्या सूचना नियंत्रित करा">
+                        Control Your Notifications
+                    </h2>
+                    <p class="extra-large-text max-w-4xl mx-auto text-gray-600 mb-6"
+                       data-en="Too many notifications can be distracting and annoying. Learn how to silence specific apps so you only get alerts that matter to you. This will help you stay focused and reduce interruptions."
+                       data-hi="बहुत सारी नोटिफिकेशन विचलित करने वाली और परेशान करने वाली हो सकती हैं। विशिष्ट ऐप्स को चुप कराना सीखें ताकि आपको केवल वे अलर्ट मिलें जो आपके लिए महत्वपूर्ण हैं। यह आपको केंद्रित रहने और व्यवधानों को कम करने में मदद करेगा।"
+                       data-mr="बरेच सूचना विचलित करणाऱ्या आणि त्रासदायक असू शकतात. विशिष्ट अॅप्स कसे मूक करायचे ते शिका जेणेकरून तुम्हाला फक्त तुमच्यासाठी महत्त्वाच्या सूचना मिळतील. हे तुम्हाला केंद्रित राहण्यास आणि व्यत्यय कमी करण्यास मदत करेल.">
+                        Too many notifications can be distracting and annoying. Learn how to silence specific apps so you only get alerts that matter to you. This will help you stay focused and reduce interruptions.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Steps Section -->
+        <section class="mb-12 md:mb-16">
+            <h2 class="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-center text-gray-900"
+                data-en="Easy Steps to Mute App Notifications"
+                data-hi="ऐप नोटिफिकेशन म्यूट करने के आसान चरण"
+                data-mr="अॅप सूचना म्यूट करण्याच्या सोप्या पायऱ्या">
+                Easy Steps to Mute App Notifications
+            </h2>
+            
+            <div class="space-y-4 md:space-y-6">
+                
+                <!-- Step 1 -->
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">1</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Open Settings"
+                                    data-hi="सेटिंग्स खोलें"
+                                    data-mr="सेटिंग्ज उघडा">
+                                    Open Settings
+                                </h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4"
+                               data-en="Find and tap the Settings app on your phone. It usually has a gear icon and can be found on your home screen or in the app drawer. This is where you control all your phone's features."
+                               data-hi="अपने फोन पर सेटिंग्स ऐप खोजें और टैप करें। इसमें आमतौर पर गियर आइकन होता है और यह आपकी होम स्क्रीन या ऐप ड्रॉअर में मिल सकता है। यहीं से आप अपने फोन की सभी सुविधाओं को नियंत्रित करते हैं।"
+                               data-mr="तुमच्या फोनवर सेटिंग्ज अॅप शोधा आणि टॅप करा. यात सामान्यतः गियर आयकॉन असतो आणि तुमच्या होम स्क्रीनवर किंवा अॅप ड्रॉवरमध्ये आढळू शकतो. येथेच तुम्ही तुमच्या फोनच्या सर्व वैशिष्ट्यांवर नियंत्रण ठेवता.">
+                                Find and tap the Settings app on your phone. It usually has a gear icon and can be found on your home screen or in the app drawer. This is where you control all your phone's features.
+                            </p>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/notification1.jpg" alt="Step 1" class="step-image">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">2</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Go to Notifications"
+                                    data-hi="नोटिफिकेशन पर जाएं"
+                                    data-mr="सूचनांवर जा">
+                                    Go to Notifications
+                                </h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4"
+                               data-en="In Settings, scroll down and look for 'Notifications' or 'Apps & notifications'. The exact name may vary depending on your phone model. Tap on it to see notification settings for all your apps."
+                               data-hi="सेटिंग्स में, नीचे स्क्रॉल करें और 'नोटिफिकेशन' या 'ऐप्स और नोटिफिकेशन' देखें। सटीक नाम आपके फोन मॉडल के आधार पर भिन्न हो सकता है। अपने सभी ऐप्स के लिए नोटिफिकेशन सेटिंग्स देखने के लिए इस पर टैप करें।"
+                               data-mr="सेटिंग्जमध्ये, खाली स्क्रोल करा आणि 'सूचना' किंवा 'अॅप्स आणि सूचना' शोधा. तुमच्या फोन मॉडेलनुसार नेमके नाव भिन्न असू शकते. तुमच्या सर्व अॅप्ससाठी सूचना सेटिंग्ज पाहण्यासाठी त्यावर टॅप करा.">
+                                In Settings, scroll down and look for 'Notifications' or 'Apps & notifications'. The exact name may vary depending on your phone model. Tap on it to see notification settings for all your apps.
+                            </p>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/notification2.jpg" alt="Step 2" class="step-image">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">3</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Find Your App"
+                                    data-hi="अपना ऐप खोजें"
+                                    data-mr="तुमचा अॅप शोधा">
+                                    Find Your App
+                                </h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4"
+                               data-en="You'll see a list of all installed apps on your phone. Scroll through the list to find the app that's sending too many notifications. You can also use the search bar at the top to quickly find it by typing the app name."
+                               data-hi="आपको अपने फोन पर इंस्टॉल किए गए सभी ऐप्स की सूची दिखाई देगी। उस ऐप को खोजने के लिए सूची में स्क्रॉल करें जो बहुत सारी नोटिफिकेशन भेज रहा है। आप ऐप का नाम टाइप करके इसे जल्दी से खोजने के लिए शीर्ष पर खोज बार का भी उपयोग कर सकते हैं।"
+                               data-mr="तुम्हाला तुमच्या फोनवर इंस्टॉल केलेल्या सर्व अॅप्सची यादी दिसेल. बऱ्याच सूचना पाठवणारे अॅप शोधण्यासाठी यादीमधून स्क्रोल करा. अॅपचे नाव टाइप करून ते त्वरीत शोधण्यासाठी तुम्ही वरच्या शोध पट्टीचा वापर देखील करू शकता.">
+                                You'll see a list of all installed apps on your phone. Scroll through the list to find the app that's sending too many notifications. You can also use the search bar at the top to quickly find it by typing the app name.
+                            </p>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/notification3.jpg" alt="Step 3" class="step-image">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">4</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Open App Notifications"
+                                    data-hi="ऐप नोटिफिकेशन खोलें"
+                                    data-mr="अॅप सूचना उघडा">
+                                    Open App Notifications
+                                </h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4"
+                               data-en="Once you've found the app, tap on it. Then look for and tap on 'Notifications'. This will show you all the notification options available for this specific app."
+                               data-hi="एक बार जब आप ऐप ढूंढ लें, तो उस पर टैप करें। फिर 'नोटिफिकेशन' देखें और उस पर टैप करें। यह आपको इस विशिष्ट ऐप के लिए उपलब्ध सभी नोटिफिकेशन विकल्प दिखाएगा।"
+                               data-mr="एकदा तुम्ही अॅप शोधला की, त्यावर टॅप करा. नंतर 'सूचना' शोधा आणि त्यावर टॅप करा. हे तुम्हाला या विशिष्ट अॅपसाठी उपलब्ध सर्व सूचना पर्याय दाखवेल.">
+                                Once you've found the app, tap on it. Then look for and tap on 'Notifications'. This will show you all the notification options available for this specific app.
+                            </p>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/notification4.jpg" alt="Step 4" class="step-image">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">5</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Turn Off Notifications"
+                                    data-hi="नोटिफिकेशन बंद करें"
+                                    data-mr="सूचना बंद करा">
+                                    Turn Off Notifications
+                                </h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4"
+                               data-en="You have two options: You can toggle off 'Allow notifications' to completely stop all alerts from this app. Or, you can scroll down to see different notification categories and turn off only specific types that bother you, while keeping others on."
+                               data-hi="आपके पास दो विकल्प हैं: आप इस ऐप से सभी अलर्ट पूरी तरह से बंद करने के लिए 'नोटिफिकेशन की अनुमति दें' को टॉगल ऑफ कर सकते हैं। या, आप विभिन्न नोटिफिकेशन श्रेणियां देखने के लिए नीचे स्क्रॉल कर सकते हैं और केवल उन विशिष्ट प्रकारों को बंद कर सकते हैं जो आपको परेशान करते हैं, जबकि अन्य को चालू रखें।"
+                               data-mr="तुमच्याकडे दोन पर्याय आहेत: तुम्ही या अॅपमधून सर्व सूचना पूर्णपणे थांबवण्यासाठी 'सूचनांना अनुमती द्या' बंद करू शकता. किंवा, तुम्ही वेगवेगळ्या सूचना श्रेणी पाहण्यासाठी खाली स्क्रोल करू शकता आणि फक्त तुम्हाला त्रास देणारे विशिष्ट प्रकार बंद करू शकता, इतर चालू ठेवता.">
+                                You have two options: You can toggle off 'Allow notifications' to completely stop all alerts from this app. Or, you can scroll down to see different notification categories and turn off only specific types that bother you, while keeping others on.
+                            </p>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/notification5.jpg" alt="Step 5" class="step-image">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section class="mb-12">
+            <div class="warm-card p-6 md:p-8 animate-in">
+                <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-4 text-center"
+                    data-en="Helpful Tips"
+                    data-hi="उपयोगी सुझाव"
+                    data-mr="उपयुक्त टिप्स">
+                    Helpful Tips
+                </h3>
+                <ul class="list-disc list-inside space-y-3 extra-large-text text-gray-600 max-w-4xl mx-auto">
+                    <li data-en="Don't turn off notifications for important apps like messaging, phone calls, or banking apps"
+                        data-hi="मैसेजिंग, फोन कॉल या बैंकिंग ऐप जैसे महत्वपूर्ण ऐप के लिए नोटिफिकेशन बंद न करें"
+                        data-mr="मेसेजिंग, फोन कॉल किंवा बँकिंग अॅप्स सारख्या महत्त्वाच्या अॅप्ससाठी सूचना बंद करू नका">
+                        Don't turn off notifications for important apps like messaging, phone calls, or banking apps
+                    </li>
+                    <li data-en="You can always turn notifications back on if you change your mind later"
+                        data-hi="यदि आप बाद में अपना मन बदलते हैं तो आप हमेशा नोटिफिकेशन वापस चालू कर सकते हैं"
+                        data-mr="तुम्ही नंतर तुमचा विचार बदलल्यास तुम्ही नेहमी सूचना परत चालू करू शकता">
+                        You can always turn notifications back on if you change your mind later
+                    </li>
+                    <li data-en="Some apps let you customize notification sounds, so you can use different tones for different apps"
+                        data-hi="कुछ ऐप आपको नोटिफिकेशन ध्वनियों को अनुकूलित करने देते हैं, ताकि आप विभिन्न ऐप के लिए अलग-अलग टोन का उपयोग कर सकें"
+                        data-mr="काही अॅप्स तुम्हाला सूचना ध्वनी सानुकूलित करू देतात, जेणेकरून तुम्ही वेगवेगळ्या अॅप्ससाठी वेगवेगळे टोन वापरू शकता">
+                        Some apps let you customize notification sounds, so you can use different tones for different apps
+                    </li>
+                    <li data-en="Consider using 'Do Not Disturb' mode during sleep or important activities to silence all notifications temporarily"
+                        data-hi="नींद या महत्वपूर्ण गतिविधियों के दौरान सभी नोटिफिकेशन को अस्थायी रूप से चुप कराने के लिए 'डू नॉट डिस्टर्ब' मोड का उपयोग करें"
+                        data-mr="झोप किंवा महत्त्वाच्या क्रियाकलापांदरम्यान सर्व सूचना तात्पुरत्या शांत करण्यासाठी 'डू नॉट डिस्टर्ब' मोड वापरण्याचा विचार करा">
+                        Consider using 'Do Not Disturb' mode during sleep or important activities to silence all notifications temporarily
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <p class="extra-large-text"
+               data-en="© 2024 Tech Sathi. Made with ❤️ for our beloved seniors."
+               data-hi="© 2024 टेक साथी। हमारे प्रिय बुजुर्गों के लिए ❤️ से बनाया गया।"
+               data-mr="© 2024 टेक साथी. आमच्या प्रिय ज्येष्ठांसाठी ❤️ सह बनवले.">
+                © 2024 Tech Sathi. Made with ❤️ for our beloved seniors.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // ========== GALAXY ORB CURSOR ==========
+        const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        const followingOrb = document.getElementById('following-orb');
+
+        if (isTouch) {
+            document.body.style.cursor = 'default';
+            followingOrb.remove();
+            for (let i = 0; i < 3; i++) {
+                const orb = document.createElement('div');
+                orb.className = 'galaxy-orb';
+                orb.style.cssText = `
+                    position: fixed;
+                    width: ${60 + Math.random() * 40}px;
+                    height: ${60 + Math.random() * 40}px;
+                    left: ${10 + Math.random() * 80}%;
+                    top: ${20 + Math.random() * 60}%;
+                    animation: float ${10 + Math.random() * 10}s ease-in-out infinite ${Math.random() * 5}s;
+                    opacity: 0.6;
+                `;
+                document.body.appendChild(orb);
+            }
+        } else {
+            document.addEventListener('mousemove', e => {
+                followingOrb.style.left = e.clientX + 'px';
+                followingOrb.style.top = e.clientY + 'px';
+            });
+        }
+
+        // ========== SPARKLE CURSOR EFFECT ==========
+        const sparkleColors = ["#3b82f6", "#8b5cf6", "#ec4899"];
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement("div");
+            sparkle.classList.add("sparkle");
+
+            const color = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
+            const size = Math.random() * 15 + 5;
+            const angle = Math.random() * Math.PI * 2;
+            const distance = Math.random() * 50 + 10;
+
+            Object.assign(sparkle.style, {
+                backgroundColor: color,
+                boxShadow: `0 0 8px ${color}, 0 0 16px ${color}`,
+                width: `${size}px`,
+                height: `${size}px`,
+                left: `${x}px`,
+                top: `${y}px`,
+                opacity: '1',
+                transform: 'translate(-50%, -50%) scale(1)'
+            });
+
+            document.body.appendChild(sparkle);
+
+            sparkle.animate([
+                { opacity: 1, transform: 'translate(-50%, -50%) scale(1)' },
+                {
+                    opacity: 0,
+                    transform: `translate(calc(-50% + ${Math.cos(angle) * distance}px), calc(-50% + ${Math.sin(angle) * distance}px)) scale(0)`
+                }
+            ], {
+                duration: 1000,
+                easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+                fill: "forwards"
+            });
+
+            setTimeout(() => sparkle.remove(), 1000);
+        }
+
+        document.addEventListener("mousemove", (e) => createSparkle(e.clientX, e.clientY));
+        document.addEventListener("touchmove", (e) => {
+            const touch = e.touches[0];
+            if (touch) createSparkle(touch.clientX, touch.clientY);
+        }, { passive: true });
+
+        // ========== LANGUAGE SWITCHING ==========
+        function applyLanguage() {
+            const preferredLang = localStorage.getItem('preferredLang') || 'en';
+            document.querySelectorAll('[data-en]').forEach(el => {
+                const text = el.getAttribute(`data-${preferredLang}`);
+                if (text) {
+                    el.textContent = text;
+                }
+            });
+        }
+
+        // Apply language on page load
+        applyLanguage();
+        document.addEventListener('DOMContentLoaded', applyLanguage);
+
+        // ========== SENIOR MODE TOGGLE ==========
+        const seniorModeToggle = document.getElementById('toggle-senior-mode');
+        const body = document.body;
+
+        // Load saved senior mode state
+        const isSeniorMode = localStorage.getItem('seniorMode') === 'true';
+        if (isSeniorMode) {
+            body.classList.add('senior-mode');
+            seniorModeToggle.style.backgroundColor = '#facc15';
+            updateSeniorModeTitle(true);
+        }
+
+        function updateSeniorModeTitle(isOn) {
+            const preferredLang = localStorage.getItem('preferredLang') || 'en';
+            const titles = {
+                'en': isOn ? 'Senior Mode ON' : 'Toggle Senior Mode',
+                'hi': isOn ? 'वरिष्ठ मोड चालू' : 'वरिष्ठ मोड टॉगल करें',
+                'mr': isOn ? 'ज्येष्ठ मोड चालू' : 'ज्येष्ठ मोड टॉगल करा'
+            };
+            seniorModeToggle.title = titles[preferredLang];
+        }
+
+        seniorModeToggle.addEventListener('click', () => {
+            const isCurrentlySeniorMode = body.classList.contains('senior-mode');
+            if (isCurrentlySeniorMode) {
+                body.classList.remove('senior-mode');
+                seniorModeToggle.style.backgroundColor = '#0aff99';
+                updateSeniorModeTitle(false);
+                localStorage.setItem('seniorMode', 'false');
+            } else {
+                body.classList.add('senior-mode');
+                seniorModeToggle.style.backgroundColor = '#facc15';
+                updateSeniorModeTitle(true);
+                localStorage.setItem('seniorMode', 'true');
+            }
+        });
+
+        // ========== SCROLL-BASED ANIMATIONS ==========
+        const steps = document.querySelectorAll('.step-card');
+
+        const animateOnScroll = () => {
+            steps.forEach(step => {
+                const rect = step.getBoundingClientRect();
+                if (rect.top <= window.innerHeight * 0.75) {
+                    step.classList.add('animate-in');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('DOMContentLoaded', animateOnScroll);
+        window.addEventListener('resize', animateOnScroll);
+
+        animateOnScroll();
+
+        // ========== PROGRESS BAR ==========
+        const updateProgressBar = () => {
+            const totalHeight = document.body.scrollHeight - window.innerHeight;
+            if (totalHeight <= 0) {
+                document.getElementById('progressBar').style.width = '100%';
+                return;
+            }
+            const scrollPosition = window.pageYOffset;
+            const progress = (scrollPosition / totalHeight) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        };
+
+        window.addEventListener('scroll', updateProgressBar);
+        window.addEventListener('DOMContentLoaded', updateProgressBar);
+        window.addEventListener('resize', updateProgressBar);
+    </script>
+</body>
+</html>

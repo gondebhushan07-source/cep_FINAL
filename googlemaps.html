@@ -1,0 +1,738 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="How to Use Google Maps - Tech Sathi"
+           data-hi="गूगल मैप्स का उपयोग कैसे करें - टेक साथी"
+           data-mr="गूगल मॅप्स कसे वापरावे - टेक साथी">
+        How to Use Google Maps - Tech Sathi
+    </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+      * {
+        font-family: 'Poppins', Arial, sans-serif;
+      }
+
+      .hero-bg {
+        background: #A0D9E3;
+        position: relative;
+      }
+
+      .warm-bg {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
+      }
+
+      .warm-card {
+        background: white;
+        border-radius: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+      }
+
+      .warm-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      }
+
+      .large-button {
+        min-height: 4rem;
+        min-width: 8rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 1rem;
+      }
+
+      .extra-large-text {
+        font-size: 1.125rem;
+        line-height: 1.75;
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #3b82f6;
+        border-radius: 4px;
+      }
+      
+      .fixed-buttons {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        z-index: 9999;
+      }
+      
+      .voice-btn {
+        background-color: #3b82f6;
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        transition: all 0.3s ease;
+        font-size: 0.875rem;
+      }
+
+      .senior-mode {
+        font-size: 1.25rem !important;
+      }
+      .senior-mode h1 { font-size: 2.5rem !important; }
+      .senior-mode h2 { font-size: 2rem !important; }
+      .senior-mode h3 { font-size: 1.75rem !important; }
+      .senior-mode p { font-size: 1.5rem !important; }
+      .senior-mode button { font-size: 1.25rem !important; }
+      
+      .step-number {
+        width: 3rem;
+        height: 3rem;
+      }
+      
+      .step-text {
+        flex: 1;
+      }
+      
+      .step-image-container {
+        flex: 1;
+      }
+      
+      .step-image {
+        width: 100%;
+        height: auto;
+        border-radius: 1rem;
+        margin-top: 1rem;
+      }
+
+      .step-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      @media (min-width: 768px) {
+        .step-content {
+          flex-direction: row;
+          text-align: left;
+          gap: 2rem;
+        }
+        .step-image {
+          margin-top: 0;
+        }
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-in {
+        animation: fadeInDown 0.6s ease-out forwards;
+      }
+
+      .galaxy-orb {
+        position: fixed;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        background: radial-gradient(
+          circle at 40% 40%,
+          rgba(100, 200, 255, 0.5),
+          rgba(150, 100, 255, 0.4) 40%,
+          rgba(255, 100, 200, 0.3) 70%,
+          transparent 90%
+        );
+        filter: blur(6px);
+        animation: pulse-orb 4s ease-in-out infinite;
+        opacity: 0.4;
+      }
+      @keyframes pulse-orb {
+        0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.7; }
+        50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.9; }
+      }
+
+      .sparkle {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translate(0, 0) rotate(0deg); }
+        25% { transform: translate(50px, -30px) rotate(90deg); }
+        50% { transform: translate(0, -60px) rotate(180deg); }
+        75% { transform: translate(-50px, -30px) rotate(270deg); }
+      }
+
+      .progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0%;
+        height: 4px;
+        background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+        z-index: 1000;
+        transition: width 0.3s ease;
+      }
+    </style>
+</head>
+<body class="warm-bg min-h-screen">
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div id="following-orb" class="galaxy-orb"></div>
+
+    <div class="fixed-buttons">
+        <button id="toggle-senior-mode" 
+                class="large-button text-white rounded-full shadow-lg transition-all duration-300" 
+                style="background-color: #0aff99;"
+                title="Toggle Senior Mode"
+                aria-label="Toggle Senior Mode">
+            <i class="fas fa-universal-access text-xl"></i>
+        </button>
+    </div>
+
+    <header class="hero-bg text-white shadow-lg relative z-10 overflow-hidden">
+      <div class="container mx-auto px-6 py-6">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
+              <i class="fas fa-heart text-xl text-white"></i>
+            </div>
+            <div>
+              <h1 class="text-2xl" style="color: #de3163; font-family: 'Pacifico', cursive;" data-en="Tech Sathi" data-hi="टेक साथी" data-mr="टेक साथी">Tech Sathi</h1>
+              <p class="text-sm" style="color: #1D3557;" data-en="Easy Tech for Everyone" data-hi="सबके लिए आसान तकनीक" data-mr="सर्वांसाठी सोपे तंत्रज्ञान">Easy Tech for Everyone</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="flex items-center space-x-4">
+          <button onclick="window.history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
+            <i class="fas fa-arrow-left text-xl"></i>
+          </button>
+          <div>
+            <h2 class="text-3xl font-bold" style="color: #1e3a8a;" 
+                data-en="How to Use Google Maps"
+                data-hi="गूगल मैप्स का उपयोग कैसे करें"
+                data-mr="गूगल मॅप्स कसे वापरावे">
+              How to Use Google Maps
+            </h2>
+            <p class="extra-large-text" style="color: #1D3557;" 
+               data-en="Find directions and navigate easily"
+               data-hi="दिशा-निर्देश खोजें और आसानी से नेविगेट करें"
+               data-mr="दिशानिर्देश शोधा आणि सहजपणे नेव्हिगेट करा">
+              Find directions and navigate easily
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="absolute top-10 left-10 text-6xl" style="color: rgba(255, 107, 0, 0.3);">
+        <i class="fas fa-map-marked-alt"></i>
+      </div>
+      <div class="absolute bottom-10 right-10 text-6xl" style="color: rgba(30, 58, 138, 0.3);">
+        <i class="fas fa-location-dot"></i>
+      </div>
+    </header>
+
+    <main class="px-4 py-8 md:px-6 md:py-12 max-w-6xl mx-auto">
+
+        <section class="mb-8 md:mb-12">
+            <div class="warm-card p-6 md:p-8 animate-in">
+                <div class="text-center mb-6 md:mb-8">
+                    <div class="w-16 h-16 md:w-20 md:h-20 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-map-marked-alt text-2xl md:text-3xl text-white"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4"
+                        data-en="Navigate Anywhere with Google Maps"
+                        data-hi="गूगल मैप्स के साथ कहीं भी नेविगेट करें"
+                        data-mr="गूगल मॅप्ससह कुठेही नेव्हिगेट करा">
+                        Navigate Anywhere with Google Maps
+                    </h2>
+                    <p class="extra-large-text max-w-4xl mx-auto text-gray-600 mb-6"
+                       data-en="Google Maps helps you find places and get directions easily. Follow these simple steps to start navigating!"
+                       data-hi="गूगल मैप्स आपको आसानी से स्थान खोजने और दिशा-निर्देश प्राप्त करने में मदद करता है। नेविगेट करना शुरू करने के लिए इन सरल चरणों का पालन करें!"
+                       data-mr="गूगल मॅप्स तुम्हाला ठिकाणे शोधण्यात आणि सहजपणे दिशानिर्देश मिळविण्यात मदत करते. नेव्हिगेट करणे सुरू करण्यासाठी या सोप्या पायऱ्यांचे अनुसरण करा!">
+                        Google Maps helps you find places and get directions easily. Follow these simple steps to start navigating!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12 md:mb-16">
+            <h2 class="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-center text-gray-900"
+                data-en="Easy Steps to Use Google Maps"
+                data-hi="गूगल मैप्स का उपयोग करने के आसान चरण"
+                data-mr="गूगल मॅप्स वापरण्याच्या सोप्या पायऱ्या">
+                Easy Steps to Use Google Maps
+            </h2>
+            
+            <div class="space-y-4 md:space-y-6">
+                
+                <!-- Step 1 -->
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">1</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Open Google Maps"
+                                    data-hi="गूगल मैप्स खोलें"
+                                    data-mr="गूगल मॅप्स उघडा">
+                                    Open Google Maps
+                                </h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4"
+                               data-en="Tap the Google Maps icon with a map background, red pin, and letter 'G'. Make sure Location Services are turned on in your device Settings for best results."
+                               data-hi="मैप बैकग्राउंड, लाल पिन और अक्षर 'G' वाले गूगल मैप्स आइकन पर टैप करें। सर्वोत्तम परिणामों के लिए सुनिश्चित करें कि आपके डिवाइस सेटिंग्स में लोकेशन सर्विसेज चालू हैं।"
+                               data-mr="मॅप बॅकग्राउंड, लाल पिन आणि 'G' अक्षर असलेल्या गूगल मॅप्स आयकॉनवर टॅप करा. सर्वोत्तम परिणामांसाठी तुमच्या डिव्हाइस सेटिंग्जमध्ये लोकेशन सर्व्हिसेस चालू असल्याची खात्री करा.">
+                                Tap the Google Maps icon with a map background, red pin, and letter 'G'. Make sure Location Services are turned on in your device Settings for best results.
+                            </p>
+                            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(1, this)">
+                                <i class="fas fa-volume-up text-sm mr-2"></i>
+                                <span data-en="Listen to Step 1" data-hi="चरण 1 सुनें" data-mr="पायरी 1 ऐका">Listen to Step 1</span>
+                            </button>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/map1.png" alt="Step 1" class="step-image" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23e5e7eb%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%239ca3af%22 font-size=%2224%22%3EGoogle Maps Icon%3C/text%3E%3C/svg%3E'">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">2</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Type Your Destination"
+                                    data-hi="अपना गंतव्य टाइप करें"
+                                    data-mr="तुमचे गंतव्य टाइप करा">
+                                    Type Your Destination
+                                </h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4"
+                               data-en="In the search bar at the top, type an address or landmark name (like '123 Main Street' or 'Central Library'). A list of results will appear below."
+                               data-hi="ऊपर की सर्च बार में एक पता या लैंडमार्क नाम टाइप करें (जैसे '123 मेन स्ट्रीट' या 'सेंट्रल लाइब्रेरी')। नीचे परिणामों की सूची दिखाई देगी।"
+                               data-mr="वरच्या सर्च बारमध्ये पत्ता किंवा लँडमार्क नाव टाइप करा (जसे '123 मेन स्ट्रीट' किंवा 'सेंट्रल लायब्ररी'). खाली परिणामांची यादी दिसेल.">
+                                In the search bar at the top, type an address or landmark name (like '123 Main Street' or 'Central Library'). A list of results will appear below.
+                            </p>
+                            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(2, this)">
+                                <i class="fas fa-volume-up text-sm mr-2"></i>
+                                <span data-en="Listen to Step 2" data-hi="चरण 2 सुनें" data-mr="पायरी 2 ऐका">Listen to Step 2</span>
+                            </button>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/map2.png" alt="Step 2" class="step-image" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23e5e7eb%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%239ca3af%22 font-size=%2224%22%3ESearch Bar%3C/text%3E%3C/svg%3E'">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">3</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Select the Location"
+                                    data-hi="स्थान चुनें"
+                                    data-mr="ठिकाण निवडा">
+                                    Select the Location
+                                </h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4"
+                               data-en="Tap a location from the search results. This marks it on the map with a red marker. You can zoom in or out by pinching the screen with two fingers."
+                               data-hi="खोज परिणामों से एक स्थान पर टैप करें। यह मानचित्र पर लाल मार्कर के साथ चिह्नित हो जाता है। आप दो उंगलियों से स्क्रीन को पिंच करके ज़ूम इन या आउट कर सकते हैं।"
+                               data-mr="शोध परिणामांमधून ठिकाण निवडा. हे नकाशावर लाल मार्करसह चिन्हांकित होते. तुम्ही दोन बोटांनी स्क्रीन पिंच करून झूम इन किंवा आउट करू शकता.">
+                                Tap a location from the search results. This marks it on the map with a red marker. You can zoom in or out by pinching the screen with two fingers.
+                            </p>
+                            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(3, this)">
+                                <i class="fas fa-volume-up text-sm mr-2"></i>
+                                <span data-en="Listen to Step 3" data-hi="चरण 3 सुनें" data-mr="पायरी 3 ऐका">Listen to Step 3</span>
+                            </button>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/map3.png" alt="Step 3" class="step-image" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23e5e7eb%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%239ca3af%22 font-size=%2224%22%3ELocation Marker%3C/text%3E%3C/svg%3E'">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">4</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Tap Directions"
+                                    data-hi="दिशा-निर्देश पर टैप करें"
+                                    data-mr="दिशानिर्देशांवर टॅप करा">
+                                    Tap Directions
+                                </h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4"
+                               data-en="Tap the blue 'Directions' button at the bottom. This shows a route on the map with color-coded traffic conditions. You can edit the starting point or tap 'Steps & more' to see written directions."
+                               data-hi="नीचे नीले 'दिशा-निर्देश' बटन पर टैप करें। यह रंग-कोडित ट्रैफ़िक स्थितियों के साथ मानचित्र पर एक मार्ग दिखाता है। आप शुरुआती बिंदु संपादित कर सकते हैं या लिखित दिशा-निर्देश देखने के लिए 'चरण और अधिक' पर टैप कर सकते हैं।"
+                               data-mr="खालच्या निळ्या 'दिशानिर्देश' बटणावर टॅप करा. हे नकाशावर रंग-कोडेड रहदारी परिस्थितीसह मार्ग दाखवते. तुम्ही प्रारंभ बिंदू संपादित करू शकता किंवा लेखी दिशानिर्देश पाहण्यासाठी 'पायऱ्या आणि अधिक' वर टॅप करू शकता.">
+                                Tap the blue 'Directions' button at the bottom. This shows a route on the map with color-coded traffic conditions. You can edit the starting point or tap 'Steps & more' to see written directions.
+                            </p>
+                            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(4, this)">
+                                <i class="fas fa-volume-up text-sm mr-2"></i>
+                                <span data-en="Listen to Step 4" data-hi="चरण 4 सुनें" data-mr="पायरी 4 ऐका">Listen to Step 4</span>
+                            </button>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/map4.png" alt="Step 4" class="step-image" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23e5e7eb%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%239ca3af%22 font-size=%2224%22%3EDirections Button%3C/text%3E%3C/svg%3E'">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">5</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Choose Transportation Method"
+                                    data-hi="परिवहन विधि चुनें"
+                                    data-mr="वाहतूक पद्धत निवडा">
+                                    Choose Transportation Method
+                                </h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4"
+                               data-en="Tap icons below the search bar: Car (driving), Train (public transport), Walking person, Bicycle, Uber/Lyft, or Airplane. Each shows different routes and timing."
+                               data-hi="सर्च बार के नीचे आइकन पर टैप करें: कार (ड्राइविंग), ट्रेन (सार्वजनिक परिवहन), चलने वाला व्यक्ति, साइकिल, उबेर/लिफ्ट, या हवाई जहाज। प्रत्येक अलग-अलग मार्ग और समय दिखाता है।"
+                               data-mr="सर्च बारच्या खाली आयकॉनवर टॅप करा: कार (ड्रायव्हिंग), ट्रेन (सार्वजनिक वाहतूक), चालणारी व्यक्ती, सायकल, उबर/लिफ्ट, किंवा विमान. प्रत्येक भिन्न मार्ग आणि वेळ दाखवते.">
+                                Tap icons below the search bar: Car (driving), Train (public transport), Walking person, Bicycle, Uber/Lyft, or Airplane. Each shows different routes and timing.
+                            </p>
+                            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(5, this)">
+                                <i class="fas fa-volume-up text-sm mr-2"></i>
+                                <span data-en="Listen to Step 5" data-hi="चरण 5 सुनें" data-mr="पायरी 5 ऐका">Listen to Step 5</span>
+                            </button>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/map5.png" alt="Step 5" class="step-image" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23e5e7eb%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%239ca3af%22 font-size=%2224%22%3ETransport Options%3C/text%3E%3C/svg%3E'">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">6</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Tap Start to Navigate"
+                                    data-hi="नेविगेट करने के लिए स्टार्ट पर टैप करें"
+                                    data-mr="नेव्हिगेट करण्यासाठी स्टार्ट वर टॅप करा">
+                                    Tap Start to Navigate
+                                </h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4"
+                               data-en="Tap the blue 'Start' button at the bottom. Google Maps will now give you turn-by-turn voice directions. If multiple routes are shown, tap the one you prefer to use."
+                               data-hi="नीचे नीले 'स्टार्ट' बटन पर टैप करें। गूगल मैप्स अब आपको टर्न-बाय-टर्न वॉयस निर्देश देगा। यदि कई मार्ग दिखाए जाते हैं, तो उस पर टैप करें जिसे आप उपयोग करना पसंद करते हैं।"
+                               data-mr="खालच्या निळ्या 'स्टार्ट' बटणावर टॅप करा. गूगल मॅप्स आता तुम्हाला टर्न-बाय-टर्न व्हॉइस दिशानिर्देश देईल. अनेक मार्ग दाखवले असल्यास, तुम्हाला वापरायचा असलेल्या मार्गावर टॅप करा.">
+                                Tap the blue 'Start' button at the bottom. Google Maps will now give you turn-by-turn voice directions. If multiple routes are shown, tap the one you prefer to use.
+                            </p>
+                            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(6, this)">
+                                <i class="fas fa-volume-up text-sm mr-2"></i>
+                                <span data-en="Listen to Step 6" data-hi="चरण 6 सुनें" data-mr="पायरी 6 ऐका">Listen to Step 6</span>
+                            </button>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/map6.png" alt="Step 6" class="step-image" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23e5e7eb%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%239ca3af%22 font-size=%2224%22%3EStart Navigation%3C/text%3E%3C/svg%3E'">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <p class="extra-large-text"
+               data-en="© 2024 Tech Sathi. Made with ❤️ for our beloved seniors."
+               data-hi="© 2024 टेक साथी। हमारे प्रिय बुजुर्गों के लिए ❤️ से बनाया गया।"
+               data-mr="© 2024 टेक साथी. आमच्या प्रिय ज्येष्ठांसाठी ❤️ सह बनवले.">
+                © 2024 Tech Sathi. Made with ❤️ for our beloved seniors.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        const followingOrb = document.getElementById('following-orb');
+
+        if (isTouch) {
+            document.body.style.cursor = 'default';
+            followingOrb.remove();
+            for (let i = 0; i < 3; i++) {
+                const orb = document.createElement('div');
+                orb.className = 'galaxy-orb';
+                orb.style.cssText = `
+                    position: fixed;
+                    width: ${60 + Math.random() * 40}px;
+                    height: ${60 + Math.random() * 40}px;
+                    left: ${10 + Math.random() * 80}%;
+                    top: ${20 + Math.random() * 60}%;
+                    animation: float ${10 + Math.random() * 10}s ease-in-out infinite ${Math.random() * 5}s;
+                    opacity: 0.6;
+                `;
+                document.body.appendChild(orb);
+            }
+        } else {
+            document.addEventListener('mousemove', e => {
+                followingOrb.style.left = e.clientX + 'px';
+                followingOrb.style.top = e.clientY + 'px';
+            });
+        }
+
+        const sparkleColors = ["#3b82f6", "#8b5cf6", "#ec4899"];
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement("div");
+            sparkle.classList.add("sparkle");
+
+            const color = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
+            const size = Math.random() * 15 + 5;
+            const angle = Math.random() * Math.PI * 2;
+            const distance = Math.random() * 50 + 10;
+
+            Object.assign(sparkle.style, {
+                backgroundColor: color,
+                boxShadow: `0 0 8px ${color}, 0 0 16px ${color}`,
+                width: `${size}px`,
+                height: `${size}px`,
+                left: `${x}px`,
+                top: `${y}px`,
+                opacity: '1',
+                transform: 'translate(-50%, -50%) scale(1)'
+            });
+
+            document.body.appendChild(sparkle);
+
+            sparkle.animate([
+                { opacity: 1, transform: 'translate(-50%, -50%) scale(1)' },
+                {
+                    opacity: 0,
+                    transform: `translate(calc(-50% + ${Math.cos(angle) * distance}px), calc(-50% + ${Math.sin(angle) * distance}px)) scale(0)`
+                }
+            ], {
+                duration: 1000,
+                easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+                fill: "forwards"
+            });
+
+            setTimeout(() => sparkle.remove(), 1000);
+        }
+
+        document.addEventListener("mousemove", (e) => createSparkle(e.clientX, e.clientY));
+        document.addEventListener("touchmove", (e) => {
+            const touch = e.touches[0];
+            if (touch) createSparkle(touch.clientX, touch.clientY);
+        }, { passive: true });
+
+        function applyLanguage() {
+            const preferredLang = localStorage.getItem('preferredLang') || 'en';
+            document.querySelectorAll('[data-en]').forEach(el => {
+                const text = el.getAttribute(`data-${preferredLang}`);
+                if (text) {
+                    el.textContent = text;
+                }
+            });
+        }
+
+        applyLanguage();
+        document.addEventListener('DOMContentLoaded', applyLanguage);
+
+        const seniorModeToggle = document.getElementById('toggle-senior-mode');
+        const body = document.body;
+
+        const isSeniorMode = localStorage.getItem('seniorMode') === 'true';
+        if (isSeniorMode) {
+            body.classList.add('senior-mode');
+            seniorModeToggle.style.backgroundColor = '#facc15';
+            updateSeniorModeTitle(true);
+        }
+
+        function updateSeniorModeTitle(isOn) {
+            const preferredLang = localStorage.getItem('preferredLang') || 'en';
+            const titles = {
+                'en': isOn ? 'Senior Mode ON' : 'Toggle Senior Mode',
+                'hi': isOn ? 'वरिष्ठ मोड चालू' : 'वरिष्ठ मोड टॉगल करें',
+                'mr': isOn ? 'ज्येष्ठ मोड चालू' : 'ज्येष्ठ मोड टॉगल करा'
+            };
+            seniorModeToggle.title = titles[preferredLang];
+        }
+
+        seniorModeToggle.addEventListener('click', () => {
+            const isCurrentlySeniorMode = body.classList.contains('senior-mode');
+            if (isCurrentlySeniorMode) {
+                body.classList.remove('senior-mode');
+                seniorModeToggle.style.backgroundColor = '#0aff99';
+                updateSeniorModeTitle(false);
+                localStorage.setItem('seniorMode', 'false');
+            } else {
+                body.classList.add('senior-mode');
+                seniorModeToggle.style.backgroundColor = '#facc15';
+                updateSeniorModeTitle(true);
+                localStorage.setItem('seniorMode', 'true');
+            }
+        });
+
+        const steps = document.querySelectorAll('.step-card');
+
+        const animateOnScroll = () => {
+            steps.forEach(step => {
+                const rect = step.getBoundingClientRect();
+                if (rect.top <= window.innerHeight * 0.75) {
+                    step.classList.add('animate-in');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('DOMContentLoaded', animateOnScroll);
+        window.addEventListener('resize', animateOnScroll);
+
+        animateOnScroll();
+
+        const updateProgressBar = () => {
+            const totalHeight = document.body.scrollHeight - window.innerHeight;
+            if (totalHeight <= 0) {
+                document.getElementById('progressBar').style.width = '100%';
+                return;
+            }
+            const scrollPosition = window.pageYOffset;
+            const progress = (scrollPosition / totalHeight) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        };
+
+        window.addEventListener('scroll', updateProgressBar);
+        window.addEventListener('DOMContentLoaded', updateProgressBar);
+        window.addEventListener('resize', updateProgressBar);
+        
+        let synth = window.speechSynthesis;
+        let voices = [];
+        let isSpeaking = false;
+        
+        const populateVoiceList = () => {
+            voices = synth.getVoices();
+        };
+
+        populateVoiceList();
+        if (synth.onvoiceschanged !== undefined) {
+            synth.onvoiceschanged = populateVoiceList;
+        }
+
+        const getVoice = (langCode) => {
+            let preferredVoice = null;
+            switch(langCode) {
+                case 'hi':
+                    preferredVoice = voices.find(voice => voice.lang.includes('hi-IN'));
+                    break;
+                case 'mr':
+                    preferredVoice = voices.find(voice => voice.lang.includes('mr-IN'));
+                    break;
+                case 'en':
+                default:
+                    preferredVoice = voices.find(voice => voice.lang.includes('en-IN') || voice.lang.includes('en-US'));
+            }
+            return preferredVoice || voices.find(voice => voice.default);
+        };
+        
+        const speakText = (text) => {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            const preferredLang = localStorage.getItem('preferredLang') || 'en';
+            utterance.voice = getVoice(preferredLang);
+            utterance.lang = utterance.voice ? utterance.voice.lang : preferredLang;
+            
+            utterance.onstart = () => {
+                isSpeaking = true;
+            };
+
+            utterance.onend = () => {
+                isSpeaking = false;
+            };
+
+            utterance.onerror = (event) => {
+                console.error('SpeechSynthesisUtterance.onerror', event);
+                isSpeaking = false;
+            };
+
+            synth.speak(utterance);
+        };
+
+        function speakStep(stepNumber) {
+            const preferredLang = localStorage.getItem('preferredLang') || 'en';
+            const stepCard = document.querySelector(`.step-card:nth-of-type(${stepNumber})`);
+            if (stepCard) {
+                const textElement = stepCard.querySelector('.step-text p');
+                const text = textElement.getAttribute(`data-${preferredLang}`);
+                const heading = stepCard.querySelector('.step-text h3').getAttribute(`data-${preferredLang}`);
+                
+                if (text) {
+                    speakText(`${heading}. ${text}`);
+                }
+            }
+        }
+        
+        function toggleSpeakStep(stepNumber, button) {
+            if (synth.speaking) {
+                synth.cancel();
+                const icon = button.querySelector('i');
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-volume-up');
+            } else {
+                speakStep(stepNumber);
+                const icon = button.querySelector('i');
+                icon.classList.remove('fa-volume-up');
+                icon.classList.add('fa-pause');
+                
+                setTimeout(() => {
+                    icon.classList.remove('fa-pause');
+                    icon.classList.add('fa-volume-up');
+                }, 8000);
+            }
+        }
+    </script>
+</body>
+</html>

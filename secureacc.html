@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Your Account - Tech Sathi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'poppins': ['Poppins', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            },
+            accent: {
+              50: '#fefce8',
+              100: '#fef9c3',
+              200: '#fef08a',
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+              700: '#a16207',
+              800: '#854d0e',
+              900: '#713f12',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    * {
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+
+    /* Galaxy Orb */
+    .galaxy-orb {
+      position: fixed;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      background: radial-gradient(
+        circle at 40% 40%,
+        rgba(100, 200, 255, 0.5),
+        rgba(150, 100, 255, 0.4) 40%,
+        rgba(255, 100, 200, 0.3) 70%,
+        transparent 90%
+      );
+      filter: blur(6px);
+      animation: pulse-orb 4s ease-in-out infinite;
+      opacity: 0.4;
+    }
+    @keyframes pulse-orb {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.7; }
+      50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.9; }
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(50px, -30px) rotate(90deg); }
+      50% { transform: translate(0, -60px) rotate(180deg); }
+      75% { transform: translate(-50px, -30px) rotate(270deg); }
+    }
+
+    .hero-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      position: relative;
+    }
+
+    .warm-bg {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
+    }
+
+    .warm-card {
+      background: white;
+      border-radius: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+
+    .warm-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .senior-mode {
+      font-size: 1.25rem !important;
+    }
+    .senior-mode h1 { font-size: 2.5rem !important; }
+    .senior-mode h2 { font-size: 2rem !important; }
+    .senior-mode h3 { font-size: 1.75rem !important; }
+    .senior-mode button { font-size: 1.5rem !important; padding: 1rem 2rem !important; }
+
+    .pulse-gentle {
+      animation: pulse-gentle 2s infinite;
+    }
+    @keyframes pulse-gentle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .large-button {
+      min-height: 3.5rem;
+      min-width: 3.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.75rem;
+    }
+  </style>
+</head>
+<body class="warm-bg min-h-screen">
+
+<!-- Galaxy Orb Element -->
+<div id="following-orb" class="galaxy-orb"></div>
+
+<!-- Navigation Bar -->
+<nav class="bg-white/90 backdrop-blur-md shadow-lg sticky top-0 z-50">
+  <div class="container mx-auto px-4 py-3">
+    <div class="flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <button onclick="window.history.back()" class="bg-primary-500 hover:bg-primary-600 text-white rounded-full p-2 transition-all duration-300">
+          <i class="fas fa-arrow-left text-lg"></i>
+        </button>
+        <a href="index.html" class="flex items-center space-x-2">
+          <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center shadow-lg">
+            <i class="fas fa-heart text-lg text-white"></i>
+          </div>
+          <div>
+            <h1 class="text-xl font-bold" style="color: #de3163;">Tech Sathi</h1>
+            <p class="text-xs text-gray-600">Easy Tech for Everyone</p>
+          </div>
+        </a>
+      </div>
+      <div class="flex items-center space-x-2">
+        <!-- Senior Mode Toggle -->
+        <button id="toggle-senior-mode" class="rounded-full p-3 shadow-lg transition-all duration-300 pulse-gentle text-white" style="background-color: #E35335;" title="Toggle Senior Mode">
+          <i class="fas fa-universal-access text-xl"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Header -->
+<header class="hero-bg text-white shadow-lg py-12 px-4">
+  <div class="max-w-6xl mx-auto text-center">
+    <h2 class="text-3xl lg:text-4xl font-bold mb-4">Secure Your Account</h2>
+    <p class="text-blue-100 text-lg">Learn how to protect your online accounts and personal information</p>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="container mx-auto px-4 py-12">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    
+    <!-- Tutorial Card 1 -->
+    <a href="#" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer">
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-lock text-2xl text-white"></i>
+        </div>
+      </div>
+      <h3 class="text-xl font-bold text-gray-800 mb-2 text-center">Strong Passwords</h3>
+      <p class="text-gray-600 text-center">Create secure passwords to protect your accounts</p>
+    </a>
+
+    <!-- Tutorial Card 2 -->
+    <a href="#" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer">
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fab fa-google text-2xl text-white"></i>
+        </div>
+      </div>
+      <h3 class="text-xl font-bold text-gray-800 mb-2 text-center">Google Account Security</h3>
+      <p class="text-gray-600 text-center">Secure your Google account with 2-step verification</p>
+    </a>
+
+    <!-- Tutorial Card 3 -->
+    <a href="#" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer">
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-mobile-alt text-2xl text-white"></i>
+        </div>
+      </div>
+      <h3 class="text-xl font-bold text-gray-800 mb-2 text-center">Screen Lock</h3>
+      <p class="text-gray-600 text-center">Set up PIN, pattern, or fingerprint lock</p>
+    </a>
+
+  </div>
+</main>
+
+<script>
+  // ========== GALAXY ORB CURSOR ==========
+  const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  const followingOrb = document.getElementById('following-orb');
+
+  if (isTouch) {
+    document.body.style.cursor = 'default';
+    followingOrb.remove();
+    for (let i = 0; i < 3; i++) {
+      const orb = document.createElement('div');
+      orb.className = 'galaxy-orb';
+      orb.style.cssText = `
+        position: fixed;
+        width: ${60 + Math.random() * 40}px;
+        height: ${60 + Math.random() * 40}px;
+        left: ${10 + Math.random() * 80}%;
+        top: ${20 + Math.random() * 60}%;
+        animation: float ${10 + Math.random() * 10}s ease-in-out infinite ${Math.random() * 5}s;
+        opacity: 0.6;
+      `;
+      document.body.appendChild(orb);
+    }
+  } else {
+    document.addEventListener('mousemove', e => {
+      followingOrb.style.left = e.clientX + 'px';
+      followingOrb.style.top = e.clientY + 'px';
+    });
+  }
+
+  // ========== SPARKLE CURSOR EFFECT ==========
+  const sparkleColors = ["#3b82f6", "#8b5cf6", "#ec4899"];
+
+  function createSparkle(x, y) {
+    const sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
+
+    const color = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
+    const size = Math.random() * 15 + 5;
+    const angle = Math.random() * Math.PI * 2;
+    const distance = Math.random() * 50 + 10;
+
+    Object.assign(sparkle.style, {
+      backgroundColor: color,
+      boxShadow: `0 0 8px ${color}, 0 0 16px ${color}`,
+      width: `${size}px`,
+      height: `${size}px`,
+      left: `${x}px`,
+      top: `${y}px`,
+      opacity: '1',
+      transform: 'translate(-50%, -50%) scale(1)'
+    });
+
+    document.body.appendChild(sparkle);
+
+    sparkle.animate([
+      { opacity: 1, transform: 'translate(-50%, -50%) scale(1)' },
+      {
+        opacity: 0,
+        transform: `translate(calc(-50% + ${Math.cos(angle) * distance}px), calc(-50% + ${Math.sin(angle) * distance}px)) scale(0)`
+      }
+    ], {
+      duration: 1000,
+      easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+      fill: "forwards"
+    });
+
+    setTimeout(() => sparkle.remove(), 1000);
+  }
+
+  document.addEventListener("mousemove", (e) => createSparkle(e.clientX, e.clientY));
+  document.addEventListener("touchmove", (e) => {
+    const touch = e.touches[0];
+    if (touch) createSparkle(touch.clientX, touch.clientY);
+  }, { passive: true });
+
+  // ========== SENIOR MODE TOGGLE ==========
+  const seniorModeToggle = document.getElementById('toggle-senior-mode');
+  const body = document.body;
+
+  const isSeniorMode = localStorage.getItem('seniorMode') === 'true';
+  if (isSeniorMode) {
+    body.classList.add('senior-mode');
+    seniorModeToggle.style.backgroundColor = '#C44028';
+  }
+
+  seniorModeToggle.addEventListener('click', () => {
+    if (body.classList.contains('senior-mode')) {
+      body.classList.remove('senior-mode');
+      seniorModeToggle.style.backgroundColor = '#E35335';
+      localStorage.setItem('seniorMode', 'false');
+    } else {
+      body.classList.add('senior-mode');
+      seniorModeToggle.style.backgroundColor = '#C44028';
+      localStorage.setItem('seniorMode', 'true');
+    }
+  });
+
+  // Initialize AOS
+  AOS.init({
+    duration: 800,
+    easing: 'ease-out-cubic',
+    once: true,
+    offset: 100
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stay Safe Online - Tech Sathi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'poppins': ['Poppins', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            },
+            accent: {
+              50: '#fefce8',
+              100: '#fef9c3',
+              200: '#fef08a',
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+              700: '#a16207',
+              800: '#854d0e',
+              900: '#713f12',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    * {
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+
+    .hero-bg {
+      background: #A0D9E3;
+      position: relative;
+    }
+
+    .warm-bg {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
+    }
+
+    .warm-card {
+      background: white;
+      border-radius: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+
+    .warm-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .large-button {
+      min-height: 4rem;
+      min-width: 8rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 1rem;
+    }
+
+    .extra-large-text {
+      font-size: 1.125rem;
+      line-height: 1.75;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3b82f6;
+      border-radius: 4px;
+    }
+
+    .senior-mode {
+      font-size: 1.25rem !important;
+    }
+    .senior-mode h1 { font-size: 2.5rem !important; }
+    .senior-mode h2 { font-size: 2rem !important; }
+    .senior-mode h3 { font-size: 1.75rem !important; }
+    .senior-mode button { font-size: 1.5rem !important; padding: 1rem 2rem !important; }
+    .senior-mode p { font-size: 1.5rem !important; }
+  </style>
+</head>
+<body class="warm-bg min-h-screen">
+
+<div id="senior-mode-toggle" class="fixed top-4 right-4 z-50">
+  <button id="toggle-senior-mode" class="large-button text-white rounded-full p-4 shadow-lg transition-all duration-300" style="background-color: #0aff99;" title="Toggle Senior Mode">
+    <i class="fas fa-universal-access text-2xl"></i>
+  </button>
+</div>
+
+<header class="hero-bg text-white shadow-lg relative z-10 overflow-hidden" data-aos="fade-down">
+  <div class="container mx-auto px-6 py-6">
+    <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center space-x-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
+          <i class="fas fa-heart text-xl text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-2xl" style="color: #de3163; font-family: 'Pacifico', cursive;" data-en="Tech Sathi" data-hi="टेक साथी" data-mr="टेक साथी">Tech Sathi</h1>
+          <p class="text-sm" style="color: #1D3557;" data-en="Easy Tech for Everyone" data-hi="सबके लिए आसान तकनीक" data-mr="सर्वांसाठी सोपे तंत्रज्ञान">Easy Tech for Everyone</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="flex items-center space-x-4">
+      <button onclick="window.history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
+        <i class="fas fa-arrow-left text-xl"></i>
+      </button>
+      <div>
+        <h2 class="text-3xl font-bold" style="color: #1e3a8a;" data-en="Learn Your Phone">Learn Your Phone</h2>
+        <p class="extra-large-text" style="color: #1D3557;" data-en="Master the basics of using your smartphone">Master the basics of using your smartphone</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Background Icons -->
+  <div class="absolute top-10 left-10 text-6xl" style="color: rgba(255, 107, 0, 0.3);">
+    <i class="fas fa-mobile-screen"></i>
+  </div>
+  <div class="absolute bottom-10 right-10 text-6xl" style="color: rgba(30, 58, 138, 0.3);">
+    <i class="fas fa-phone"></i>
+  </div>
+  <div class="absolute top-1/2 right-20 text-5xl" style="color: rgba(255, 186, 0, 0.4);">
+    <i class="fas fa-message"></i>
+  </div>
+</header>
+
+<main class="container mx-auto px-6 py-12">
+  <section class="mb-12">
+    <div class="warm-card p-8 rounded-2xl shadow-lg mb-8" data-aos="fade-up">
+      <div class="text-center mb-8">
+        <div class="w-20 h-20 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-rocket text-3xl text-white"></i>
+        </div>
+        <h2 class="text-3xl font-bold mb-4" style="color: #1e3a8a;" 
+            data-en="Phone Basics - Start Here"
+            data-hi="फोन की बुनियादी बातें - यहाँ से शुरू करें"
+            data-mr="फोनची मूलभूत गोष्टी - इथून सुरुवात करा">
+          Phone Basics - Start Here
+        </h2>
+        <p class="text-gray-700 extra-large-text max-w-3xl mx-auto"
+           data-en="Don't worry if phones seem complicated. We'll teach you step by step, at your own pace. Every expert was once a beginner!"
+           data-hi="अगर फोन जटिल लगते हैं तो चिंता न करें। हम आपको कदम दर कदम, आपकी अपनी गति से सिखाएंगे। हर विशेषज्ञ कभी शुरुआती था!"
+           data-mr="जर फोन क्लिष्ट वाटत असेल तर काळजी करू नका. आम्ही तुम्हाला चरणबद्धपणे, तुमच्या स्वत:च्या गतीने शिकवू. प्रत्येक तज्ञ एकेकाळी नवशिक्या होता!">
+          Don't worry if phones seem complicated. We'll teach you step by step, at your own pace. Every expert was once a beginner!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-16">
+    <h2 class="text-2xl font-bold mb-8 text-center" style="color: #6495ed;"
+        data-en="Essential Phone Skills"
+        data-hi="आवश्यक फोन कौशल"
+        data-mr="आवश्यक फोन कौशल्ये">
+      Essential Phone Skills
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+      <a href="Screenshot.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card category-card">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-camera-retro text-3xl text-white"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2" style="color: #1e3a8a;"
+              data-en="How to Take a Screenshot"
+              data-hi="स्क्रीनशॉट लेना"
+              data-mr="स्क्रीनशॉट घेणे">
+            How to Take a Screenshot
+          </h3>
+          <p class="text-gray-600 mb-4"
+              data-en="Step-by-step guide to capture your screen."
+              data-hi="अपनी स्क्रीन कैप्चर करने की चरण-दर-चरण मार्गदर्शिका"
+              data-mr="आपला स्क्रीन कॅप्चर करण्यासाठी टप्प्याटप्प्याने मार्गदर्शक">
+            Step-by-step guide to capture your screen.
+          </p>
+        </div>
+      </a>
+
+      <a href="ringtone.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card category-card">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-music text-3xl text-white"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2" style="color: #1e3a8a;"
+              data-en="How to Set Ringtones & Notifications"
+              data-hi="रिंगटोन और नोटिफिकेशन सेट करें"
+              data-mr="रिंगटोन आणि सूचना सेट करा">
+            How to Set Ringtones & Notifications
+          </h3>
+          <p class="text-gray-600 mb-4"
+              data-en="Learn how to personalize ringtones and alerts."
+              data-hi="रिंगटोन और अलर्ट को व्यक्तिगत बनाना सीखें"
+              data-mr="रिंगटोन आणि अलर्ट कसे वैयक्तिक करावे ते शिका">
+            Learn how to personalize ringtones and alerts.
+          </p>
+        </div>
+      </a>
+
+      <a href="notification.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card category-card">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 bg-gradient-to-br from-rose-400 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-volume-xmark text-3xl text-white"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2" style="color: #1e3a8a;"
+              data-en="How to Mute Unnecessary Notifications"
+              data-hi="अनावश्यक नोटिफिकेशन म्यूट करें"
+              data-mr="अनावश्यक सूचना म्यूट करा">
+            How to Mute Unnecessary Notifications
+          </h3>
+          <p class="text-gray-600 mb-4"
+              data-en="Keep your phone distraction-free by muting unwanted alerts."
+              data-hi="अनचाहे अलर्ट को म्यूट करके अपने फोन को ध्यान-भंग मुक्त रखें"
+              data-mr="नको असलेले अलर्ट म्यूट करून आपला फोन विचलित-मुक्त ठेवा">
+            Keep your phone distraction-free by muting unwanted alerts.
+          </p>
+        </div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Initialize AOS
+  AOS.init({ duration: 800, easing: 'ease-out-cubic', once: true, offset: 100 });
+
+  // Senior Mode Toggle
+  const seniorModeToggle = document.getElementById('toggle-senior-mode');
+  let seniorModeActive = false;
+
+  seniorModeToggle?.addEventListener('click', () => {
+    seniorModeActive = !seniorModeActive;
+    if (seniorModeActive) {
+      document.body.classList.add('senior-mode');
+      seniorModeToggle.style.backgroundColor = '#0aff99';
+    } else {
+      document.body.classList.remove('senior-mode');
+      seniorModeToggle.style.backgroundColor = '#0aff99';
+    }
+  });
+
+  // LANGUAGE: Load from localStorage (set by index.html)
+  document.addEventListener('DOMContentLoaded', () => {
+    const lang = localStorage.getItem('techSathiLanguage') || 'en';
+        
+    // Apply language to all translatable elements
+    document.querySelectorAll(`[data-${lang}]`).forEach(el => {
+      el.textContent = el.getAttribute(`data-${lang}`);
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,757 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="How to Set Reminders in Google Calendar - Tech Sathi"
+           data-hi="Google Calendar में रिमाइंडर कैसे सेट करें - टेक साथी"
+           data-mr="Google Calendar मध्ये रिमाइंडर कसे सेट करावे - टेक साथी">
+        How to Set Reminders in Google Calendar - Tech Sathi
+    </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+      * {
+        font-family: 'Poppins', Arial, sans-serif;
+      }
+
+      .hero-bg {
+        background: #A0D9E3;
+        position: relative;
+      }
+
+      .warm-bg {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
+      }
+
+      .warm-card {
+        background: white;
+        border-radius: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+      }
+
+      .warm-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      }
+
+      .large-button {
+        min-height: 4rem;
+        min-width: 8rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 1rem;
+      }
+
+      .extra-large-text {
+        font-size: 1.125rem;
+        line-height: 1.75;
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #3b82f6;
+        border-radius: 4px;
+      }
+      
+      .fixed-buttons {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        z-index: 9999;
+      }
+
+      .senior-mode {
+        font-size: 1.25rem !important;
+      }
+      
+      .senior-mode h1 { font-size: 2.5rem !important; }
+      .senior-mode h2 { font-size: 2rem !important; }
+      .senior-mode h3 { font-size: 1.75rem !important; }
+      .senior-mode p { font-size: 1.5rem !important; }
+      .senior-mode button { font-size: 1.25rem !important; }
+      
+      .step-number {
+        width: 3rem;
+        height: 3rem;
+      }
+      
+      .step-text {
+        flex: 1;
+      }
+      
+      .step-image-container {
+        flex: 1;
+      }
+      
+      .step-image {
+        width: 100%;
+        height: auto;
+        border-radius: 1rem;
+        margin-top: 1rem;
+      }
+
+      .step-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      @media (min-width: 768px) {
+        .step-content {
+          flex-direction: row;
+          text-align: left;
+          gap: 2rem;
+        }
+        .step-image {
+          margin-top: 0;
+        }
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      .animate-in {
+        animation: fadeInDown 0.6s ease-out forwards;
+      }
+
+      .galaxy-orb {
+        position: fixed;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        background: radial-gradient(
+          circle at 40% 40%,
+          rgba(100, 200, 255, 0.5),
+          rgba(150, 100, 255, 0.4) 40%,
+          rgba(255, 100, 200, 0.3) 70%,
+          transparent 90%
+        );
+        filter: blur(6px);
+        animation: pulse-orb 4s ease-in-out infinite;
+        opacity: 0.4;
+      }
+      @keyframes pulse-orb {
+        0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.7; }
+        50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.9; }
+      }
+
+      .sparkle {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translate(0, 0) rotate(0deg); }
+        25% { transform: translate(50px, -30px) rotate(90deg); }
+        50% { transform: translate(0, -60px) rotate(180deg); }
+        75% { transform: translate(-50px, -30px) rotate(270deg); }
+      }
+
+      .progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0%;
+        height: 4px;
+        background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+        z-index: 1000;
+        transition: width 0.3s ease;
+      }
+    </style>
+</head>
+<body class="warm-bg min-h-screen">
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Galaxy Orb Element -->
+    <div id="following-orb" class="galaxy-orb"></div>
+
+    <!-- Fixed Buttons -->
+    <div class="fixed-buttons">
+        <button id="toggle-senior-mode" 
+                class="large-button text-white rounded-full shadow-lg transition-all duration-300" 
+                style="background-color: #0aff99;"
+                title="Toggle Senior Mode"
+                aria-label="Toggle Senior Mode">
+            <i class="fas fa-universal-access text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header class="hero-bg text-white shadow-lg relative z-10 overflow-hidden">
+      <div class="container mx-auto px-6 py-6">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
+              <i class="fas fa-heart text-xl text-white"></i>
+            </div>
+            <div>
+              <h1 class="text-2xl" style="color: #de3163; font-family: 'Pacifico', cursive;" data-en="Tech Sathi" data-hi="टेक साथी" data-mr="टेक साथी">Tech Sathi</h1>
+              <p class="text-sm" style="color: #1D3557;" data-en="Easy Tech for Everyone" data-hi="सबके लिए आसान तकनीक" data-mr="सर्वांसाठी सोपे तंत्रज्ञान">Easy Tech for Everyone</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="flex items-center space-x-4">
+          <button onclick="window.history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
+            <i class="fas fa-arrow-left text-xl"></i>
+          </button>
+          <div>
+            <h2 class="text-3xl font-bold" style="color: #1e3a8a;" 
+                data-en="How to Set Reminders in Google Calendar"
+                data-hi="Google Calendar में रिमाइंडर कैसे सेट करें"
+                data-mr="Google Calendar मध्ये रिमाइंडर कसे सेट करावे">
+              How to Set Reminders in Google Calendar
+            </h2>
+            <p class="extra-large-text" style="color: #1D3557;" 
+               data-en="Never miss important tasks and events"
+               data-hi="महत्वपूर्ण कार्य और घटनाओं को कभी न भूलें"
+               data-mr="महत्त्वाच्या कामगिरी आणि घटना कधीही चुकू नका">
+              Never miss important tasks and events
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Background Icons -->
+      <div class="absolute top-10 left-10 text-6xl" style="color: rgba(255, 255, 255, 0.3);">
+        <i class="far fa-calendar-alt"></i>
+      </div>
+      <div class="absolute bottom-10 right-10 text-6xl" style="color: rgba(255, 255, 255, 0.3);">
+        <i class="far fa-bell"></i>
+      </div>
+    </header>
+
+    <main class="px-4 py-8 md:px-6 md:py-12 max-w-6xl mx-auto">
+        <!-- Intro Section -->
+        <section class="mb-8 md:mb-12">
+            <div class="warm-card p-6 md:p-8 animate-in">
+                <div class="text-center mb-6 md:mb-8">
+                    <div class="w-16 h-16 md:w-20 md:h-20 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="far fa-calendar-alt text-2xl md:text-3xl text-white"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4"
+                        data-en="Why Use Google Calendar Reminders?"
+                        data-hi="Google Calendar रिमाइंडर का उपयोग क्यों करें?"
+                        data-mr="Google Calendar रिमाइंडर्स का वापर का करावा?">
+                        Why Use Google Calendar Reminders?
+                    </h2>
+                    <p class="extra-large-text max-w-4xl mx-auto text-gray-600 mb-6"
+                       data-en="Google Calendar reminders help you stay on top of your tasks and never miss important deadlines. They sync across all your devices and can be set to repeat as needed."
+                       data-hi="Google Calendar रिमाइंडर आपको अपने कार्यों पर नज़र रखने और महत्वपूर्ण समय सीमाओं को न चूकने में मदद करते हैं। वे आपके सभी उपकरणों पर सिंक होते हैं और आवश्यकतानुसार दोहराने के लिए सेट किए जा सकते हैं।"
+                       data-mr="Google Calendar रिमाइंडर्स तुम्हाला तुमच्या कामावर लक्ष ठेवण्यास आणि महत्त्वाच्या मुदतपत्रिका चुकवू नयेत मदत करतात. ते तुमच्या सर्व उपकरणांवर सिंक होतात आणि आवश्यकतेनुसार पुनरावृत्ती करण्यासाठी सेट केले जाऊ शकतात.">
+                        Google Calendar reminders help you stay on top of your tasks and never miss important deadlines. They sync across all your devices and can be set to repeat as needed.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Steps Section -->
+        <section class="mb-12 md:mb-16">
+            <h2 class="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-center text-gray-900"
+                data-en="Easy Steps to Set Reminders"
+                data-hi="रिमाइंडर सेट करने के आसान चरण"
+                data-mr="रिमाइंडर्स सेट करण्याच्या सोप्या पायऱ्या">
+                Easy Steps to Set Reminders
+            </h2>
+            
+            <div class="space-y-4 md:space-y-6">
+                <!-- Step 1 -->
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">1</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Open Google Calendar"
+                                    data-hi="Google Calendar खोलें"
+                                    data-mr="Google Calendar उघडा">
+                                    Open Google Calendar
+                                </h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4"
+                               data-en="Go to calendar.google.com in your web browser or open the Google Calendar app on your phone or tablet."
+                               data-hi="अपने वेब ब्राउज़र में calendar.google.com पर जाएं या अपने फोन या टैबलेट पर Google Calendar ऐप खोलें।"
+                               data-mr="तुमच्या वेब ब्राउझरमध्ये calendar.google.com वर जा किंवा तुमच्या फोन किंवा टॅब्लेटवर Google Calendar अॅप उघडा.">
+                                Go to calendar.google.com in your web browser or open the Google Calendar app on your phone or tablet.
+                            </p>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/rem1.png" 
+                                 alt="Google Calendar interface" 
+                                 class="step-image"
+                                 onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23e5e7eb%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%239ca3af%22 font-size=%2224%22%3EGoogle Calendar%3C/text%3E%3C/svg%3E'">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">2</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Start a New Entry"
+                                    data-hi="नई एंट्री शुरू करें"
+                                    data-mr="नवीन नोंद सुरू करा">
+                                    Start a New Entry
+                                </h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4"
+                               data-en="Click on an empty time slot on your calendar, or click the 'Create' button (usually a multicolored circle with a plus sign) in the top-left corner."
+                               data-hi="अपने कैलेंडर पर किसी खाली समय स्लॉट पर क्लिक करें, या ऊपर-बाएं कोने में 'बनाएं' बटन (आमतौर पर एक प्लस चिह्न के साथ एक बहुरंगी वृत्त) पर क्लिक करें।"
+                               data-mr="तुमच्या कॅलेंडरवरील कोणत्याही रिकाम्या वेळेच्या स्लॉटवर क्लिक करा किंवा वरच्या डाव्या कोपऱ्यातील 'तयार करा' बटणावर (सहसा अधिक चिन्हासह एक बहुरंगी वर्तुळ) क्लिक करा.">
+                                Click on an empty time slot on your calendar, or click the 'Create' button (usually a multicolored circle with a plus sign) in the top-left corner.
+                            </p>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/rem2.png" 
+                                 alt="Create new event button" 
+                                 class="step-image"
+                                 onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23e5e7eb%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%239ca3af%22 font-size=%2224%22%3ECreate Button%3C/text%3E%3C/svg%3E'">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">3</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Select 'Task'"
+                                    data-hi="'टास्क' चुनें"
+                                    data-mr="'कार्य' निवडा">
+                                    Select 'Task'
+                                </h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4"
+                               data-en="In the pop-up window, click on the 'Task' tab (instead of 'Event' or 'Appointment Schedule'). This will open the task creation panel."
+                               data-hi="पॉप-अप विंडो में, 'टास्क' टैब पर क्लिक करें ('इवेंट' या 'अपॉइंटमेंट शेड्यूल' के बजाय)। यह टास्क निर्माण पैनल खोलेगा।"
+                               data-mr="पॉप-अप विंडोमध्ये, 'कार्य' टॅबवर क्लिक करा ('इव्हेंट' किंवा 'अपॉइंटमेंट वेळापत्रक' ऐवजी). हे कार्य निर्मिती पॅनेल उघडेल.">
+                                In the pop-up window, click on the 'Task' tab (instead of 'Event' or 'Appointment Schedule'). This will open the task creation panel.
+                            </p>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/rem3.png" 
+                                 alt="Task tab in Google Calendar" 
+                                 class="step-image"
+                                 onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23e5e7eb%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%239ca3af%22 font-size=%2224%22%3ETask Tab%3C/text%3E%3C/svg%3E'">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">4</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Enter Task Details"
+                                    data-hi="टास्क विवरण दर्ज करें"
+                                    data-mr="कार्य तपशील प्रविष्ट करा">
+                                    Enter Task Details
+                                </h3>
+                            </div>
+                            <ul class="list-disc pl-5 text-base text-gray-600 mb-3 md:mb-4 space-y-2">
+                                <li data-en="Give your task a Title (e.g., 'Call Doctor')"
+                                    data-hi="अपने कार्य को एक शीर्षक दें (जैसे, 'डॉक्टर को कॉल करें')"
+                                    data-mr="तुमच्या कार्याला शीर्षक द्या (उदा., 'डॉक्टरांना कॉल करा')">
+                                    Give your task a Title (e.g., "Call Doctor")
+                                </li>
+                                <li data-en="Set the Date and Time for when you want to be reminded"
+                                    data-hi="वह तिथि और समय सेट करें जब आपको याद दिलाया जाना चाहिए"
+                                    data-mr="तुम्हाला जेव्हा आठवण करून द्यावी अशी तारीख आणि वेळ सेट करा">
+                                    Set the Date and Time for when you want to be reminded
+                                </li>
+                                <li data-en="Add a Description or notes if needed"
+                                    data-hi="यदि आवश्यक हो तो विवरण या नोट्स जोड़ें"
+                                    data-mr="आवश्यक असल्यास वर्णन किंवा नोट्स जोडा">
+                                    Add a Description or notes if needed
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/rem4.png" 
+                                 alt="Task details in Google Calendar" 
+                                 class="step-image"
+                                 onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23e5e7eb%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%239ca3af%22 font-size=%2224%22%3ETask Details%3C/text%3E%3C/svg%3E'">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">5</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Set Recurrence (Optional)"
+                                    data-hi="पुनरावृत्ति सेट करें (वैकल्पिक)"
+                                    data-mr="पुनरावृत्ती सेट करा (पर्यायी)">
+                                    Set Recurrence (Optional)
+                                </h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4"
+                               data-en="If you need the task to repeat, click on 'Does not repeat' and select a frequency (e.g., Daily, Weekly, Monthly) from the dropdown menu. You can customize the recurrence pattern as needed."
+                               data-hi="यदि आप चाहते हैं कि कार्य दोहराया जाए, तो 'दोहराएं नहीं' पर क्लिक करें और ड्रॉपडाउन मेनू से एक आवृत्ति (जैसे, दैनिक, साप्ताहिक, मासिक) चुनें। आप आवश्यकतानुसार पुनरावृत्ति पैटर्न को अनुकूलित कर सकते हैं।"
+                               data-mr="जर तुम्हाला कार्य पुनरावृत्ती करायचे असेल तर, 'पुनरावृत्ती करू नका' वर क्लिक करा आणि ड्रॉपडाऊन मेनूमधून वारंवारता (उदा., दररोज, साप्ताहिक, मासिक) निवडा. तुम्ही आवश्यकतेनुसार पुनरावृत्ती पॅटर्न सानुकूलित करू शकता.">
+                                If you need the task to repeat, click on 'Does not repeat' and select a frequency (e.g., Daily, Weekly, Monthly) from the dropdown menu. You can customize the recurrence pattern as needed.
+                            </p>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/rem5.png" 
+                                 alt="Recurrence options in Google Calendar" 
+                                 class="step-image"
+                                 onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23e5e7eb%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%239ca3af%22 font-size=%2224%22%3ERecurrence%3C/text%3E%3C/svg%3E'">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color:#6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">6</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Save Your Reminder"
+                                    data-hi="अपना रिमाइंडर सेव करें"
+                                    data-mr="तुमचे रिमाइंडर जतन करा">
+                                    Save Your Reminder
+                                </h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4"
+                               data-en="Click 'Save' to create your reminder. The task will appear on your calendar at the specified time, and you'll receive a notification when it's due."
+                               data-hi="अपना रिमाइंडर बनाने के लिए 'सेव' पर क्लिक करें। कार्य निर्दिष्ट समय पर आपके कैलेंडर पर दिखाई देगा, और जब यह निर्धारित होगा तो आपको एक सूचना प्राप्त होगी।"
+                               data-mr="तुमचे रिमाइंडर तयार करण्यासाठी 'जतन करा' वर क्लिक करा. कार्य निर्दिष्ट केलेल्या वेळी तुमच्या कॅलेंडरवर दिसेल आणि जेव्हा ते देय असेल तेव्हा तुम्हाला एक सूचना प्राप्त होईल.">
+                                Click 'Save' to create your reminder. The task will appear on your calendar at the specified time, and you'll receive a notification when it's due.
+                            </p>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/rem6.png" 
+                                 alt="Save button in Google Calendar" 
+                                 class="step-image"
+                                 onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23e5e7eb%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%239ca3af%22 font-size=%2224%22%3ESave Button%3C/text%3E%3C/svg%3E'">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section class="mb-12">
+            <div class="warm-card p-6 md:p-8 animate-in">
+                <h2 class="text-xl md:text-2xl font-bold text-center mb-6 text-gray-900"
+                    data-en="Helpful Tips for Using Reminders"
+                    data-hi="रिमाइंडर का उपयोग करने के लिए उपयोगी सुझाव"
+                    data-mr="रिमाइंडर्स वापरण्यासाठी उपयुक्त टिपा">
+                    Helpful Tips for Using Reminders
+                </h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h3 class="font-bold text-blue-800 mb-2"
+                            data-en="Use Clear, Specific Titles"
+                            data-hi="स्पष्ट, विशिष्ट शीर्षकों का उपयोग करें"
+                            data-mr="स्पष्ट, विशिष्ट शीर्षके वापरा">
+                            Use Clear, Specific Titles
+                        </h3>
+                        <p class="text-blue-700"
+                           data-en="Instead of 'Meeting,' try 'Team Stand-up with Marketing'"
+                           data-hi="'मीटिंग' के बजाय, 'मार्केटिंग टीम के साथ स्टैंड-अप' आज़माएं"
+                           data-mr="'मीटिंग' ऐवजी, 'मार्केटिंग सोबत टीम स्टँड-अप' वापरून पहा">
+                            Instead of "Meeting," try "Team Stand-up with Marketing"
+                        </p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h3 class="font-bold text-green-800 mb-2"
+                            data-en="Set Multiple Reminders"
+                            data-hi="एकाधिक रिमाइंडर सेट करें"
+                            data-mr="अनेक रिमाइंडर्स सेट करा">
+                            Set Multiple Reminders
+                        </h3>
+                        <p class="text-green-700"
+                           data-en="For important events, set reminders at different intervals (e.g., 1 day before and 1 hour before)"
+                           data-hi="महत्वपूर्ण कार्यक्रमों के लिए, विभिन्न अंतराल पर रिमाइंडर सेट करें (जैसे, 1 दिन पहले और 1 घंटा पहले)"
+                           data-mr="महत्त्वाच्या कार्यक्रमांसाठी, वेगवेगळ्या अंतराने रिमाइंडर्स सेट करा (उदा., 1 दिवस आधी आणि 1 तास आधी)">
+                            For important events, set reminders at different intervals (e.g., 1 day before and 1 hour before)
+                        </p>
+                    </div>
+                    <div class="bg-yellow-50 p-4 rounded-lg">
+                        <h3 class="font-bold text-yellow-800 mb-2"
+                            data-en="Use Color Coding"
+                            data-hi="रंग कोडिंग का उपयोग करें"
+                            data-mr="रंग कोडिंग वापरा">
+                            Use Color Coding
+                        </h3>
+                        <p class="text-yellow-700"
+                           data-en="Assign different colors to different types of tasks for easy visual identification"
+                           data-hi="आसान दृश्य पहचान के लिए विभिन्न प्रकार के कार्यों को अलग-अलग रंग दें"
+                           data-mr="सोप्या दृश्य ओळखीसाठी वेगवेगळ्या प्रकारच्या कार्यांना वेगवेगळे रंग नियुक्त करा">
+                            Assign different colors to different types of tasks for easy visual identification
+                        </p>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-lg">
+                        <h3 class="font-bold text-purple-800 mb-2"
+                            data-en="Sync Across Devices"
+                            data-hi="डिवाइस पर सिंक करें"
+                            data-mr="डिव्हाइसेसवर समक्रमित करा">
+                            Sync Across Devices
+                        </h3>
+                        <p class="text-purple-700"
+                           data-en="Make sure you're signed in to the same Google account on all your devices to see reminders everywhere"
+                           data-hi="सुनिश्चित करें कि आप सभी उपकरणों पर एक ही Google खाते में साइन इन हैं ताकि आपको हर जगह रिमाइंडर दिखाई दें"
+                           data-mr="तुम्ही सर्व डिव्हाइसेसवर एकाच Google खात्यात साइन इन आहात याची खात्री करा जेणेकरून तुम्हाला सर्वत्र रिमाइंडर्स दिसतील">
+                            Make sure you're signed in to the same Google account on all your devices to see reminders everywhere
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-2xl font-bold mb-6"
+                data-en="Need More Help?"
+                data-hi="और मदद चाहिए?"
+                data-mr="अजून मदत हवी आहे?"
+                style="color: #de3163; font-family: 'Pacifico', cursive;">
+                Need More Help?
+            </h2>
+            <p class="text-gray-300 mb-8 max-w-2xl mx-auto"
+               data-en="If you're still having trouble with Google Calendar reminders, our team is here to help!"
+               data-hi="यदि आपको अभी भी Google Calendar रिमाइंडर के साथ परेशानी हो रही है, तो हमारी टीम आपकी मदद के लिए यहां है!"
+               data-mr="जर तुम्हाला अजूनही Google Calendar रिमाइंडर्ससह समस्या येत असेल, तर आमची टीम मदतीसाठी येथे आहे!">
+                If you're still having trouble with Google Calendar reminders, our team is here to help!
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <a href="tel:+1234567890" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full transition duration-300 flex items-center">
+                    <i class="fas fa-phone-alt mr-2"></i>
+                    <span data-en="Call Us" data-hi="हमें कॉल करें" data-mr="आम्हाला कॉल करा">Call Us</span>
+                </a>
+                <a href="mailto:help@techsathi.com" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-full transition duration-300 flex items-center">
+                    <i class="fas fa-envelope mr-2"></i>
+                    <span data-en="Email Us" data-hi="हमें ईमेल करें" data-mr="आम्हाला ईमेल करा">Email Us</span>
+                </a>
+                <a href="#" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-full transition duration-300 flex items-center">
+                    <i class="fas fa-comment-dots mr-2"></i>
+                    <span data-en="Live Chat" data-hi="लाइव चैट" data-mr="थेट चॅट">Live Chat</span>
+                </a>
+            </div>
+            <p class="text-gray-400 text-sm"
+               data-en="© 2023 Tech Sathi. All rights reserved."
+               data-hi="© 2023 टेक साथी। सर्वाधिकार सुरक्षित।"
+               data-mr="© 2023 टेक साथी. सर्व हक्क राखीव.">
+                © 2023 Tech Sathi. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Galaxy Orb Cursor Effect
+        const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        const followingOrb = document.getElementById('following-orb');
+
+        if (isTouch) {
+            document.body.style.cursor = 'default';
+            followingOrb.remove();
+            // Create floating orbs for touch devices
+            for (let i = 0; i < 3; i++) {
+                const orb = document.createElement('div');
+                orb.className = 'galaxy-orb';
+                orb.style.cssText = `
+                    position: fixed;
+                    width: ${60 + Math.random() * 40}px;
+                    height: ${60 + Math.random() * 40}px;
+                    left: ${10 + Math.random() * 80}%;
+                    top: ${20 + Math.random() * 60}%;
+                    animation: float ${10 + Math.random() * 10}s ease-in-out infinite ${Math.random() * 5}s;
+                    opacity: 0.6;
+                `;
+                document.body.appendChild(orb);
+            }
+        } else {
+            document.addEventListener('mousemove', e => {
+                followingOrb.style.left = e.clientX + 'px';
+                followingOrb.style.top = e.clientY + 'px';
+            });
+        }
+
+        // Sparkle Effect
+        const sparkleColors = ["#3b82f6", "#8b5cf6", "#ec4899"];
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement("div");
+            sparkle.classList.add("sparkle");
+
+            const color = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
+            const size = Math.random() * 15 + 5;
+            const angle = Math.random() * Math.PI * 2;
+            const distance = Math.random() * 50 + 10;
+
+            Object.assign(sparkle.style, {
+                backgroundColor: color,
+                boxShadow: `0 0 8px ${color}, 0 0 16px ${color}`,
+                width: `${size}px`,
+                height: `${size}px`,
+                left: `${x}px`,
+                top: `${y}px`,
+                opacity: '1',
+                transform: 'translate(-50%, -50%) scale(1)'
+            });
+
+            document.body.appendChild(sparkle);
+
+            sparkle.animate([
+                { opacity: 1, transform: 'translate(-50%, -50%) scale(1)' },
+                {
+                    opacity: 0,
+                    transform: `translate(calc(-50% + ${Math.cos(angle) * distance}px), calc(-50% + ${Math.sin(angle) * distance}px)) scale(0)`
+                }
+            ], {
+                duration: 1000,
+                easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+                fill: "forwards"
+            });
+
+            setTimeout(() => sparkle.remove(), 1000);
+        }
+
+        document.addEventListener("mousemove", (e) => createSparkle(e.clientX, e.clientY));
+        document.addEventListener("touchmove", (e) => {
+            const touch = e.touches[0];
+            if (touch) createSparkle(touch.clientX, touch.clientY);
+        }, { passive: true });
+
+        // Language Switching
+        function applyLanguage() {
+            const preferredLang = localStorage.getItem('preferredLang') || 'en';
+            document.querySelectorAll('[data-en]').forEach(el => {
+                const text = el.getAttribute(`data-${preferredLang}`);
+                if (text) {
+                    el.textContent = text;
+                }
+            });
+        }
+
+        // Apply language on page load
+        applyLanguage();
+        document.addEventListener('DOMContentLoaded', applyLanguage);
+
+        // Senior Mode Toggle
+        const seniorModeToggle = document.getElementById('toggle-senior-mode');
+        const body = document.body;
+
+        // Load saved senior mode state
+        const isSeniorMode = localStorage.getItem('seniorMode') === 'true';
+        if (isSeniorMode) {
+            body.classList.add('senior-mode');
+            seniorModeToggle.style.backgroundColor = '#facc15';
+            updateSeniorModeTitle(true);
+        }
+
+        function updateSeniorModeTitle(isOn) {
+            const preferredLang = localStorage.getItem('preferredLang') || 'en';
+            const titles = {
+                'en': isOn ? 'Senior Mode ON' : 'Toggle Senior Mode',
+                'hi': isOn ? 'वरिष्ठ मोड चालू' : 'वरिष्ठ मोड टॉगल करें',
+                'mr': isOn ? 'ज्येष्ठ मोड चालू' : 'ज्येष्ठ मोड टॉगल करा'
+            };
+            seniorModeToggle.title = titles[preferredLang];
+        }
+
+        seniorModeToggle.addEventListener('click', () => {
+            const isCurrentlySeniorMode = body.classList.contains('senior-mode');
+            if (isCurrentlySeniorMode) {
+                body.classList.remove('senior-mode');
+                seniorModeToggle.style.backgroundColor = '#0aff99';
+                updateSeniorModeTitle(false);
+                localStorage.setItem('seniorMode', 'false');
+            } else {
+                body.classList.add('senior-mode');
+                seniorModeToggle.style.backgroundColor = '#facc15';
+                updateSeniorModeTitle(true);
+                localStorage.setItem('seniorMode', 'true');
+            }
+        });
+
+        // Scroll Animations
+        const steps = document.querySelectorAll('.step-card');
+
+        const animateOnScroll = () => {
+            steps.forEach(step => {
+                const rect = step.getBoundingClientRect();
+                if (rect.top <= window.innerHeight * 0.75) {
+                    step.classList.add('animate-in');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('DOMContentLoaded', animateOnScroll);
+        window.addEventListener('resize', animateOnScroll);
+
+        animateOnScroll();
+
+        // Progress Bar
+        const updateProgressBar = () => {
+            const totalHeight = document.body.scrollHeight - window.innerHeight;
+            if (totalHeight <= 0) {
+                document.getElementById('progressBar').style.width = '100%';
+                return;
+            }
+            const scrollPosition = window.pageYOffset;
+            const progress = (scrollPosition / totalHeight) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        };
+
+        window.addEventListener('scroll', updateProgressBar);
+        window.addEventListener('DOMContentLoaded', updateProgressBar);
+        window.addEventListener('resize', updateProgressBar);
+    </script>
+</body>
+</html>

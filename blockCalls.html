@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="How to Block Unwanted Calls & Messages - Tech Sathi"
+           data-hi="अवांछित कॉल और संदेश कैसे ब्लॉक करें - टेक साथी"
+           data-mr="अवांछित कॉल आणि संदेश कसे ब्लॉक करावे - टेक साथी">
+        How to Block Unwanted Calls & Messages - Tech Sathi
+    </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        /* MOBILE FIRST - Base styles for mobile */
+
+        /* Text Sizes - Mobile First */
+        .extra-large-text {
+            font-size: 1.125rem;
+            line-height: 1.75;
+        }
+
+        /* Large buttons for mobile */
+        .large-button {
+            min-height: 3.5rem;
+            min-width: 3.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.75rem;
+        }
+
+        /* Voice buttons - mobile optimized */
+        .voice-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            min-height: 3rem;
+            font-size: 0.875rem;
+            padding: 0.75rem 1rem;
+        }
+
+        /* Background */
+        .warm-bg {
+            background: linear-gradient(135deg, #fef7cd 0%, #fce4ec 50%, #e8f5e8 100%);
+        }
+
+        /* Mobile-first step cards */
+        .step-card {
+            background: #ffffff;
+            border: 1px solid #77599e;
+            border-left: 4px solid #976db9;
+            transition: all 0.5s ease;
+            position: relative;
+            isolation: isolate;
+            color: #111827;
+            opacity: 0;
+            transform: translateY(20px);
+            margin-bottom: 1.5rem;
+        }
+
+        .step-card.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile hover effects - simplified */
+        .step-card:active,
+        .step-card:focus {
+            background: #f3f4f6;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Step images - mobile optimized */
+        .step-image {
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+        }
+
+        /* Step number circles - mobile */
+        .step-number {
+            width: 2.5rem;
+            height: 2.5rem;
+            flex-shrink: 0;
+        }
+
+        /* Fixed buttons positioning - mobile */
+        .fixed-buttons {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+
+        /* Header - mobile optimized */
+        .header-content {
+            padding: 1.5rem 1rem;
+        }
+
+        /* Tutorial steps - mobile layout */
+        .step-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            text-align: center;
+        }
+
+        .step-text {
+            order: 1;
+        }
+
+        .step-image-container {
+            order: 2;
+        }
+
+        /* Senior Mode - Mobile optimized */
+        .senior-mode {
+            font-size: 1.25rem !important;
+            line-height: 1.6 !important;
+        }
+
+        .senior-mode h1 {
+            font-size: 2rem !important;
+        }
+
+        .senior-mode h2 {
+            font-size: 1.75rem !important;
+        }
+
+        .senior-mode h3 {
+            font-size: 1.5rem !important;
+        }
+
+        .senior-mode .extra-large-text {
+            font-size: 1.25rem !important;
+            line-height: 1.6 !important;
+        }
+
+        .senior-mode button {
+            font-size: 1.125rem !important;
+            padding: 1rem 1.5rem !important;
+            min-height: 4rem !important;
+        }
+
+        .senior-mode .step-card {
+            background: white !important;
+            border: 2px solid #e5e7eb !important;
+            color: #111 !important;
+            padding: 1.5rem !important;
+        }
+
+        /* Voice button animations */
+        .voice-btn:hover,
+        .voice-btn:active {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .voice-btn.speaking {
+            animation: pulse-voice 1s ease-in-out infinite;
+        }
+
+        @keyframes pulse-voice {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        50% {
+                opacity: 1;
+                transform: scale(1) rotate(180deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0) rotate(360deg);
+            }
+        }
+
+        /* Icon Bounce */
+        .icon-bounce {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-8px); }
+            60% { transform: translateY(-4px); }
+        }
+
+        /* Header Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============ TABLET STYLES ============ */
+        @media (min-width: 768px) {
+            .extra-large-text {
+                font-size: 1.25rem;
+                line-height: 1.75;
+            }
+
+            .large-button {
+                min-height: 4rem;
+                min-width: 4rem;
+                font-size: 1.1rem;
+                padding: 1rem;
+            }
+
+            .voice-btn {
+                font-size: 1rem;
+                padding: 0.875rem 1.25rem;
+                min-height: 3.5rem;
+            }
+
+            .step-content {
+                flex-direction: row;
+                align-items: center;
+                text-align: left;
+            }
+
+            .step-text {
+                flex: 1;
+                order: 1;
+                padding-right: 1.5rem;
+            }
+
+            .step-image-container {
+                flex: 1;
+                order: 2;
+                max-width: 50%;
+            }
+
+            /* Alternate layout for even steps */
+            .step-card:nth-child(even) .step-content {
+                flex-direction: row-reverse;
+            }
+
+            .step-card:nth-child(even) .step-text {
+                padding-right: 0;
+                padding-left: 1.5rem;
+            }
+
+            .step-number {
+                width: 3rem;
+                height: 3rem;
+            }
+
+            .header-content {
+                padding: 2rem 1.5rem;
+            }
+
+            .fixed-buttons {
+                top: 1.5rem;
+                right: 1.5rem;
+                gap: 1rem;
+            }
+
+            /* Tablet hover effects */
+            .step-card:hover {
+                background: #f3f4f6;
+                transform: translateY(-4px);
+                box-shadow: 0 12px 30px rgba(180, 122, 75, 0.4);
+            }
+
+            .step-image:hover {
+                transform: scale(1.03);
+            }
+
+            .senior-mode h1 {
+                font-size: 2.5rem !important;
+            }
+
+            .senior-mode h2 {
+                font-size: 2rem !important;
+            }
+
+            .senior-mode h3 {
+                font-size: 1.75rem !important;
+            }
+        }
+
+        /* ============ DESKTOP STYLES ============ */
+        @media (min-width: 1024px) {
+            .extra-large-text {
+                font-size: 1.375rem;
+                line-height: 1.8;
+            }
+
+            .large-button {
+                min-height: 4.5rem;
+                min-width: 4.5rem;
+                font-size: 1.2rem;
+                padding: 1.25rem;
+            }
+
+            .voice-btn {
+                font-size: 1.125rem;
+                padding: 1rem 1.5rem;
+                min-height: 4rem;
+            }
+
+            .step-number {
+                width: 3.5rem;
+                height: 3.5rem;
+            }
+
+            .header-content {
+                padding: 3rem 2rem;
+            }
+
+            .fixed-buttons {
+                top: 2rem;
+                right: 2rem;
+                gap: 1.25rem;
+            }
+
+            /* Desktop hover effects with glow */
+            .step-card:hover {
+                background: #f3f4f6;
+                transform: translateY(-6px) scale(1.01);
+                box-shadow: 0 0 25px rgba(27, 20, 26, 0.6),
+                            0 0 50px rgba(59, 130, 246, 0.3),
+                            0 20px 40px rgba(0, 0, 0, 0.2);
+            }
+
+            .step-card:hover::before {
+                content: '';
+                position: absolute;
+                top: -2px;
+                left: -2px;
+                right: -2px;
+                bottom: -2px;
+                background: linear-gradient(45deg, #f63bd7, #8b5cf6, #06b6d4, #3b82f6);
+                border-radius: inherit;
+                z-index: -1;
+                opacity: 0;
+                animation: glow-border 2s linear infinite;
+                filter: blur(8px);
+            }
+
+            @keyframes glow-border {
+                0%, 100% { opacity: 0; }
+                50% { opacity: 1; }
+            }
+
+            .step-image:hover {
+                transform: scale(1.05);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            }
+
+            .senior-mode h1 {
+                font-size: 3.2rem !important;
+            }
+
+            .senior-mode h2 {
+                font-size: 2.6rem !important;
+            }
+
+            .senior-mode h3 {
+                font-size: 2.2rem !important;
+            }
+
+            .senior-mode .extra-large-text {
+                font-size: 1.6rem !important;
+            }
+
+            .senior-mode button {
+                font-size: 1.8rem !important;
+                padding: 1.5rem 3rem !important;
+                min-height: 5rem !important;
+            }
+        }
+
+        /* ============ LARGE DESKTOP STYLES ============ */
+        @media (min-width: 1280px) {
+            .extra-large-text {
+                font-size: 1.5rem;
+                line-height: 1.8;
+            }
+
+            .header-content {
+                padding: 4rem 2.5rem;
+            }
+        }
+
+        /* Reduce motion for accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+        }
+
+        .step-card {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .step-card.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            .step-card {
+                border: 2px solid #000;
+                background: #fff;
+            }
+
+            .voice-btn {
+                border: 2px solid #000;
+            }
+        }
+    </style>
+</head>
+<body class="warm-bg min-h-screen">
+
+    <div class="progress-bar" id="progressBar"></div>
+
+        }
+
+        // Apply language on page load
+        document.addEventListener('DOMContentLoaded', applyLanguage);
+
+        // ========== SENIOR MODE TOGGLE ==========
+        const seniorModeToggle = document.getElementById('toggle-senior-mode');
+        const body = document.body;
+
+        // Load saved senior mode state
+        const isSeniorMode = localStorage.getItem('seniorMode') === 'true';
+        if (isSeniorMode) {
+            body.classList.add('senior-mode');
+            seniorModeToggle.classList.replace('bg-purple-600', 'bg-yellow-500');
+            updateSeniorModeTitle(true);
+        }
+
+        function updateSeniorModeTitle(isOn) {
+            const preferredLang = localStorage.getItem('preferredLang') || 'en';
+            const titles = {
+                'en': isOn ? 'Senior Mode ON' : 'Toggle Senior Mode',
+                'hi': isOn ? 'वरिष्ठ मोड चालू' : 'वरिष्ठ मोड टॉगल करें',
+                'mr': isOn ? 'ज्येष्ठ मोड चालू' : 'ज्येष्ठ मोड टॉगल करा'
+            };
+            seniorModeToggle.title = titles[preferredLang];
+        }
+
+        seniorModeToggle.addEventListener('click', () => {
+            if (body.classList.contains('senior-mode')) {
+                body.classList.remove('senior-mode');
+                seniorModeToggle.classList.replace('bg-yellow-500', 'bg-purple-600');
+                updateSeniorModeTitle(false);
+                localStorage.setItem('seniorMode', 'false');
+            } else {
+                body.classList.add('senior-mode');
+                seniorModeToggle.classList.replace('bg-purple-600', 'bg-yellow-500');
+                updateSeniorModeTitle(true);
+                localStorage.setItem('seniorMode', 'true');
+            }
+        });
+
+        
+
+
+
+        });
+
+        // ========== SCROLL ANIMATIONS ==========
+        function animateOnScroll() {
+            const cards = document.querySelectorAll('.step-card:not(.animate-in)');
+            const windowHeight = window.innerHeight;
+
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                if (cardTop < windowHeight * 0.85) {
+                    card.classList.add('animate-in');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+
+        // ========== PROGRESS BAR ==========
+        function updateProgressBar() {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = Math.min((scrollTop / docHeight) * 100, 100);
+            document.getElementById('progressBar').style.width = scrollPercent + '%';
+        }
+
+        window.addEventListener('scroll', updateProgressBar);
+
+        // ========== VOICE FUNCTIONALITY ==========
+        let currentSpeech = null;
+        let voices = [];
+
+        function loadVoices() {
+            voices = speechSynthesis.getVoices();
+        }
+
+        speechSynthesis.addEventListener('voiceschanged', loadVoices);
+        loadVoices();
+
+        function getVoiceTexts() {
+            const preferredLang = localStorage.getItem('preferredLang') || 'en';
+            
+            const voiceTexts = {
+                'en': {
+                    step1: 'Step 1: Open Your Phone App and Find the Number. Tap the Phone app. Go to your Recents or Call History to see the list of numbers that called you.',
+                    step2: 'Step 2: Tap the Number and Select Block. Tap the unwanted number, then look for an i icon, or a three dot menu, or an option that says Block this Caller.',
+                    step3: 'Step 3: Block Unwanted Text Messages. Open the Messages app. Tap the conversation, look for the three dot menu, and choose Block and report spam.',
+                    step4: 'Step 4: Turn on Call Filtering. Go to Settings, then Phone. Turn on the feature that silences calls from numbers not in your contacts.',
+                    allInstructions: 'How to Block Unwanted Calls and Messages Tutorial. Unwanted calls and texts can be annoying and sometimes risky. Learn simple steps to block specific numbers or use built-in tools to stop the noise. Step 1: Open Your Phone App and Find the Number. Tap the Phone app. Go to your Recents or Call History to see the list of numbers that called you. Step 2: Tap the Number and Select Block. Tap the unwanted number, then look for an i icon, or a three dot menu, or an option that says Block this Caller. Step 3: Block Unwanted Text Messages. Open the Messages app. Tap the conversation, look for the three dot menu, and choose Block and report spam. Step 4: Turn on Call Filtering. Go to Settings, then Phone. Turn on the feature that silences calls from numbers not in your contacts.'
+                },
+                'hi': {
+                    step1: 'चरण 1: अपना फोन ऐप खोलें और नंबर खोजें। फोन ऐप पर टैप करें। उन नंबरों की सूची देखने के लिए अपने रीसेंट्स या कॉल हिस्ट्री पर जाएं जिन्होंने आपको कॉल किया था।',
+                    step2: 'चरण 2: नंबर पर टैप करें और ब्लॉक चुनें। अवांछित नंबर पर टैप करें, फिर एक आई आइकन, या एक तीन-डॉट मेन्यू, या एक विकल्प खोजें जो इस कॉलर को ब्लॉक करें कहता है।',
+                    step3: 'चरण 3: अवांछित टेक्स्ट संदेश ब्लॉक करें। संदेश ऐप खोलें। बातचीत पर टैप करें, तीन-डॉट मेन्यू खोजें, और ब्लॉक और स्पैम की रिपोर्ट करें चुनें।',
+                    step4: 'चरण 4: कॉल फिल्टरिंग चालू करें। सेटिंग्स पर जाएं, फिर फोन। उस सुविधा को चालू करें जो आपके संपर्कों में नहीं हैं नंबरों से कॉल को शांत करती है।',
+                    allInstructions: 'अवांछित कॉल और संदेश कैसे ब्लॉक करें ट्यूटोरियल। अवांछित कॉल और टेक्स्ट परेशान करने वाले और कभी-कभी जोखिम भरे हो सकते हैं। विशिष्ट नंबरों को ब्लॉक करने के लिए सरल चरणों को सीखें। चरण 1: अपना फोन ऐप खोलें और नंबर खोजें। चरण 2: नंबर पर टैप करें और ब्लॉक चुनें। चरण 3: अवांछित टेक्स्ट संदेश ब्लॉक करें। चरण 4: कॉल फिल्टरिंग चालू करें।'
+                },
+                'mr': {
+                    step1: 'पायरी 1: आपले फोन अॅप उघडा आणि नंबर शोधा। फोन अॅप वर टॅप करा। तुम्हाला कॉल करणाऱ्या नंबरांची यादी पाहण्यासाठी तुमच्या अलीकडील किंवा कॉल इतिहास वर जा।',
+                    step2: 'पायरी 2: नंबर वर टॅप करा आणि ब्लॉक निवडा। अवांछित नंबर वर टॅप करा, नंतर आय आयकॉन, किंवा तीन-डॉट मेन्यू, किंवा या कॉलरला ब्लॉक करा असा पर्याय शोधा।',
+                    step3: 'पायरी 3: अवांछित मजकूर संदेश ब्लॉक करा। संदेश अॅप उघडा। संभाषण वर टॅप करा, तीन-डॉट मेन्यू शोधा, आणि ब्लॉक आणि स्पॅमची तक्रार करा निवडा।',
+                    step4: 'पायरी 4: कॉल फिल्टरिंग चालू करा। सेटिंग्स वर जा, नंतर फोन। तुमच्या संपर्कांमध्ये नसलेल्या नंबरांकडून येणारे कॉल मूक करणारे वैशिष्ट्य चालू करा।',
+                    allInstructions: 'अवांछित कॉल आणि संदेश कसे ब्लॉक करावे ट्यूटोरियल। अवांछित कॉल आणि मजकूर त्रासदायक आणि कधीकधी जोखमीचे असू शकतात। विशिष्ट नंबर ब्लॉक करण्यासाठी सोप्या पायऱ्या शिका। पायरी 1: आपले फोन अॅप उघडा आणि नंबर शोधा। पायरी 2: नंबर वर टॅप करा आणि ब्लॉक निवडा। पायरी 3: अवांछित मजकूर संदेश ब्लॉक करा। पायरी 4: कॉल फिल्टरिंग चालू करा।'
+                }
+            };
+            
+            return voiceTexts[preferredLang];
+        }
+
+        function speakText(text) {
+            if (currentSpeech) {
+                speechSynthesis.cancel();
+            }
+
+            const utterance = new SpeechSynthesisUtterance(text);
+
+            const preferredVoice = voices.find(voice =>
+                voice.lang.includes('en') && (voice.name.toLowerCase().includes('female') || voice.name.toLowerCase().includes('woman'))
+            ) || voices.find(voice => voice.lang.includes('en')) || voices[0];
+
+            if (preferredVoice) {
+                utterance.voice = preferredVoice;
+            }
+
+            utterance.rate = 0.75; // Slower for seniors
+            utterance.pitch = 1.1;
+            utterance.volume = 0.9;
+
+            const voiceButtons = document.querySelectorAll('.voice-btn');
+            voiceButtons.forEach(btn => btn.classList.add('speaking'));
+
+            utterance.addEventListener('end', () => {
+                voiceButtons.forEach(btn => btn.classList.remove('speaking'));
+                currentSpeech = null;
+            });
+
+            currentSpeech = utterance;
+            speechSynthesis.speak(utterance);
+        }
+
+        function speakStep1() {
+            const texts = getVoiceTexts();
+            speakText(texts.step1);
+        }
+
+        function speakStep2() {
+            const texts = getVoiceTexts();
+            speakText(texts.step2);
+        }
+
+        function speakStep3() {
+            const texts = getVoiceTexts();
+            speakText(texts.step3);
+        }
+
+        function speakStep4() {
+            const texts = getVoiceTexts();
+            speakText(texts.step4);
+        }
+
+        // Global voice button
+        document.getElementById('global-voice-btn').addEventListener('click', () => {
+            const texts = getVoiceTexts();
+            speakText(texts.allInstructions);
+        });
+
+        // ========== ACCESSIBILITY IMPROVEMENTS ==========
+
+        // Keyboard navigation for voice buttons
+        document.querySelectorAll('.voice-btn').forEach(btn => {
+            btn.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    btn.click();
+                }
+            });
+        });
+
+        // Focus management for better keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && currentSpeech) {
+                speechSynthesis.cancel();
+                document.querySelectorAll('.voice-btn').forEach(btn => {
+                    btn.classList.remove('speaking');
+                });
+                currentSpeech = null;
+            }
+        });
+
+        // Auto-scroll to content when senior mode is toggled
+        seniorModeToggle.addEventListener('click', () => {
+            setTimeout(() => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }, 100);
+        });
+
+        // ========== INITIAL ANIMATIONS ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const cards = document.querySelectorAll('.step-card');
+                cards.forEach((card, index) => {
+                    setTimeout(() => {
+                        card.classList.add('animate-in');
+                    }, index * 100);
+                });
+            }, 100);
+        });
+
+    </script>
+
+</body>
+</html>

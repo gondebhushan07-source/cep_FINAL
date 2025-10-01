@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stay Safe Online - Tech Sathi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'poppins': ['Poppins', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            },
+            accent: {
+              50: '#fefce8',
+              100: '#fef9c3',
+              200: '#fef08a',
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+              700: '#a16207',
+              800: '#854d0e',
+              900: '#713f12',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    * {
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+
+    .hero-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      position: relative;
+    }
+
+    .warm-bg {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
+    }
+
+    /* SOLID WHITE CARDS – NO TRANSPARENCY */
+    .warm-card,
+    .dark-card {
+      background: white;
+      border-radius: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+
+    .warm-card:hover,
+    .dark-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .large-button {
+      min-height: 4rem;
+      min-width: 8rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 1rem;
+    }
+
+    .extra-large-text {
+      font-size: 1.125rem;
+      line-height: 1.75;
+    }
+
+    /* Cherry Red Title */
+    .stay-connected-title {
+      color: #dc2626 !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3b82f6;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="warm-bg min-h-screen">
+
+<!-- Senior Mode Toggle -->
+<div id="senior-mode-toggle" class="fixed top-4 right-4 z-50">
+  <button id="toggle-senior-mode" class="large-button bg-purple-600 hover:bg-purple-700 text-white rounded-full p-4 shadow-lg transition-all duration-300" title="Toggle Senior Mode">
+    <i class="fas fa-universal-access text-2xl"></i>
+  </button>
+</div>
+
+<!-- Navigation Header -->
+<header class="hero-bg text-white shadow-lg relative z-10" data-aos="fade-down">
+  <div class="container mx-auto px-6 py-6">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center space-x-4">
+        <!-- FIXED BACK BUTTON -->
+        <button onclick="window.history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
+          <i class="fas fa-arrow-left text-xl"></i>
+        </button>
+        <div>
+          <!-- CHERRY RED TITLE -->
+          <h1 class="text-3xl font-bold stay-connected-title"
+              data-en="Stay Connected to Family and Friends"
+              data-hi="परिवार और दोस्तों से जुड़े रहें"
+              data-mr="कुटुंब आणि मित्रांशी जोडलेले रहा">
+            Stay Connected to Family and Friends
+          </h1>
+          <p class="text-blue-100"
+             data-en="Master the basics of using your smartphone"
+             data-hi="अपने स्मार्टफोन का उपयोग करने की मूल बातें सीखें"
+             data-mr="तुमच्या स्मार्टफोनचा वापर करण्याच्या मूलभूत गोष्टी शिका">
+            Master the basics of using your smartphone
+          </p>
+        </div>
+      </div>
+
+      <!-- LANGUAGE DISPLAY (READ-ONLY FROM localStorage) -->
+      <div class="large-button flex items-center px-6 py-3 bg-white/20 backdrop-blur-md rounded-2xl">
+        <i class="fas fa-globe mr-2 text-white"></i>
+
+  // LANGUAGE: Load from localStorage (set by index.html)
+  document.addEventListener('DOMContentLoaded', () => {
+    const lang = localStorage.getItem('techSathiLanguage') || 'en';
+  });
+
+  // Senior Mode Toggle
+  document.getElementById('toggle-senior-mode')?.addEventListener('click', function() {
+    document.body.classList.toggle('senior-mode');
+    this.innerHTML = document.body.classList.contains('senior-mode') 
+      ? '<i class="fas fa-eye text-2xl"></i>' 
+      : '<i class="fas fa-universal-access text-2xl"></i>';
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1210 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Sathi - Easy Tech Tutorials</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'poppins': ['Poppins', 'Arial', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        accent: {
+                            50: '#fefce8',
+                            100: '#fef9c3',
+                            200: '#fef08a',
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                            800: '#854d0e',
+                            900: '#713f12',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        * {
+            font-family: 'Poppins', Arial, sans-serif;
+        }
+
+        /* Mobile-specific optimizations */
+        @media (max-width: 768px) {
+            .category-card {
+                min-height: 140px;
+            }
+            
+            .category-card h3 {
+                font-size: 0.95rem !important;
+                line-height: 1.3;
+            }
+            
+            .category-card p {
+                font-size: 0.8rem !important;
+                line-height: 1.4;
+            }
+            
+            .hero-bg {
+                padding-top: 2rem !important;
+                padding-bottom: 2rem !important;
+            }
+            
+            /* Larger touch targets for mobile */
+            .large-button {
+                min-height: 3.5rem;
+                min-width: 3.5rem;
+            }
+        }
+
+        /* Galaxy Orb */
+        .galaxy-orb {
+            position: fixed;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            background: radial-gradient(
+                circle at 40% 40%,
+                rgba(100, 200, 255, 0.5),
+                rgba(150, 100, 255, 0.4) 40%,
+                rgba(255, 100, 200, 0.3) 70%,
+                transparent 90%
+            );
+            filter: blur(6px);
+            animation: pulse 4s ease-in-out infinite;
+            opacity: 0.4;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.7; }
+            50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.9; }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(50px, -30px) rotate(90deg); }
+            50% { transform: translate(0, -60px) rotate(180deg); }
+            75% { transform: translate(-50px, -30px) rotate(270deg); }
+        }
+
+        .hero-bg {
+            background: #A0D9E3;
+            position: relative;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(59, 130, 246, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .senior-mode {
+            font-size: 1.25rem !important;
+        }
+        .senior-mode h1 { font-size: 2.5rem !important; }
+        .senior-mode h2 { font-size: 2rem !important; }
+        .senior-mode h3 { font-size: 1.75rem !important; }
+        .senior-mode button { font-size: 1.5rem !important; padding: 1rem 2rem !important; }
+        .senior-mode .nav-item { font-size: 1.5rem !important; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.3);
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(251, 191, 36, 0.4);
+        }
+
+        .pulse-gentle {
+            animation: pulse-gentle 2s infinite;
+        }
+        @keyframes pulse-gentle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .large-button {
+            min-height: 4rem;
+            min-width: 8rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 1rem;
+        }
+
+        .extra-large-text {
+            font-size: 1.125rem;
+            line-height: 1.75;
+        }
+
+        .warm-bg {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
+        }
+
+        .warm-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            transition: all 0.3s ease;
+            min-height: 240px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .warm-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-card {
+            position: relative;
+            overflow: visible;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .category-card.search-highlight {
+            animation: highlight-pulse 2s ease-in-out;
+        }
+
+        @keyframes highlight-pulse {
+            0%, 100% { 
+                box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.8), 0 20px 40px rgba(251, 191, 36, 0.4);
+            }
+            50% { 
+                box-shadow: 0 0 0 8px rgba(251, 191, 36, 1), 0 25px 50px rgba(251, 191, 36, 0.6);
+            }
+        }
+
+        /* Language Dropdown Styles */
+        .language-dropdown {
+            transition: all 0.3s ease;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        
+        .language-dropdown.active {
+            max-height: 300px;
+            opacity: 1;
+        }
+
+        .dropdown-arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown-arrow.rotate {
+            transform: rotate(180deg);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563eb;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; }
+        }
+
+        .logo-img {
+            max-height: 48px;
+            width: auto;
+        }
+
+        /* Hamburger Menu Styles */
+        .hamburger-menu {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        .hamburger-btn {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            padding: 10px;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .hamburger-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .hamburger-btn span {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger-btn.active span:nth-child(1) {
+            transform: rotate(45deg) translate(7px, 7px);
+        }
+
+        .hamburger-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-btn.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        .menu-panel {
+            position: fixed;
+            top: 0;
+            left: -400px;
+            width: 350px;
+            height: 100vh;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+            transition: left 0.3s ease;
+            z-index: 999;
+            overflow-y: auto;
+            padding: 80px 20px 20px 20px;
+        }
+
+        .menu-panel.active {
+            left: 0;
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 998;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .menu-section {
+            margin-bottom: 25px;
+        }
+
+        .menu-section-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #64748b;
+            margin-bottom: 10px;
+            padding-left: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            margin-bottom: 5px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #1e293b;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .menu-item:hover {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .menu-item i {
+            margin-right: 12px;
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .menu-panel {
+                width: 280px;
+            }
+        }
+    </style>
+</head>
+<body class="warm-bg min-h-screen">
+
+<!-- Hamburger Menu -->
+<div class="hamburger-menu">
+    <button class="hamburger-btn" id="hamburger-btn" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+</div>
+
+<!-- Menu Overlay -->
+<div class="menu-overlay" id="menu-overlay"></div>
+
+<!-- Menu Panel -->
+<div class="menu-panel" id="menu-panel">
+    <div class="menu-section">
+        <h3 class="menu-section-title">Main</h3>
+        <a href="index.html" class="menu-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+    </div>
+
+    <div class="menu-section">
+        <h3 class="menu-section-title">Learn Your Phone</h3>
+        <a href="learnYourpn.html" class="menu-item">
+            <i class="fas fa-mobile-alt"></i>
+            <span>Phone Basics</span>
+        </a>
+        <a href="Profilep.html" class="menu-item">
+            <i class="fas fa-user-circle"></i>
+            <span>Profile Setup</span>
+        </a>
+        <a href="notification.html" class="menu-item">
+            <i class="fas fa-bell"></i>
+            <span>Notifications</span>
+        </a>
+        <a href="ringtone.html" class="menu-item">
+            <i class="fas fa-music"></i>
+            <span>Ringtones</span>
+        </a>
+        <a href="Screenshot.html" class="menu-item">
+            <i class="fas fa-camera"></i>
+            <span>Screenshots</span>
+        </a>
+        <a href="Voice Typing.html" class="menu-item">
+            <i class="fas fa-microphone"></i>
+            <span>Voice Typing</span>
+        </a>
+    </div>
+
+    <div class="menu-section">
+        <h3 class="menu-section-title">Connect Devices</h3>
+        <a href="connectdevices.html" class="menu-item">
+            <i class="fas fa-wifi"></i>
+            <span>Connect Devices</span>
+        </a>
+        <a href="Wifi.html" class="menu-item">
+            <i class="fas fa-wifi"></i>
+            <span>WiFi Setup</span>
+        </a>
+        <a href="bluetooth-tutorial.html" class="menu-item">
+            <i class="fas fa-bluetooth"></i>
+            <span>Bluetooth</span>
+        </a>
+        <a href="tv-tutorial.html" class="menu-item">
+            <i class="fas fa-tv"></i>
+            <span>TV Connection</span>
+        </a>
+        <a href="otherdevice.html" class="menu-item">
+            <i class="fas fa-laptop"></i>
+            <span>Other Devices</span>
+        </a>
+    </div>
+
+    <div class="menu-section">
+        <h3 class="menu-section-title">Everyday Tools</h3>
+        <a href="everydayTool.html" class="menu-item">
+            <i class="fas fa-tools"></i>
+            <span>Everyday Tools</span>
+        </a>
+        <a href="googlemaps.html" class="menu-item">
+            <i class="fas fa-map-marked-alt"></i>
+            <span>Google Maps</span>
+        </a>
+        <a href="googletranslate.html" class="menu-item">
+            <i class="fas fa-language"></i>
+            <span>Google Translate</span>
+        </a>
+        <a href="alarm.html" class="menu-item">
+            <i class="fas fa-clock"></i>
+            <span>Alarm & Timer</span>
+        </a>
+        <a href="reminders.html" class="menu-item">
+            <i class="fas fa-calendar-check"></i>
+            <span>Calendar Reminders</span>
+        </a>
+    </div>
+
+    <div class="menu-section">
+        <h3 class="menu-section-title">Security & Safety</h3>
+        <a href="secureacc.html" class="menu-item">
+            <i class="fas fa-shield-alt"></i>
+            <span>Secure Account</span>
+        </a>
+        <a href="staysafe.html" class="menu-item">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span>Stay Safe Online</span>
+        </a>
+        <a href="scamcalls.html" class="menu-item">
+            <i class="fas fa-phone-slash"></i>
+            <span>Avoid Scam Calls</span>
+        </a>
+        <a href="blockCalls.html" class="menu-item">
+            <i class="fas fa-ban"></i>
+            <span>Block Calls</span>
+        </a>
+        <a href="avoidpops.html" class="menu-item">
+            <i class="fas fa-window-close"></i>
+            <span>Avoid Pop-ups</span>
+        </a>
+    </div>
+
+    <div class="menu-section">
+        <h3 class="menu-section-title">Shopping & Payments</h3>
+        <a href="payandshop.html" class="menu-item">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Pay & Shop Online</span>
+        </a>
+        <a href="shopping-tutorial.html" class="menu-item">
+            <i class="fas fa-store"></i>
+            <span>Shopping Guide</span>
+        </a>
+    </div>
+
+    <div class="menu-section">
+        <h3 class="menu-section-title">Stay Connected</h3>
+        <a href="stayconnected.html" class="menu-item">
+            <i class="fas fa-users"></i>
+            <span>Stay Connected</span>
+        </a>
+    </div>
+</div>
+
+
+<!-- Galaxy Orb Element -->
+<div id="following-orb" class="galaxy-orb"></div>
+
+<!-- Senior Mode Toggle -->
+<div id="senior-mode-toggle" class="fixed top-4 right-4 z-50">
+    <button id="toggle-senior-mode" class="large-button text-white rounded-full p-4 shadow-lg transition-all duration-300 pulse-gentle" style="background-color: #0aff99;" title="Toggle Senior Mode">
+        <i class="fas fa-universal-access text-2xl"></i>
+    </button>
+</div>
+
+<nav class="bg-white/90 backdrop-blur-md shadow-lg sticky top-0 z-40" data-aos="fade-down">
+    <div class="container mx-auto px-6 py-4">
+        <div class="flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="images/tech_sathi_logo.png" alt="Tech Sathi Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="w-14 h-14 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center shadow-lg" style="display:none;">
+                    <i class="fas fa-heart text-2xl text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl" style="color: #de3163; font-family: 'Pacifico', cursive;" data-en="Tech Sathi" data-hi="टेक साथी" data-mr="टेक साथी">Tech Sathi</h1>
+                    <p class="text-sm" style="color: #1D3557;" data-en="Easy Tech for Everyone" data-hi="सबके लिए आसान तकनीक" data-mr="सर्वांसाठी सोपे तंत्रज्ञान">Easy Tech for Everyone</p>
+                </div>
+            </div>
+
+            <!-- Language Selector -->
+            <div class="relative">
+                <button id="language-btn" class="flex items-center space-x-2 px-4 py-2 text-white rounded-lg transition-all duration-300 shadow-md" style="background-color: #ffba00;">
+                    <i class="fas fa-globe"></i>
+                    <span id="current-language" class="font-medium hidden sm:inline">English</span>
+                    <i class="fas fa-chevron-down text-sm dropdown-arrow" id="dropdown-arrow"></i>
+                </button>
+                
+                <div id="language-dropdown" class="language-dropdown absolute right-0 mt-2 bg-white rounded-xl shadow-xl z-50 overflow-hidden w-56">
+                    <button class="language-option w-full text-left px-4 py-3 text-gray-800 hover:bg-blue-50 transition-colors duration-200 flex items-center" data-lang="en">
+                        <i class="fas fa-flag mr-3 text-blue-500"></i>
+                        <span class="font-medium">English</span>
+                    </button>
+                    <button class="language-option w-full text-left px-4 py-3 text-gray-800 hover:bg-orange-50 transition-colors duration-200 flex items-center" data-lang="hi">
+                        <i class="fas fa-flag mr-3 text-orange-500"></i>
+                        <span class="font-medium">Hindi (हिंदी)</span>
+                    </button>
+                    <button class="language-option w-full text-left px-4 py-3 text-gray-800 hover:bg-green-50 transition-colors duration-200 flex items-center" data-lang="mr">
+                        <i class="fas fa-flag mr-3 text-green-500"></i>
+                        <span class="font-medium">Marathi (मराठी)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<section id="home" class="hero-bg py-16 relative overflow-hidden">
+    <div class="container mx-auto px-6 text-center relative z-10">
+        <div data-aos="fade-up" data-aos-duration="1000">
+            <h1 class="text-4xl md:text-5xl text-white mb-6 leading-tight" style="font-family: 'Pacifico', cursive; font-weight: 400;">
+                <span data-en="Welcome to" data-hi="स्वागत है" data-mr="स्वागत आहे">Welcome to</span> <span style="color: #de3163;" data-en="Tech Sathi" data-hi="टेक साथी" data-mr="टेक साथी">Tech Sathi</span>
+            </h1>
+            <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto leading-relaxed" style="color: #1D3557;" data-en="Your friendly guide to mastering technology at your own pace. Simple tutorials designed especially for seniors and beginners." data-hi="आपकी गति से तकनीक सीखने के लिए आपका दोस्ताना गाइड। खासतौर पर वरिष्ठ नागरिकों और शुरुआती लोगों के लिए डिज़ाइन किए गए सरल ट्यूटोरियल।" data-mr="तुमच्या स्वतःच्या गतीने तंत्रज्ञान शिकण्यासाठी तुमचा मैत्रीपूर्ण मार्गदर्शक। विशेषतः ज्येष्ठ नागरिक आणि नवशिक्यांसाठी डिझाइन केलेले साधे ट्यूटोरियल.">
+                Your friendly guide to mastering technology at your own pace. 
+                Simple tutorials designed especially for seniors and beginners.
+            </p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="max-w-2xl mx-auto mt-12" data-aos="fade-up" data-aos-delay="200">
+            <div class="relative">
+                <input type="text" id="search-input" 
+                       placeholder="Type what you want to learn (e.g., WhatsApp, Payment, YouTube)" 
+                       class="w-full py-4 px-6 pr-16 rounded-xl border-0 focus:ring-4 focus:ring-accent-300 text-gray-800 extra-large-text shadow-2xl bg-white/95 backdrop-blur-md"
+                       data-en-placeholder="Type what you want to learn (e.g., WhatsApp, Payment, YouTube)"
+                       data-hi-placeholder="आप क्या सीखना चाहते हैं टाइप करें (जैसे, WhatsApp, भुगतान, YouTube)"
+                       data-mr-placeholder="तुम्हाला काय शिकायचे ते टाइप करा (उदा., WhatsApp, पेमेंट, YouTube)">
+                <button id="search-button" class="absolute right-4 top-4 text-gray-500 hover:text-primary-600 p-2 rounded-xl hover:bg-gray-100 transition-all duration-200">
+                    <i class="fas fa-search text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="absolute top-10 left-10 text-6xl" style="color: rgba(255, 107, 0, 0.3);">
+        <i class="fas fa-laptop"></i>
+    </div>
+    <div class="absolute bottom-10 right-10 text-6xl" style="color: rgba(30, 58, 138, 0.3);">
+        <i class="fas fa-graduation-cap"></i>
+    </div>
+    <div class="absolute top-1/2 left-20 text-5xl" style="color: rgba(255, 186, 0, 0.4);">
+        <i class="fas fa-lightbulb"></i>
+    </div>
+    <div class="absolute bottom-1/4 left-1/4 text-5xl" style="color: rgba(139, 92, 246, 0.3);">
+        <i class="fas fa-book-open"></i>
+    </div>
+    <div class="absolute top-1/3 right-1/4 text-4xl" style="color: rgba(236, 72, 153, 0.3);">
+        <i class="fas fa-user-graduate"></i>
+    </div>
+</section>
+
+<main class="container mx-auto px-6 py-12" id="tutorials">
+    <section class="mb-12">
+        <div class="text-center mb-10" data-aos="fade-up">
+            <h2 class="text-2xl md:text-4xl font-bold mb-4" style="color: #6495ed;" 
+                data-en="Choose What You Want to Learn" 
+                data-hi="चुनें कि आप क्या सीखना चाहते हैं" 
+                data-mr="तुम्हाला काय शिकायचे ते निवडा">
+                Choose What You Want to Learn
+            </h2>
+            <p class="text-xl max-w-2xl mx-auto" style="color: #1D3557;" data-en="Simple, step-by-step guides to help you master technology with confidence" data-hi="आत्मविश्वास के साथ तकनीक में महारत हासिल करने में मदद के लिए सरल, चरण-दर-चरण मार्गदर्शिकाएँ" data-mr="आत्मविश्वासाने तंत्रज्ञानात प्रभुत्व मिळविण्यासाठी तुम्हाला मदत करण्यासाठी साधे, पायरीपायरीचे मार्गदर्शक">
+                Simple, step-by-step guides to help you master technology with confidence
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
+
+            <div data-aos="fade-up" data-aos-delay="100">
+                <a href="learnYourpn.html">
+                    <div class="warm-card p-3 sm:p-4 md:p-5 rounded-xl shadow-lg hover:shadow-xl 
+                                transition-all duration-300 cursor-pointer category-card" data-category="phone">
+                        <div class="w-14 h-14 bg-gradient-to-br from-blue-400 to-blue-600 
+                                    rounded-full mx-auto mb-3 flex items-center justify-center shadow-lg">
+                            <i class="fas fa-mobile-screen text-2xl text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 text-center" style="color: #1e3a8a;" 
+                            data-en="Learn Your Phone" 
+                            data-hi="अपना फ़ोन सीखें" 
+                            data-mr="तुमचा फोन शिका">
+                            Learn Your Phone
+                        </h3>
+                        <p class="text-center extra-large-text" style="color: #1D3557;" 
+                           data-en="Basic phone operations, calling, messaging" 
+                           data-hi="बुनियादी फोन संचालन, कॉलिंग, संदेश" 
+                           data-mr="मूलभूत फोन ऑपरेशन, कॉलिंग, मेसेजिंग">
+                           Basic phone operations, calling, messaging
+                        </p>
+                    </div>
+                </a>
+            </div>
+
+            <div data-aos="fade-up" data-aos-delay="200">
+                <a href="connectdevices.html">
+                    <div class="warm-card p-3 sm:p-4 md:p-5 rounded-xl shadow-lg hover:shadow-xl 
+                                transition-all duration-300 cursor-pointer category-card" data-category="devices">
+                        <div class="w-14 h-14 bg-gradient-to-br from-purple-400 to-purple-600 
+                                    rounded-full mx-auto mb-3 flex items-center justify-center shadow-lg">
+                            <i class="fas fa-wifi text-2xl text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 text-center" style="color: #1e3a8a;" 
+                            data-en="Connect Devices" 
+                            data-hi="उपकरण जोड़ना" 
+                            data-mr="उपकरणे जोडणे">
+                           Connect Devices
+                        </h3>
+                        <p class="text-center extra-large-text" style="color: #1D3557;" 
+                           data-en="Bluetooth, WiFi, TV and AC" 
+                           data-hi="ब्लूटूथ, वाई-फाई, टीवी और एसी" 
+                           data-mr="ब्लूटूथ, वाई-फाई, टीव्ही आणि एसी">
+                           Bluetooth, WiFi, TV and AC
+                        </p>
+                    </div>
+                </a>
+            </div>
+
+            <div data-aos="fade-up" data-aos-delay="300">
+                <a href="everydayTool.html">
+                    <div class="warm-card p-3 sm:p-4 md:p-5 rounded-xl shadow-lg hover:shadow-xl 
+                                transition-all duration-300 cursor-pointer category-card" data-category="tools">
+                        <div class="w-14 h-14 bg-gradient-to-br from-teal-400 to-teal-600 
+                                    rounded-full mx-auto mb-3 flex items-center justify-center shadow-lg">
+                            <i class="fas fa-calendar-check text-2xl text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 text-center" style="color: #1e3a8a;" 
+                            data-en="Everyday Tools" 
+                            data-hi="रोज़ इस्तेमाल की चीज़ें" 
+                            data-mr="रोज वापरण्याची साधने">
+                            Everyday Tools
+                        </h3>
+                        <p class="text-center extra-large-text" style="color: #1D3557;" 
+                           data-en="Google Maps, Calendar and Alarm" 
+                           data-hi="गूगल नक्शा, कैलेंडर और अलार्म" 
+                           data-mr="गुगल नकाशा, दिनदर्शिका आणि अलार्म">
+                           Google Maps, Calendar and Alarm
+                        </p>
+                    </div>
+                </a>
+            </div>
+
+            <div data-aos="fade-up" data-aos-delay="400">
+                <a href="secureacc.html">
+                    <div class="warm-card p-3 sm:p-4 md:p-5 rounded-xl shadow-lg hover:shadow-xl 
+                                transition-all duration-300 cursor-pointer category-card" data-category="security">
+                        <div class="w-14 h-14 bg-gradient-to-br from-green-400 to-green-600 
+                                    rounded-full mx-auto mb-3 flex items-center justify-center shadow-lg">
+                            <i class="fas fa-shield-halved text-2xl text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 text-center" style="color: #1e3a8a;" 
+                            data-en="Secure Your Account" 
+                            data-hi="अपना खाता सुरक्षित करें" 
+                            data-mr="तुमचे खाते सुरक्षित करा">
+                            Secure Your Account
+                        </h3>
+                        <p class="text-center extra-large-text" style="color: #1D3557;" 
+                           data-en="Password, Google Account and Lock" 
+                           data-hi="पासवर्ड, गूगल अकाउंट और लॉक" 
+                           data-mr="पासवर्ड, गुगल अकाउंट आणि लॉक">
+                           Password, Google Account and Lock
+                        </p>
+                    </div>
+                </a>
+            </div>
+
+            <div data-aos="fade-up" data-aos-delay="100">
+                <a href="payandshop.html">
+                    <div class="warm-card p-3 sm:p-4 md:p-5 rounded-xl shadow-lg hover:shadow-xl 
+                                transition-all duration-300 cursor-pointer category-card" data-category="payments">
+                        <div class="w-14 h-14 bg-gradient-to-br from-pink-400 to-pink-600 
+                                    rounded-full mx-auto mb-3 flex items-center justify-center shadow-lg">
+                            <i class="fas fa-shopping-cart text-2xl text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 text-center" style="color: #1e3a8a;" 
+                            data-en="Pay & Shop Online" 
+                            data-hi="ऑनलाइन भुगतान और खरीदारी" 
+                            data-mr="ऑनलाइन पैसे भरा आणि खरेदी">
+                            Pay & Shop Online
+                        </h3>
+                        <p class="text-center extra-large-text" style="color: #1D3557;" 
+                           data-en="UPI payments, online shopping safely" 
+                           data-hi="UPI भुगतान, सुरक्षित ऑनलाइन खरीदारी" 
+                           data-mr="UPI पेमेंट, सुरक्षित ऑनलाइन खरेदी">
+                           UPI payments, online shopping safely
+                        </p>
+                    </div>
+                </a>
+            </div>
+           
+            <div data-aos="fade-up" data-aos-delay="200">
+                <a href="stayconnected.html">
+                    <div class="warm-card p-3 sm:p-4 md:p-5 rounded-xl shadow-lg hover:shadow-xl 
+                                transition-all duration-300 cursor-pointer category-card" data-category="social">
+                        <div class="w-14 h-14 bg-gradient-to-br from-indigo-400 to-indigo-600 
+                                    rounded-full mx-auto mb-3 flex items-center justify-center shadow-lg">
+                            <i class="fas fa-video text-2xl text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 text-center" style="color: #1e3a8a;" 
+                            data-en="Stay Connected" 
+                            data-hi="जुड़े रहें" 
+                            data-mr="जुडून रहा">
+                            Stay Connected
+                        </h3>
+                        <p class="text-center extra-large-text" style="color: #1D3557;" 
+                           data-en="Video calls with family & friends" 
+                           data-hi="परिवार और दोस्तों के साथ वीडियो कॉल" 
+                           data-mr="कुटुंब व मित्रांसोबत व्हिडिओ कॉल">
+                           Video calls with family & friends
+                        </p>
+                    </div>
+                </a>
+            </div>
+
+            <div data-aos="fade-up" data-aos-delay="300">
+                <a href="staysafe.html">
+                    <div class="warm-card p-3 sm:p-4 md:p-5 rounded-xl shadow-lg hover:shadow-xl 
+                                transition-all duration-300 cursor-pointer category-card" data-category="safety">
+                        <div class="w-14 h-14 bg-gradient-to-br from-orange-400 to-orange-600 
+                                    rounded-full mx-auto mb-3 flex items-center justify-center shadow-lg">
+                            <i class="fas fa-user-shield text-2xl text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 text-center" style="color: #1e3a8a;" 
+                            data-en="Stay Safe Online" 
+                            data-hi="ऑनलाइन सुरक्षित रहें" 
+                            data-mr="ऑनलाइन सुरक्षित रहा">
+                            Stay Safe Online
+                        </h3>
+                        <p class="text-center extra-large-text" style="color: #1D3557;" 
+                           data-en="Avoid scams, secure your accounts" 
+                           data-hi="धोखाधड़ी से बचें, अपने खाते सुरक्षित करें" 
+                           data-mr="फसवणुकीपासून बचा, खाती सुरक्षित करा">
+                           Avoid scams, secure your accounts
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="bg-gray-900 text-white py-16" data-aos="fade-up">
+    <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            
+            <div class="md:col-span-2">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-14 h-14 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-heart text-2xl text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold bg-gradient-to-r from-pink-500 to-rose-500 bg-clip-text text-transparent">Tech Sathi</h3>
+                        <p class="text-gray-400">Easy Tech for Everyone</p>
+                    </div>
+                </div>
+                <p class="text-gray-300 text-lg leading-relaxed max-w-md" data-en="Making technology accessible and friendly for seniors and beginners. Learn at your own pace with our simple, step-by-step guides." data-hi="वरिष्ठ नागरिकों और शुरुआती लोगों के लिए तकनीक को सुलभ और मैत्रीपूर्ण बनाना। हमारे सरल, चरण-दर-चरण गाइड के साथ अपनी गति से सीखें।" data-mr="ज्येष्ठ नागरिक आणि नवशिक्यांसाठी तंत्रज्ञान सुलभ आणि मैत्रीपूर्ण बनवणे. आमच्या साध्या, पायरीपायरीच्या मार्गदर्शकांसह तुमच्या गतीने शिका.">
+                    Making technology accessible and friendly for seniors and beginners. 
+                    Learn at your own pace with our simple, step-by-step guides.
+                </p>
+                
+                <div class="flex space-x-4 mt-6">
+                    <a href="#" class="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center hover:bg-primary-700 transition-colors duration-200">
+                        <i class="fab fa-facebook-f text-white"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center hover:bg-primary-700 transition-colors duration-200">
+                        <i class="fab fa-twitter text-white"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center hover:bg-primary-700 transition-colors duration-200">
+                        <i class="fab fa-youtube text-white"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-xl font-semibold mb-6" data-en="Quick Links" data-hi="त्वरित लिंक" data-mr="द्रुत दुवे">Quick Links</h4>
+                <ul class="space-y-3">
+                    <li><a href="#home" class="text-gray-300 hover:text-accent-400 transition-colors duration-200" data-en="Home" data-hi="होम" data-mr="मुख्यपृष्ठ">Home</a></li>
+                    <li><a href="learnYourpn.html" class="text-gray-300 hover:text-accent-400 transition-colors duration-200" data-en="Learn Your Phone" data-hi="अपना फ़ोन सीखें" data-mr="तुमचा फोन शिका">Learn Your Phone</a></li>
+                    <li><a href="payandshop.html" class="text-gray-300 hover:text-accent-400 transition-colors duration-200" data-en="Online Payments" data-hi="ऑनलाइन भुगतान" data-mr="ऑनलाइन पेमेंट">Online Payments</a></li>
+                    <li><a href="secureacc.html" class="text-gray-300 hover:text-accent-400 transition-colors duration-200" data-en="Stay Safe" data-hi="सुरक्षित रहें" data-mr="सुरक्षित रहा">Stay Safe</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-xl font-semibold mb-6" data-en="Support" data-hi="सहायता" data-mr="समर्थन">Support</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-gray-300 hover:text-accent-400 transition-colors duration-200" data-en="Help Center" data-hi="सहायता केंद्र" data-mr="मदत केंद्र">Help Center</a></li>
+                    <li><a href="#" class="text-gray-300 hover:text-accent-400 transition-colors duration-200" data-en="Contact Us" data-hi="संपर्क करें" data-mr="आमच्याशी संपर्क साधा">Contact Us</a></li>
+                    <li><a href="#" class="text-gray-300 hover:text-accent-400 transition-colors duration-200" data-en="Community" data-hi="समुदाय" data-mr="समुदाय">Community</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-700 pt-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-lg mb-4 md:mb-0" 
+                   data-en="© 2024 Tech Sathi. Made with ❤ for our beloved seniors." 
+                   data-hi="© 2024 टेक साथी। हमारे प्यारे बुजुर्गों के लिए ❤ से बनाया गया।" 
+                   data-mr="© 2024 टेक साथी। आमच्या प्रिय वयोवृद्धांसाठी ❤ ने बनवले.">
+                   © 2024 Tech Sathi. Made with ❤ for our beloved seniors.
+                </p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-accent-400 transition-colors duration-200" data-en="Privacy Policy" data-hi="गोपनीयता नीति" data-mr="गोपनीयता धोरण">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-accent-400 transition-colors duration-200" data-en="Terms of Service" data-hi="सेवा की शर्तें" data-mr="सेवा अटी">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-accent-400 transition-colors duration-200" data-en="Cookie Policy" data-hi="कुकी नीति" data-mr="कुकी धोरण">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // === GALAXY ORB CURSOR ===
+    const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    const followingOrb = document.getElementById('following-orb');
+
+    if (isTouch) {
+        document.body.style.cursor = 'default';
+        followingOrb.remove();
+        for (let i = 0; i < 3; i++) {
+            const orb = document.createElement('div');
+            orb.className = 'galaxy-orb';
+            orb.style.cssText = `
+                position: fixed;
+                width: ${60 + Math.random() * 40}px;
+                height: ${60 + Math.random() * 40}px;
+                left: ${10 + Math.random() * 80}%;
+                top: ${20 + Math.random() * 60}%;
+                animation: float ${10 + Math.random() * 10}s ease-in-out infinite ${Math.random() * 5}s;
+                opacity: 0.6;
+            `;
+            document.body.appendChild(orb);
+        }
+    } else {
+        document.addEventListener('mousemove', e => {
+            followingOrb.style.left = e.clientX + 'px';
+            followingOrb.style.top = e.clientY + 'px';
+        });
+    }
+
+    // === SPARKLE CURSOR EFFECT ===
+    const sparkleColors = ["#3b82f6", "#8b5cf6", "#ec4899"];
+
+    function createSparkle(x, y) {
+        const sparkle = document.createElement("div");
+        sparkle.classList.add("sparkle");
+
+        const color = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
+        const size = Math.random() * 15 + 5;
+        const angle = Math.random() * Math.PI * 2;
+        const distance = Math.random() * 50 + 10;
+
+        Object.assign(sparkle.style, {
+            backgroundColor: color,
+            boxShadow: `0 0 8px ${color}, 0 0 16px ${color}`,
+            width: `${size}px`,
+            height: `${size}px`,
+            left: `${x}px`,
+            top: `${y}px`,
+            opacity: '1',
+            transform: 'translate(-50%, -50%) scale(1)'
+        });
+
+        document.body.appendChild(sparkle);
+
+        sparkle.animate([
+            { opacity: 1, transform: 'translate(-50%, -50%) scale(1)' },
+            {
+                opacity: 0,
+                transform: `translate(calc(-50% + ${Math.cos(angle) * distance}px), calc(-50% + ${Math.sin(angle) * distance}px)) scale(0)`
+            }
+        ], {
+            duration: 1000,
+            easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+            fill: "forwards"
+        });
+
+        setTimeout(() => sparkle.remove(), 1000);
+    }
+
+    document.addEventListener("mousemove", (e) => createSparkle(e.clientX, e.clientY));
+    document.addEventListener("touchmove", (e) => {
+        const touch = e.touches[0];
+        if (touch) createSparkle(touch.clientX, touch.clientY);
+    }, { passive: true });
+
+
+
+    // === LANGUAGE SYSTEM ===
+    const translations = {
+        en: { name: 'English' },
+        hi: { name: 'Hindi (हिंदी)' },
+        mr: { name: 'Marathi (मराठी)' }
+    };
+
+    let currentLanguage = localStorage.getItem('techSathiLanguage') || 'en';
+    
+    const languageBtn = document.getElementById('language-btn');
+    const languageDropdown = document.getElementById('language-dropdown');
+    const currentLanguageSpan = document.getElementById('current-language');
+    const dropdownArrow = document.getElementById('dropdown-arrow');
+    const languageOptions = document.querySelectorAll('.language-option');
+
+    // Toggle dropdown
+    languageBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isActive = languageDropdown.classList.contains('active');
+        
+        if (isActive) {
+            languageDropdown.classList.remove('active');
+            dropdownArrow.classList.remove('rotate');
+        } else {
+            languageDropdown.classList.add('active');
+            dropdownArrow.classList.add('rotate');
+        }
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!languageBtn.contains(e.target) && !languageDropdown.contains(e.target)) {
+            languageDropdown.classList.remove('active');
+            dropdownArrow.classList.remove('rotate');
+        }
+    });
+
+    // Handle language selection
+    languageOptions.forEach(option => {
+        option.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const lang = option.getAttribute('data-lang');
+            
+            currentLanguage = lang;
+            currentLanguageSpan.textContent = translations[lang].name;
+            
+            // Save to localStorage
+            localStorage.setItem('techSathiLanguage', lang);
+            
+            updateLanguage(lang);
+            
+            languageDropdown.classList.remove('active');
+            dropdownArrow.classList.remove('rotate');
+            
+            option.style.backgroundColor = '#dbeafe';
+            setTimeout(() => {
+                option.style.backgroundColor = '';
+            }, 300);
+        });
+    });
+
+    // Update language function
+    function updateLanguage(lang) {
+        // Update all elements with data attributes
+        const elements = document.querySelectorAll('[data-en]');
+        elements.forEach(element => {
+            const translation = element.getAttribute(`data-${lang}`);
+            if (translation) {
+                element.textContent = translation;
+            }
+        });
+
+        // Update placeholder for search input
+        const searchInput = document.getElementById('search-input');
+        const placeholder = searchInput.getAttribute(`data-${lang}-placeholder`);
+        if (placeholder) {
+            searchInput.placeholder = placeholder;
+        }
+    }
+
+    // Load saved language on page load
+    window.addEventListener('DOMContentLoaded', () => {
+        if (currentLanguage && translations[currentLanguage]) {
+            currentLanguageSpan.textContent = translations[currentLanguage].name;
+            updateLanguage(currentLanguage);
+        }
+    });
+
+    // === SENIOR MODE TOGGLE ===
+    const seniorModeToggle = document.getElementById('toggle-senior-mode');
+    let seniorModeActive = false;
+
+    seniorModeToggle.addEventListener('click', () => {
+        seniorModeActive = !seniorModeActive;
+        if (seniorModeActive) {
+            document.body.classList.add('senior-mode');
+            seniorModeToggle.style.backgroundColor = '#0aff99';
+        } else {
+            document.body.classList.remove('senior-mode');
+            seniorModeToggle.style.backgroundColor = '#0aff99';
+        }
+    });
+
+    // === SEARCH FUNCTIONALITY ===
+    const searchInput = document.getElementById('search-input');
+    const searchButton = document.getElementById('search-button');
+    const categoryCards = document.querySelectorAll('.category-card');
+
+    searchButton.addEventListener('click', () => {
+        performSearch();
+    });
+
+    searchInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            performSearch();
+        }
+    });
+
+    function performSearch() {
+        const query = searchInput.value.toLowerCase().trim();
+        // Remove existing highlights
+        categoryCards.forEach(card => {
+            card.classList.remove('search-highlight');
+        });
+
+        if (query) {
+            let matchedCard = null;
+
+            // Helper: Levenshtein distance
+            function levenshtein(a, b) {
+                const matrix = [];
+                let i;
+                for (i = 0; i <= b.length; i++) { matrix[i] = [i]; }
+                let j;
+                for (j = 0; j <= a.length; j++) { matrix[0][j] = j; }
+                for (i = 1; i <= b.length; i++) {
+                    for (j = 1; j <= a.length; j++) {
+                        if (b.charAt(i - 1) === a.charAt(j - 1)) {
+                            matrix[i][j] = matrix[i - 1][j - 1];
+                        } else {
+                            matrix[i][j] = Math.min(
+                                matrix[i - 1][j - 1] + 1, // substitution
+                                matrix[i][j - 1] + 1,     // insertion
+                                matrix[i - 1][j] + 1      // deletion
+                            );
+                        }
+                    }
+                }
+                return matrix[b.length][a.length];
+            }
+
+            // Split query into words
+            const queryWords = query.split(/\s+/);
+            let minDistance = Infinity;
+            categoryCards.forEach(card => {
+                const title = card.querySelector('h3')?.textContent?.toLowerCase() || '';
+                const desc = card.querySelector('p')?.textContent?.toLowerCase() || '';
+                const cardWords = (title + ' ' + desc).split(/\s+/);
+                // Check if any query word matches any card word (exact or fuzzy)
+                let found = false;
+                for (const qWord of queryWords) {
+                    for (const cWord of cardWords) {
+                        if (cWord && (cWord === qWord || levenshtein(qWord, cWord) <= 2)) {
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (found) break;
+                }
+                if (found) {
+                    // Prefer the first match
+                    if (!matchedCard) matchedCard = card;
+                }
+            });
+
+            if (matchedCard) {
+                matchedCard.classList.add('search-highlight');
+                matchedCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                // Do NOT remove highlight automatically, keep it until next search
+            } else {
+                alert('Try searching for: Phone, WiFi, Maps, Payments, Video Calls, or Safety');
+            }
+        }
+    }
+
+    // Ensure hover does not remove highlight
+    // (No code needed, just ensure .search-highlight is not affected by :hover CSS)
+
+
+    // === HAMBURGER MENU ===
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const menuPanel = document.getElementById('menu-panel');
+    const menuOverlay = document.getElementById('menu-overlay');
+
+    function toggleMenu() {
+        hamburgerBtn.classList.toggle('active');
+        menuPanel.classList.toggle('active');
+        menuOverlay.classList.toggle('active');
+    }
+
+    hamburgerBtn.addEventListener('click', toggleMenu);
+    menuOverlay.addEventListener('click', toggleMenu);
+
+    // Close menu when clicking a menu item
+    const menuItems = document.querySelectorAll('.menu-item');
+    menuItems.forEach(item => {
+        item.addEventListener('click', () => {
+            hamburgerBtn.classList.remove('active');
+            menuPanel.classList.remove('active');
+            menuOverlay.classList.remove('active');
+        });
+    });
+    // === INITIALIZE AOS ===
+    AOS.init({
+        duration: 800,
+        easing: 'ease-out-cubic',
+        once: true,
+        offset: 100
+    });
+</script>
+
+</body>
+</html>
+

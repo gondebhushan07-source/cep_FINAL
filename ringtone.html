@@ -1,0 +1,764 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Set Ringtone - Tech Sathi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+      * {
+        font-family: 'Poppins', Arial, sans-serif;
+      }
+
+      .hero-bg {
+        background: #A0D9E3;
+        position: relative;
+      }
+
+      .warm-bg {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
+      }
+
+      .warm-card {
+        background: white;
+        border-radius: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+      }
+
+      .warm-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      }
+
+      .large-button {
+        min-height: 4rem;
+        min-width: 8rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 1rem;
+      }
+
+      .extra-large-text {
+        font-size: 1.125rem;
+        line-height: 1.75;
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #3b82f6;
+        border-radius: 4px;
+      }
+      
+      /* New CSS for fixed buttons and step cards */
+      .fixed-buttons {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        z-index: 9999;
+      }
+      
+      .voice-btn {
+        background-color: #3b82f6; /* bg-blue-500 */
+        padding: 0.5rem 1rem;
+        border-radius: 9999px; /* rounded-full */
+        transition: all 0.3s ease;
+        font-size: 0.875rem;
+      }
+
+      .senior-mode {
+        font-size: 1.25rem !important;
+      }
+      .senior-mode h1 { font-size: 2.5rem !important; }
+      .senior-mode h2 { font-size: 2rem !important; }
+      .senior-mode h3 { font-size: 1.75rem !important; }
+      .senior-mode p { font-size: 1.5rem !important; }
+      .senior-mode button { font-size: 1.25rem !important; }
+      
+      .step-number {
+        width: 3rem;
+        height: 3rem;
+      }
+      
+      .step-text {
+        flex: 1;
+      }
+      
+      .step-image-container {
+        flex: 1;
+      }
+      
+      .step-image {
+        width: 100%;
+        height: auto;
+        border-radius: 1rem;
+        margin-top: 1rem;
+      }
+
+      .step-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      @media (min-width: 768px) {
+        .step-content {
+          flex-direction: row;
+          text-align: left;
+          gap: 2rem;
+        }
+        .step-image {
+          margin-top: 0;
+        }
+      }
+
+      /* Animations */
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-in {
+        animation: fadeInDown 0.6s ease-out forwards;
+      }
+
+      /* Galaxy Orb */
+      .galaxy-orb {
+        position: fixed;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        background: radial-gradient(
+          circle at 40% 40%,
+          rgba(100, 200, 255, 0.5),
+          rgba(150, 100, 255, 0.4) 40%,
+          rgba(255, 100, 200, 0.3) 70%,
+          transparent 90%
+        );
+        filter: blur(6px);
+        animation: pulse-orb 4s ease-in-out infinite;
+        opacity: 0.4;
+      }
+      @keyframes pulse-orb {
+        0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.7; }
+        50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.9; }
+      }
+
+      /* Sparkles */
+      .sparkle {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translate(0, 0) rotate(0deg); }
+        25% { transform: translate(50px, -30px) rotate(90deg); }
+        50% { transform: translate(0, -60px) rotate(180deg); }
+        75% { transform: translate(-50px, -30px) rotate(270deg); }
+      }
+
+      .progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0%;
+        height: 4px;
+        background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+        z-index: 1000;
+        transition: width 0.3s ease;
+      }
+    </style>
+</head>
+<body class="warm-bg min-h-screen">
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Galaxy Orb Element -->
+<div id="following-orb" class="galaxy-orb"></div>
+
+<!-- Galaxy Orb Element -->
+<div id="following-orb" class="galaxy-orb"></div>
+
+<!-- Senior Mode Toggle -->
+<div id="senior-mode-toggle" class="fixed top-4 right-4 z-50">
+    <button id="toggle-senior-mode" class="large-button text-white rounded-full p-4 shadow-lg transition-all duration-300" style="background-color: #0aff99;" title="Toggle Senior Mode">
+        <i class="fas fa-universal-access text-2xl"></i>
+    </button>
+</div>
+
+<!-- Header -->
+<header class="hero-bg text-white shadow-lg relative z-10 overflow-hidden" data-aos="fade-down">
+  <div class="container mx-auto px-6 py-6">
+    <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center space-x-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
+          <i class="fas fa-heart text-xl text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-2xl" style="color: #de3163; font-family: 'Pacifico', cursive;" data-en="Tech Sathi" data-hi="??? ????" data-mr="??? ????">Tech Sathi</h1>
+          <p class="text-sm" style="color: #1D3557;" data-en="Easy Tech for Everyone" data-hi="???? ??? ???? ?????" data-mr="?????????? ???? ??????????">Easy Tech for Everyone</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="flex items-center space-x-4">
+      <button onclick="window.history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
+        <i class="fas fa-arrow-left text-xl"></i>
+      </button>
+      <div>
+        <h2 class="text-3xl font-bold" style="color: #1e3a8a;" data-en="How to Set Ringtone" data-hi="??????? ???? ??? ????" data-mr="??????? ??? ??? ?????">How to Set Ringtone</h2>
+        <p class="extra-large-text" style="color: #1D3557;" data-en="Personalize your phone with custom sounds" data-hi="???? ??? ?? ????? ???????? ?? ??? ???????? ????" data-mr="??????? ??????? ????? ??? ?????????? ???">Personalize your phone with custom sounds</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Background Icons -->
+  <div class="absolute top-10 left-10 text-6xl" style="color: rgba(255, 107, 0, 0.3);">
+    <i class="fas fa-music"></i>
+  </div>
+  <div class="absolute bottom-10 right-10 text-6xl" style="color: rgba(30, 58, 138, 0.3);">
+    <i class="fas fa-volume-up"></i>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="px-4 py-8 md:px-6 md:py-12 max-w-6xl mx-auto">
+
+  <!-- Intro Section -->
+  <section class="mb-8 md:mb-12">
+    <div class="step-card warm-card p-3 md:p-5 animate-in" >
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-music text-2xl md:text-3xl text-white"></i>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4"
+            data-en="Personalize Your Phone Ringtone"
+            data-hi="अपने फोन की रिंगटोन को व्यक्तिगत बनाएं"
+            data-mr="तुमच्या फोनची रिंगटोन वैयक्तिकृत करा">
+          Personalize Your Phone Ringtone
+        </h2>
+        <p class="extra-large-text text-gray-600"
+           data-en="Set a default ringtone that will play for all incoming calls. You can choose from built-in sounds or use your own custom sound file."
+           data-hi="एक डिफ़ॉल्ट रिंगटोन सेट करें जो सभी आने वाली कॉल के लिए बजेगी। आप बिल्ट-इन ध्वनियों में से चुन सकते हैं या अपनी कस्टम साउंड फ़ाइल का उपयोग कर सकते हैं।"
+           data-mr="सर्व येणाऱ्या कॉलसाठी वाजणारी एक डीफॉल्ट रिंगटोन सेट करा. तुम्ही अंतर्निहित ध्वनींमधून निवडू शकता किंवा तुमची स्वतःची कस्टम साउंड फाइल वापरू शकता.">
+          Set a default ringtone that will play for all incoming calls. You can choose from built-in sounds or use your own custom sound file.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps Section -->
+  <section class="mb-12 md:mb-16">
+    <h2 class="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-center text-gray-900"
+        data-en="Simple Steps to Set Your Ringtone"
+        data-hi="अपनी रिंगटोन सेट करने के सरल चरण"
+        data-mr="तुमची रिंगटोन सेट करण्याच्या सोप्या पायऱ्या">
+      Simple Steps to Set Your Ringtone
+    </h2>
+    
+    <div class="space-y-6 md:space-y-8">
+      
+      <!-- Step 1 -->
+      <div class="step-card warm-card p-3 md:p-5" >
+        <div class="step-content" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+          <div class="step-text">
+            <div class="flex items-center justify-center md:justify-start mb-4">
+              <div class="step-number rounded-full bg-[#6082B6] flex items-center justify-center mr-4 rounded-full flex items-center justify-center mr-4 shadow-lg">
+                <span class="text-white font-bold text-lg md:text-xl">1</span>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                  data-en="Open Settings"
+                  data-hi="सेटिंग्स खोलें"
+                  data-mr="सेटिंग्ज उघडा">
+                Open Settings
+              </h3>
+            </div>
+            <p class="extra-large-text text-gray-600 mb-4"
+               data-en="Find and tap the Settings app on your phone. It usually looks like a gear icon and can be found on your home screen or in the app drawer."
+               data-hi="अपने फोन पर सेटिंग्स ऐप खोजें और टैप करें। यह आमतौर पर गियर आइकन जैसा दिखता है और आपकी होम स्क्रीन या ऐप ड्रॉअर में मिल सकता है।"
+               data-mr="तुमच्या फोनवर सेटिंग्ज अॅप शोधा आणि टॅप करा. हे सामान्यतः गियर आयकॉनसारखे दिसते आणि तुमच्या होम स्क्रीनवर किंवा अॅप ड्रॉवरमध्ये आढळू शकते.">
+              Find and tap the Settings app on your phone. It usually looks like a gear icon and can be found on your home screen or in the app drawer.
+            </p>
+          </div>
+          <div class="step-image-container">
+            <img src="images/ringtone1.jpg" alt="Step 1: Open Settings" class="step-image" style="width: 100%; height: auto; border-radius: 1rem; margin-top: 1rem;">
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-card warm-card p-3 md:p-5" >
+        <div class="step-content" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+          <div class="step-text">
+            <div class="flex items-center justify-center md:justify-start mb-4">
+              <div class="step-number rounded-full bg-[#6082B6] flex items-center justify-center mr-4 rounded-full flex items-center justify-center mr-4 shadow-lg">
+                <span class="text-white font-bold text-lg md:text-xl">2</span>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                  data-en="Go to Sound & Vibration"
+                  data-hi="साउंड और वाइब्रेशन पर जाएं"
+                  data-mr="साउंड आणि व्हायब्रेशनवर जा">
+                Go to Sound & Vibration
+              </h3>
+            </div>
+            <p class="extra-large-text text-gray-600 mb-4"
+               data-en="In Settings, scroll down and tap on 'Sound & vibration' or simply 'Sound'. Different phones may have slightly different names for this option."
+               data-hi="सेटिंग्स में, नीचे स्क्रॉल करें और 'साउंड और वाइब्रेशन' या बस 'साउंड' पर टैप करें। विभिन्न फोनों में इस विकल्प के लिए थोड़े अलग नाम हो सकते हैं।"
+               data-mr="सेटिंग्जमध्ये, खाली स्क्रोल करा आणि 'साउंड आणि व्हायब्रेशन' किंवा फक्त 'साउंड' वर टॅप करा. वेगवेगळ्या फोनमध्ये या पर्यायासाठी थोडी वेगळी नावे असू शकतात.">
+              In Settings, scroll down and tap on 'Sound & vibration' or simply 'Sound'. Different phones may have slightly different names for this option.
+            </p>
+          </div>
+          <div class="step-image-container">
+            <img src="images/ringtone2.jpg" alt="Step 2: Sound & Vibration" class="step-image" style="width: 100%; height: auto; border-radius: 1rem; margin-top: 1rem;">
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-card warm-card p-3 md:p-5" >
+        <div class="step-content" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+          <div class="step-text">
+            <div class="flex items-center justify-center md:justify-start mb-4">
+              <div class="step-number rounded-full bg-[#6082B6] flex items-center justify-center mr-4 rounded-full flex items-center justify-center mr-4 shadow-lg">
+                <span class="text-white font-bold text-lg md:text-xl">3</span>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                  data-en="Select Phone Ringtone"
+                  data-hi="फोन रिंगटोन चुनें"
+                  data-mr="फोन रिंगटोन निवडा">
+                Select Phone Ringtone
+              </h3>
+            </div>
+            <p class="extra-large-text text-gray-600 mb-4"
+               data-en="Tap on 'Phone ringtone' or just 'Ringtone'. This will open the list of available ringtones on your phone. Some phones may also show 'SIM 1 ringtone' or 'SIM 2 ringtone' if you have a dual SIM phone."
+               data-hi="'फोन रिंगटोन' या सिर्फ 'रिंगटोन' पर टैप करें। यह आपके फोन पर उपलब्ध रिंगटोन की सूची खोल देगा। कुछ फोन 'SIM 1 रिंगटोन' या 'SIM 2 रिंगटोन' भी दिखा सकते हैं यदि आपके पास ड्यूल सिम फोन है।"
+               data-mr="'फोन रिंगटोन' किंवा फक्त 'रिंगटोन' वर टॅप करा. हे तुमच्या फोनवर उपलब्ध रिंगटोनची यादी उघडेल. काही फोन 'SIM 1 रिंगटोन' किंवा 'SIM 2 रिंगटोन' देखील दाखवू शकतात जर तुमच्याकडे ड्युअल सिम फोन असेल.">
+              Tap on 'Phone ringtone' or just 'Ringtone'. This will open the list of available ringtones on your phone. Some phones may also show 'SIM 1 ringtone' or 'SIM 2 ringtone' if you have a dual SIM phone.
+            </p>
+          </div>
+          <div class="step-image-container">
+            <img src="images/ringtone3.jpg" alt="Step 3: Phone Ringtone" class="step-image" style="width: 100%; height: auto; border-radius: 1rem; margin-top: 1rem;">
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step-card warm-card p-3 md:p-5" >
+        <div class="step-content" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+          <div class="step-text">
+            <div class="flex items-center justify-center md:justify-start mb-4">
+              <div class="step-number rounded-full bg-[#6082B6] flex items-center justify-center mr-4 rounded-full flex items-center justify-center mr-4 shadow-lg">
+                <span class="text-white font-bold text-lg md:text-xl">4</span>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                  data-en="Choose Your Ringtone"
+                  data-hi="अपनी रिंगटोन चुनें"
+                  data-mr="तुमची रिंगटोन निवडा">
+                Choose Your Ringtone
+              </h3>
+            </div>
+            <p class="extra-large-text text-gray-600 mb-4"
+               data-en="You'll see a list of pre-installed ringtones. Tap on any ringtone to hear a preview. Choose the one you like best. The sound will play so you can decide if you like it."
+               data-hi="आपको पहले से इंस्टॉल की गई रिंगटोन की एक सूची दिखाई देगी। किसी भी रिंगटोन पर टैप करके पूर्वावलोकन सुनें। जो आपको सबसे अच्छा लगे उसे चुनें। ध्वनि बजेगी ताकि आप तय कर सकें कि आपको यह पसंद है या नहीं।"
+               data-mr="तुम्हाला आधीपासून इंस्टॉल केलेल्या रिंगटोनची यादी दिसेल. कोणत्याही रिंगटोनवर टॅप करून पूर्वावलोकन ऐका. तुम्हाला सर्वात चांगली वाटणारी निवडा. ध्वनी वाजेल जेणेकरून तुम्ही ठरवू शकाल की तुम्हाला ते आवडते की नाही.">
+              You'll see a list of pre-installed ringtones. Tap on any ringtone to hear a preview. Choose the one you like best. The sound will play so you can decide if you like it.
+            </p>
+          </div>
+          <div class="step-image-container">
+            <img src="images/ringtone4.jpg" alt="Step 4: Choose Ringtone" class="step-image" style="width: 100%; height: auto; border-radius: 1rem; margin-top: 1rem;">
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="step-card warm-card p-3 md:p-5" >
+        <div class="step-content" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+          <div class="step-text">
+            <div class="flex items-center justify-center md:justify-start mb-4">
+              <div class="step-number rounded-full bg-[#6082B6] flex items-center justify-center mr-4 rounded-full flex items-center justify-center mr-4 shadow-lg">
+                <span class="text-white font-bold text-lg md:text-xl">5</span>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                  data-en="Add Custom Ringtone (Optional)"
+                  data-hi="कस्टम रिंगटोन जोड़ें (वैकल्पिक)"
+                  data-mr="कस्टम रिंगटोन जोडा (पर्यायी)">
+                Add Custom Ringtone (Optional)
+              </h3>
+            </div>
+            <p class="extra-large-text text-gray-600 mb-4"
+               data-en="If you have a custom sound file and want to use it as a ringtone, look for a '+' icon or 'Add ringtone' button at the top or bottom of the list. Tap it to browse your phone's files and select your custom sound. Not all phones have this feature."
+               data-hi="यदि आपके पास एक कस्टम साउंड फ़ाइल है और आप इसे रिंगटोन के रूप में उपयोग करना चाहते हैं, तो सूची के शीर्ष या नीचे '+' आइकन या 'रिंगटोन जोड़ें' बटन देखें। अपने फोन की फ़ाइलों को ब्राउज़ करने और अपनी कस्टम साउंड चुनने के लिए इस पर टैप करें। सभी फोनों में यह सुविधा नहीं होती है।"
+               data-mr="जर तुमच्याकडे कस्टम साउंड फाइल असेल आणि तुम्हाला ती रिंगटोन म्हणून वापरायची असेल, तर यादीच्या वरच्या किंवा खालच्या बाजूला '+' चिन्ह किंवा 'रिंगटोन जोडा' बटण शोधा. तुमच्या फोनच्या फाइल्स ब्राउझ करण्यासाठी आणि तुमचा कस्टम साउंड निवडण्यासाठी त्यावर टॅप करा. सर्व फोनमध्ये हे वैशिष्ट्य नसते.">
+              If you have a custom sound file and want to use it as a ringtone, look for a '+' icon or 'Add ringtone' button at the top or bottom of the list. Tap it to browse your phone's files and select your custom sound. Not all phones have this feature.
+            </p>
+          </div>
+          <div class="step-image-container">
+            <img src="images/ringtone5.jpg" alt="Step 5: Add Custom Ringtone" class="step-image" style="width: 100%; height: auto; border-radius: 1rem; margin-top: 1rem;">
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 6 -->
+      <div class="step-card warm-card p-3 md:p-5" >
+        <div class="step-content" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+          <div class="step-text">
+            <div class="flex items-center justify-center md:justify-start mb-4">
+              <div class="step-number rounded-full bg-[#6082B6] flex items-center justify-center mr-4 rounded-full flex items-center justify-center mr-4 shadow-lg">
+                <span class="text-white font-bold text-lg md:text-xl">6</span>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                  data-en="Save Your Choice"
+                  data-hi="अपनी पसंद सहेजें"
+                  data-mr="तुमची निवड जतन करा">
+                Save Your Choice
+              </h3>
+            </div>
+            <p class="extra-large-text text-gray-600 mb-4"
+               data-en="Once you've selected your preferred ringtone, tap 'Save' or 'OK' to confirm your choice. Your new ringtone is now set and will play for all incoming calls!"
+               data-hi="एक बार जब आप अपनी पसंदीदा रिंगटोन चुन लेते हैं, तो अपनी पसंद की पुष्टि करने के लिए 'सेव' या 'ओके' टैप करें। आपकी नई रिंगटोन अब सेट हो गई है और सभी आने वाली कॉल के लिए बजेगी!"
+               data-mr="एकदा तुम्ही तुमची पसंतीची रिंगटोन निवडली की, तुमची निवड निश्चित करण्यासाठी 'सेव्ह' किंवा 'ओके' वर टॅप करा. तुमची नवीन रिंगटोन आता सेट झाली आहे आणि सर्व येणाऱ्या कॉलसाठी वाजेल!">
+              Once you've selected your preferred ringtone, tap 'Save' or 'OK' to confirm your choice. Your new ringtone is now set and will play for all incoming calls!
+            </p>
+          </div>
+          <div class="step-image-container">
+            <img src="images/ringtone6.jpg" alt="Step 6: Save Your Choice" class="step-image" style="width: 100%; height: auto; border-radius: 1rem; margin-top: 1rem;">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Tips Section -->
+  <section class="mb-12">
+    <div class="step-card warm-card p-3 md:p-5 animate-in" >
+      <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-4 text-center"
+          data-en="Helpful Tips"
+          data-hi="उपयोगी सुझाव"
+          data-mr="उपयुक्त टिप्स">
+        Helpful Tips
+      </h3>
+      <ul class="list-disc list-inside space-y-3 extra-large-text text-gray-600 max-w-4xl mx-auto">
+        <li data-en="You can set different ringtones for different contacts by editing their contact information"
+            data-hi="आप विभिन्न संपर्कों के लिए उनकी संपर्क जानकारी संपादित करके अलग-अलग रिंगटोन सेट कर सकते हैं"
+            data-mr="तुम्ही वेगवेगळ्या संपर्कांसाठी त्यांची संपर्क माहिती संपादित करून भिन्न रिंगटोन सेट करू शकता">
+          You can set different ringtones for different contacts by editing their contact information
+        </li>
+        <li data-en="If you have a dual SIM phone, you can set different ringtones for each SIM card"
+            data-hi="यदि आपके पास ड्यूल सिम फोन है, तो आप प्रत्येक सिम कार्ड के लिए अलग रिंगटोन सेट कर सकते हैं"
+            data-mr="जर तुमच्याकडे ड्युअल सिम फोन असेल, तर तुम्ही प्रत्येक सिम कार्डसाठी भिन्न रिंगटोन सेट करू शकता">
+          If you have a dual SIM phone, you can set different ringtones for each SIM card
+        </li>
+        <li data-en="Choose a ringtone that's loud and clear enough for you to hear in different environments"
+            data-hi="एक ऐसी रिंगटोन चुनें जो विभिन्न वातावरणों में सुनने के लिए पर्याप्त तेज और स्पष्ट हो"
+            data-mr="वेगवेगळ्या वातावरणात ऐकण्यासाठी पुरेसा मोठा आणि स्पष्ट आवाज असलेली रिंगटोन निवडा">
+          Choose a ringtone that's loud and clear enough for you to hear in different environments
+        </li>
+        <li data-en="Remember to also adjust your ringtone volume in the Sound settings if needed"
+            data-hi="यदि आवश्यक हो तो साउंड सेटिंग्स में अपने रिंगटोन वॉल्यूम को भी समायोजित करना याद रखें"
+            data-mr="आवश्यक असल्यास साउंड सेटिंग्जमध्ये तुमचा रिंगटोन व्हॉल्यूम देखील समायोजित करण्याचे लक्षात ठेवा">
+          Remember to also adjust your ringtone volume in the Sound settings if needed
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-12">
+  <div class="container mx-auto px-6 text-center">
+    <p class="extra-large-text"
+       data-en="© 2024 Tech Sathi. Made with ❤️ for our beloved seniors."
+       data-hi="© 2024 टेक साथी। हमारे प्रिय बुजुर्गों के लिए ❤️ से बनाया गया।"
+       data-mr="© 2024 टेक साथी. आमच्या प्रिय ज्येष्ठांसाठी ❤️ सह बनवले.">
+      © 2024 Tech Sathi. Made with ❤️ for our beloved seniors.
+    </p>
+  </div>
+</footer>
+
+<script>
+  // ========== GALAXY ORB CURSOR ==========
+  const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  const followingOrb = document.getElementById('following-orb');
+
+  if (isTouch) {
+    document.body.style.cursor = 'default';
+    followingOrb.remove();
+    for (let i = 0; i < 3; i++) {
+      const orb = document.createElement('div');
+      orb.className = 'galaxy-orb';
+      orb.style.cssText = `
+        position: fixed;
+        width: ${60 + Math.random() * 40}px;
+        height: ${60 + Math.random() * 40}px;
+        left: ${10 + Math.random() * 80}%;
+        top: ${20 + Math.random() * 60}%;
+        animation: float ${10 + Math.random() * 10}s ease-in-out infinite ${Math.random() * 5}s;
+        opacity: 0.6;
+      `;
+      document.body.appendChild(orb);
+    }
+  } else {
+    document.addEventListener('mousemove', e => {
+      followingOrb.style.left = e.clientX + 'px';
+      followingOrb.style.top = e.clientY + 'px';
+    });
+  }
+
+  // ========== SPARKLE CURSOR EFFECT ==========
+  const sparkleColors = ["#3b82f6", "#8b5cf6", "#ec4899"];
+
+  function createSparkle(x, y) {
+    const sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
+
+    const color = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
+    const size = Math.random() * 15 + 5;
+    const angle = Math.random() * Math.PI * 2;
+    const distance = Math.random() * 50 + 10;
+
+    Object.assign(sparkle.style, {
+      backgroundColor: color,
+      boxShadow: `0 0 8px ${color}, 0 0 16px ${color}`,
+      width: `${size}px`,
+      height: `${size}px`,
+      left: `${x}px`,
+      top: `${y}px`,
+      opacity: '1',
+      transform: 'translate(-50%, -50%) scale(1)'
+    });
+
+    document.body.appendChild(sparkle);
+
+    sparkle.animate([
+      { opacity: 1, transform: 'translate(-50%, -50%) scale(1)' },
+      {
+        opacity: 0,
+        transform: `translate(calc(-50% + ${Math.cos(angle) * distance}px), calc(-50% + ${Math.sin(angle) * distance}px)) scale(0)`
+      }
+    ], {
+      duration: 1000,
+      easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+      fill: "forwards"
+    });
+
+    setTimeout(() => sparkle.remove(), 1000);
+  }
+
+  document.addEventListener("mousemove", (e) => createSparkle(e.clientX, e.clientY));
+  document.addEventListener("touchmove", (e) => {
+    const touch = e.touches[0];
+    if (touch) createSparkle(touch.clientX, touch.clientY);
+  }, { passive: true });
+
+  // ========== LANGUAGE RETRIEVAL ==========
+  let currentLanguage = localStorage.getItem('techSathiLanguage') || 'en';
+
+  function updateLanguage(lang) {
+    const elements = document.querySelectorAll('[data-en]');
+    elements.forEach(element => {
+      const translation = element.getAttribute(`data-${lang}`);
+      if (translation) {
+        element.textContent = translation;
+      }
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    updateLanguage(currentLanguage);
+  });
+
+  // ========== SENIOR MODE TOGGLE ==========
+  const seniorModeToggle = document.getElementById('toggle-senior-mode');
+  const body = document.body;
+
+  const isSeniorMode = localStorage.getItem('techSathiSeniorMode') === 'true';
+  if (isSeniorMode) {
+    body.classList.add('senior-mode');
+    seniorModeToggle.classList.replace('bg-purple-600', 'bg-yellow-500');
+    seniorModeToggle.title = "Senior Mode ON";
+  }
+
+  seniorModeToggle.addEventListener('click', () => {
+    if (body.classList.contains('senior-mode')) {
+      body.classList.remove('senior-mode');
+      seniorModeToggle.classList.replace('bg-yellow-500', 'bg-purple-600');
+      seniorModeToggle.title = "Toggle Senior Mode";
+      localStorage.setItem('techSathiSeniorMode', 'false');
+    } else {
+      body.classList.add('senior-mode');
+      seniorModeToggle.classList.replace('bg-purple-600', 'bg-yellow-500');
+      seniorModeToggle.title = "Senior Mode ON";
+      localStorage.setItem('techSathiSeniorMode', 'true');
+    }
+  });
+
+  // ========== PROGRESS BAR ==========
+  function updateProgressBar() {
+    const scrollTop = window.pageYOffset;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollPercent = Math.min((scrollTop / docHeight) * 100, 100);
+    document.getElementById('progressBar').style.width = scrollPercent + '%';
+  }
+
+  window.addEventListener('scroll', updateProgressBar);
+  window.addEventListener('resize', updateProgressBar);
+  updateProgressBar();
+
+  // ========== SCROLL ANIMATIONS ==========
+  function animateOnScroll() {
+    const cards = document.querySelectorAll('.step-card:not(.animate-in)');
+    const windowHeight = window.innerHeight;
+
+    cards.forEach(card => {
+      const cardTop = card.getBoundingClientRect().top;
+      if (cardTop < windowHeight * 0.85) {
+        card.classList.add('animate-in');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', animateOnScroll);
+  window.addEventListener('load', animateOnScroll);
+  animateOnScroll();
+
+  // ========== TEXT-TO-SPEECH ==========
+  let synth = window.speechSynthesis;
+  let currentUtterance = null;
+  let voices = [];
+  let isPaused = false;
+
+  function loadVoices() {
+    voices = synth.getVoices();
+  }
+
+  loadVoices();
+  if (synth.onvoiceschanged !== undefined) {
+    synth.onvoiceschanged = loadVoices;
+  }
+
+  const globalVoiceBtn = document.getElementById('global-voice-btn');
+  const pauseVoiceBtn = document.getElementById('pause-voice-btn');
+
+  function getVoice(langCode) {
+    let preferredVoice = null;
+    switch(langCode) {
+      case 'hi':
+        preferredVoice = voices.find(voice => voice.lang.includes('hi-IN'));
+        break;
+      case 'mr':
+        preferredVoice = voices.find(voice => voice.lang.includes('mr-IN'));
+        break;
+      case 'en':
+      default:
+        preferredVoice = voices.find(voice => voice.lang.includes('en-IN') || voice.lang.includes('en-US'));
+    }
+    return preferredVoice || voices.find(voice => voice.default);
+  }
+
+  function speakAllInstructions() {
+    if (synth.speaking) {
+      synth.cancel();
+      globalVoiceBtn.classList.remove('speaking');
+      pauseVoiceBtn.classList.add('hidden');
+      isPaused = false;
+      return;
+    }
+
+    const allText = `
+      How to Set Ringtone. 
+      Step 1: Open Settings. Find and tap the Settings app on your phone. It usually looks like a gear icon.
+      Step 2: Go to Sound and Vibration. In Settings, scroll down and tap on Sound and vibration or simply Sound.
+      Step 3: Select Phone Ringtone. Tap on Phone ringtone or just Ringtone.
+      Step 4: Choose Your Ringtone. You will see a list of pre-installed ringtones. Tap on any ringtone to hear a preview.
+      Step 5: Add Custom Ringtone. If you have a custom sound file, look for a plus icon or Add ringtone button.
+      Step 6: Save Your Choice. Once you have selected your preferred ringtone, tap Save or OK to confirm your choice.
+    `;
+
+    const utterance = new SpeechSynthesisUtterance(allText);
+    utterance.voice = getVoice(currentLanguage);
+    utterance.lang = utterance.voice ? utterance.voice.lang : currentLanguage;
+    utterance.rate = 0.85;
+    utterance.pitch = 1.0;
+
+    utterance.onstart = () => {
+      globalVoiceBtn.classList.add('speaking');
+      pauseVoiceBtn.classList.remove('hidden');
+      isPaused = false;
+    };
+
+    utterance.onend = () => {
+      globalVoiceBtn.classList.remove('speaking');
+      pauseVoiceBtn.classList.add('hidden');
+      currentUtterance = null;
+      isPaused = false;
+    };
+
+    utterance.onerror = () => {
+      globalVoiceBtn.classList.remove('speaking');
+      pauseVoiceBtn.classList.add('hidden');
+      currentUtterance = null;
+      isPaused = false;
+    };
+
+    currentUtterance = utterance;
+    synth.speak(utterance);
+  }
+
+  globalVoiceBtn.addEventListener('click', speakAllInstructions);
+
+  pauseVoiceBtn.addEventListener('click', () => {
+    if (synth.speaking && !isPaused) {
+      synth.pause();
+      isPaused = true;
+      pauseVoiceBtn.innerHTML = '<i class="fas fa-play text-lg"></i>';
+      pauseVoiceBtn.title = 'Resume Voice';
+    } else if (isPaused) {
+      synth.resume();
+      isPaused = false;
+      pauseVoiceBtn.innerHTML = '<i class="fas fa-pause text-lg"></i>';
+      pauseVoiceBtn.title = 'Pause Voice';
+    }
+  });
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
