@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Translate Websites in Chrome - Tech Sathi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+      * {
+        font-family: 'Poppins', Arial, sans-serif;
+      }
+
+      .hero-bg {
+        background: #A0D9E3;
+        position: relative;
+      }
+
+      .warm-bg {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
+      }
+
+      .warm-card {
+        background: white;
+        border-radius: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+      }
+
+      .warm-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      }
+
+      .large-button {
+        min-height: 4rem;
+        min-width: 8rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 1rem;
+      }
+
+      .extra-large-text {
+        font-size: 1.125rem;
+        line-height: 1.75;
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #3b82f6;
+        border-radius: 4px;
+      }
+      
+      .fixed-buttons {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        z-index: 9999;
+      }
+      
+      .voice-btn {
+        background-color: #3b82f6;
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        transition: all 0.3s ease;
+        font-size: 0.875rem;
+      }
+
+      .senior-mode {
+        font-size: 1.25rem !important;
+      }
+      
+      .senior-mode h1 { font-size: 2.5rem !important; }
+      .senior-mode h2 { font-size: 2rem !important; }
+      .senior-mode h3 { font-size: 1.75rem !important; }
+      .senior-mode p { font-size: 1.5rem !important; }
+      .senior-mode button { font-size: 1.25rem !important; }
+      
+      .step-number {
+        width: 3rem;
+        height: 3rem;
+      }
+      
+      .step-text {
+        flex: 1;
+      }
+      
+      .step-image-container {
+        flex: 1;
+      }
+      
+      .step-image {
+        width: 100%;
+        height: auto;
+        border-radius: 1rem;
+        margin-top: 1rem;
+      }
+
+      .step-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      @media (min-width: 768px) {
+        .step-content {
+          flex-direction: row;
+          text-align: left;
+          gap: 2rem;
+        }
+        .step-image {
+          margin-top: 0;
+        }
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      .animate-in {
+        animation: fadeInDown 0.6s ease-out forwards;
+      }
+
+      .galaxy-orb {
+        position: fixed;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        background: radial-gradient(
+          circle at 40% 40%,
+          rgba(100, 200, 255, 0.5),
+          rgba(150, 100, 255, 0.4) 40%,
+          rgba(255, 100, 200, 0.3) 70%,
+          transparent 90%
+        );
+        filter: blur(6px);
+        animation: pulse-orb 4s ease-in-out infinite;
+        opacity: 0.4;
+      }
+      @keyframes pulse-orb {
+        0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.7; }
+        50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.9; }
+      }
+
+      .sparkle {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translate(0, 0) rotate(0deg); }
+        25% { transform: translate(50px, -30px) rotate(90deg); }
+        50% { transform: translate(0, -60px) rotate(180deg); }
+        75% { transform: translate(-50px, -30px) rotate(270deg); }
+      }
+
+      .progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0%;
+        height: 4px;
+        background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+        z-index: 1000;
+        transition: width 0.3s ease;
+      }
+    </style>
+  </head>
+  <body class="warm-bg min-h-screen">
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div id="following-orb" class="galaxy-orb"></div>
+
+    <div class="fixed-buttons">
+        <button id="toggle-senior-mode" 
+                class="large-button text-white rounded-full shadow-lg transition-all duration-300" 
+                style="background-color: #0aff99;"
+                title="Toggle Senior Mode"
+                aria-label="Toggle Senior Mode">
+            <i class="fas fa-universal-access text-xl"></i>
+        </button>
+    </div>
+
+    <header class="hero-bg text-white shadow-lg relative z-10 overflow-hidden">
+      <div class="container mx-auto px-6 py-6">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
+              <i class="fas fa-heart text-xl text-white"></i>
+            </div>
+            <div>
+              <h1 class="text-2xl" style="color: #de3163; font-family: 'Pacifico', cursive;">Tech Sathi</h1>
+              <p class="text-sm" style="color: #1D3557;">Easy Tech for Everyone</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="flex items-center space-x-4">
+          <button onclick="window.history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
+            <i class="fas fa-arrow-left text-xl"></i>
+          </button>
+          <div>
+            <h2 class="text-3xl font-bold" style="color: #1e3a8a;">How to Translate Websites in Chrome</h2>
+            <p class="extra-large-text" style="color: #1D3557;">Translate entire pages quickly on your computer</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="absolute top-10 left-10 text-6xl" style="color: rgba(255, 255, 255, 0.3);">
+        <i class="fas fa-globe"></i>
+      </div>
+      <div class="absolute bottom-10 right-10 text-6xl" style="color: rgba(255, 255, 255, 0.3);">
+        <i class="fas fa-language"></i>
+      </div>
+    </header>
+
+    <main class="px-4 py-8 md:px-6 md:py-12 max-w-6xl mx-auto">
+        <section class="mb-8 md:mb-12">
+            <div class="warm-card p-6 md:p-8 animate-in">
+                <div class="text-center mb-6 md:mb-8">
+                    <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-language text-2xl md:text-3xl text-white"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Translate Any Website with Chrome</h2>
+                    <p class="extra-large-text max-w-4xl mx-auto text-gray-600">
+                        Here are the simple steps to translate a whole website using Google Chrome on your computer.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12 md:mb-16">
+            <h2 class="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-center text-gray-900">Desktop (Windows/Mac) Steps</h2>
+            
+            <div class="space-y-4 md:space-y-6">
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">1</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900">Open the Website</h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4">
+                                Go to the page written in a foreign language that you want to translate.
+                            </p>
+                      <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(1, this)">
+                        <i class="fas fa-volume-up text-sm mr-2"></i>
+                        <span>Listen to Step 1</span>
+                      </button>
+                        </div>
+                        <div class="step-image-container">
+                            <img class="step-image" alt="Open website" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='360'%3E%3Crect width='600' height='360' fill='%23e5e7eb'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%239ca3af' font-size='22'%3EOpen the website%3C/text%3E%3C/svg%3E">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">2</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900">Look for the Translate icon</h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4">
+                                Chrome shows a Translate icon in the address bar automatically when the page is in another language.
+                            </p>
+                      <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(2, this)">
+                        <i class="fas fa-volume-up text-sm mr-2"></i>
+                        <span>Listen to Step 2</span>
+                      </button>
+                        </div>
+                        <div class="step-image-container">
+                            <img class="step-image" alt="Translate icon in address bar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='360'%3E%3Crect width='600' height='360' fill='%23e5e7eb'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%239ca3af' font-size='22'%3ETranslate icon appears%3C/text%3E%3C/svg%3E">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">3</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900">Click to Translate</h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4">
+                                Click the Translate icon. A small popup appears.
+                            </p>
+                      <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(3, this)">
+                        <i class="fas fa-volume-up text-sm mr-2"></i>
+                        <span>Listen to Step 3</span>
+                      </button>
+                        </div>
+                        <div class="step-image-container">
+                            <img class="step-image" alt="Click Translate button" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='360'%3E%3Crect width='600' height='360' fill='%23e5e7eb'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%239ca3af' font-size='22'%3EClick Translate%3C/text%3E%3C/svg%3E">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">4</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900">Select your language</h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4">
+                                Click "Translate" to convert the page to your default language.
+                            </p>
+                            <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                                <p class="text-sm text-blue-700">
+                                    To change the target language: in the popup, click the three dots (⋮), choose "Choose another language", then select your preferred language.
+                                </p>
+                            </div>
+                      <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto mt-3" onclick="toggleSpeakStep(4, this)">
+                        <i class="fas fa-volume-up text-sm mr-2"></i>
+                        <span>Listen to Step 4</span>
+                      </button>
+                        </div>
+                        <div class="step-image-container">
+                            <img class="step-image" alt="Choose language in popup" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='360'%3E%3Crect width='600' height='360' fill='%23e5e7eb'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%239ca3af' font-size='22'%3EChoose another language%3C/text%3E%3C/svg%3E">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <p class="extra-large-text"
+               data-en="© 2025 Tech Sathi. Made with ❤️ for our beloved seniors."
+               data-hi="© 2025 टेक साथी। हमारे प्रिय बुजुर्गों के लिए ❤️ से बनाया गया।"
+               data-mr="© 2025 टेक साथी. आमच्या प्रिय ज्येष्ठांसाठी ❤️ सह बनवले.">
+                © 2025 Tech Sathi. Made with ❤️ for our beloved seniors.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        let synth = window.speechSynthesis;
+        let voices = [];
+
+        function populateVoices() {
+            voices = synth.getVoices();
+        }
+        populateVoices();
+        if (synth.onvoiceschanged !== undefined) {
+            synth.onvoiceschanged = populateVoices;
+        }
+
+        function getVoice(langCode) {
+            let preferred = voices.find(v => v.lang.includes('en-IN') || v.lang.includes('en-US'));
+            return preferred || voices.find(v => v.default) || null;
+        }
+
+        function speakStep(stepNumber) {
+            const stepCard = document.querySelectorAll('.step-card')[stepNumber - 1];
+            if (!stepCard) return;
+            const heading = stepCard.querySelector('h3')?.textContent?.trim() || '';
+            const text = stepCard.querySelector('p')?.textContent?.trim() || '';
+            const utterance = new SpeechSynthesisUtterance(`${heading}. ${text}`);
+            const voice = getVoice('en');
+            if (voice) {
+                utterance.voice = voice;
+                utterance.lang = voice.lang;
+            }
+            utterance.rate = 0.95;
+            utterance.pitch = 1.0;
+            synth.cancel();
+            synth.speak(utterance);
+        }
+
+        function toggleSpeakStep(step, btn) {
+            if (synth.speaking) {
+                synth.cancel();
+                const icon = btn.querySelector('i');
+                if (icon) { icon.classList.remove('fa-pause'); icon.classList.add('fa-volume-up'); }
+            } else {
+                speakStep(step);
+                const icon = btn.querySelector('i');
+                if (icon) { icon.classList.remove('fa-volume-up'); icon.classList.add('fa-pause'); }
+                setTimeout(() => {
+                    if (icon) { icon.classList.remove('fa-pause'); icon.classList.add('fa-volume-up'); }
+                }, 6000);
+            }
+        }
+
+        document.getElementById('toggle-senior-mode').addEventListener('click', () => {
+            document.body.classList.toggle('senior-mode');
+        });
+
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + "%";
+        });
+    </script>
+  </body>
+  </html>
+
+

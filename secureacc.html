@@ -95,7 +95,7 @@
     }
 
     .hero-bg {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: #A0D9E3;
       position: relative;
     }
 
@@ -145,39 +145,38 @@
 <!-- Galaxy Orb Element -->
 <div id="following-orb" class="galaxy-orb"></div>
 
-<!-- Navigation Bar -->
-<nav class="bg-white/90 backdrop-blur-md shadow-lg sticky top-0 z-50">
-  <div class="container mx-auto px-4 py-3">
-    <div class="flex justify-between items-center">
-      <div class="flex items-center space-x-3">
-        <button onclick="window.history.back()" class="bg-primary-500 hover:bg-primary-600 text-white rounded-full p-2 transition-all duration-300">
-          <i class="fas fa-arrow-left text-lg"></i>
-        </button>
-        <a href="index.html" class="flex items-center space-x-2">
-          <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center shadow-lg">
-            <i class="fas fa-heart text-lg text-white"></i>
-          </div>
-          <div>
-            <h1 class="text-xl font-bold" style="color: #de3163;">Tech Sathi</h1>
-            <p class="text-xs text-gray-600">Easy Tech for Everyone</p>
-          </div>
-        </a>
-      </div>
-      <div class="flex items-center space-x-2">
-        <!-- Senior Mode Toggle -->
-        <button id="toggle-senior-mode" class="rounded-full p-3 shadow-lg transition-all duration-300 pulse-gentle text-white" style="background-color: #E35335;" title="Toggle Senior Mode">
-          <i class="fas fa-universal-access text-xl"></i>
-        </button>
-      </div>
-    </div>
-  </div>
-</nav>
+<!-- Senior Mode Toggle -->
+<div id="senior-mode-toggle" class="fixed top-4 right-4 z-50">
+  <button id="toggle-senior-mode" class="large-button text-white rounded-full p-4 shadow-lg transition-all duration-300 pulse-gentle" style="background-color: #0aff99;" title="Toggle Senior Mode">
+    <i class="fas fa-universal-access text-2xl"></i>
+  </button>
+  
+</div>
 
 <!-- Header -->
-<header class="hero-bg text-white shadow-lg py-12 px-4">
-  <div class="max-w-6xl mx-auto text-center">
-    <h2 class="text-3xl lg:text-4xl font-bold mb-4">Secure Your Account</h2>
-    <p class="text-blue-100 text-lg">Learn how to protect your online accounts and personal information</p>
+<header class="hero-bg text-white shadow-lg relative z-10 overflow-hidden py-10" data-aos="fade-down">
+  <div class="container mx-auto px-6">
+    <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center space-x-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
+          <i class="fas fa-heart text-xl text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-2xl" style="color: #de3163; font-family: 'Pacifico', cursive;" data-en="Tech Sathi" data-hi="टेक साथी" data-mr="टेक साथी">Tech Sathi</h1>
+          <p class="text-sm" style="color: #1D3557;" data-en="Easy Tech for Everyone" data-hi="सबके लिए आसान तकनीक" data-mr="सर्वांसाठी सोपे तंत्रज्ञान">Easy Tech for Everyone</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center space-x-4">
+      <button onclick="goBack()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
+        <i class="fas fa-arrow-left text-xl"></i>
+      </button>
+      <div>
+        <h2 class="text-3xl font-bold" style="color: #1e3a8a;">Secure Your Account</h2>
+        <p class="extra-large-text" style="color: #1D3557;">Learn how to protect your online accounts and personal information</p>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -220,6 +219,21 @@
 
   </div>
 </main>
+
+<!-- Spacer to push footer lower -->
+<div class="py-16 md:py-24"></div>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-12">
+  <div class="container mx-auto px-6 text-center">
+    <p class="extra-large-text"
+       data-en="© 2025 Tech Sathi. Made with ❤️ for our beloved seniors."
+       data-hi="© 2025 टेक साथी। हमारे प्रिय बुजुर्गों के लिए ❤️ से बनाया गया।"
+       data-mr="© 2025 टेक साथी. आमच्या प्रिय ज्येष्ठांसाठी ❤️ सह बनवले.">
+      © 2025 Tech Sathi. Made with ❤️ for our beloved seniors.
+    </p>
+  </div>
+</footer>
 
 <script>
   // ========== GALAXY ORB CURSOR ==========
@@ -325,6 +339,15 @@
     once: true,
     offset: 100
   });
+
+  // Robust back navigation
+  function goBack() {
+    if (document.referrer && document.referrer !== location.href) {
+      history.back();
+    } else {
+      window.location.href = 'index.html';
+    }
+  }
 </script>
 
 </body>

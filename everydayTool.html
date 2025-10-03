@@ -390,7 +390,7 @@
     </div>
     
     <div class="flex items-center space-x-4">
-      <button onclick="window.history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
+      <button onclick="goBack()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
         <i class="fas fa-arrow-left text-xl"></i>
       </button>
       <div>
@@ -583,6 +583,15 @@
     once: true,
     offset: 100
   });
+
+  // Robust back navigation
+  function goBack() {
+    if (document.referrer && document.referrer !== location.href) {
+      history.back();
+    } else {
+      window.location.href = 'index.html';
+    }
+  }
 
   // LANGUAGE: Load from localStorage (set by index.html or any other page)
   document.addEventListener('DOMContentLoaded', () => {

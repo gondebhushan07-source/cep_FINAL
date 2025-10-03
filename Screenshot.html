@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How to Take Screenshot - Tech Sathi</title>
+    <title>How to Take a Screenshot - Tech Sathi</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,8 +13,28 @@
         font-family: 'Poppins', Arial, sans-serif;
       }
 
+      .step-number {
+        width: 3rem;
+        height: 3rem;
+      }
+
+      .step-text {
+        flex: 1;
+      }
+
+      .step-image-container {
+        flex: 1;
+      }
+
+      .step-image {
+        width: 100%;
+        height: auto;
+        border-radius: 1rem;
+        margin-top: 1rem;
+      }
+
       .hero-bg {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: #A0D9E3;
         position: relative;
       }
 
@@ -58,7 +78,6 @@
         border-radius: 4px;
       }
       
-      /* New CSS for fixed buttons and step cards */
       .fixed-buttons {
         position: fixed;
         top: 1rem;
@@ -70,42 +89,63 @@
       }
       
       .voice-btn {
-        background-color: #3b82f6; /* bg-blue-500 */
+        background-color: #3b82f6;
         padding: 0.5rem 1rem;
-        border-radius: 9999px; /* rounded-full */
+        border-radius: 9999px;
         transition: all 0.3s ease;
         font-size: 0.875rem;
+      }
+
+      .voice-btn:hover {
+        background-color: #2563eb;
+        transform: scale(1.05);
+      }
+
+      .voice-btn.speaking {
+        background-color: #ef4444;
+        animation: pulse 1.5s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
       }
 
       .senior-mode {
         font-size: 1.25rem !important;
       }
-      .senior-mode h1 { font-size: 2.5rem !important; }
       .senior-mode h2 { font-size: 2rem !important; }
       .senior-mode h3 { font-size: 1.75rem !important; }
       .senior-mode p { font-size: 1.5rem !important; }
       .senior-mode button { font-size: 1.25rem !important; }
       
-      .step-number {
-        width: 3rem;
-        height: 3rem;
+      .step-voice-btn {
+        background: none;
+        border: none;
+        color: #3b82f6;
+        cursor: pointer;
+        margin-left: 8px;
+        transition: all 0.3s ease;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(59, 130, 246, 0.1);
       }
       
-      .step-text {
-        flex: 1;
+      .step-voice-btn:hover {
+        background-color: rgba(59, 130, 246, 0.2);
+        transform: scale(1.1);
       }
       
-      .step-image-container {
-        flex: 1;
+      .step-voice-btn.speaking {
+        color: white;
+        background-color: #3b82f6;
+        animation: pulse 1.5s infinite;
       }
       
-      .step-image {
-        width: 100%;
-        height: auto;
-        border-radius: 1rem;
-        margin-top: 1rem;
-      }
-
       .step-content {
         display: flex;
         flex-direction: column;
@@ -124,7 +164,6 @@
         }
       }
 
-      /* Animations */
       @keyframes fadeInDown {
         from {
           opacity: 0;
@@ -139,7 +178,6 @@
         animation: fadeInDown 0.6s ease-out forwards;
       }
 
-      /* Galaxy Orb */
       .galaxy-orb {
         position: fixed;
         width: 80px;
@@ -163,7 +201,6 @@
         50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.9; }
       }
 
-      /* Sparkles */
       .sparkle {
         position: fixed;
         width: 10px;
@@ -194,477 +231,529 @@
 </head>
 <body class="warm-bg min-h-screen">
 
-    <div class="progress-bar" id="progressBar"></div>
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar"></div>
 
-    <!-- Galaxy Orb Element -->
-    <div id="following-orb" class="galaxy-orb"></div>
+<!-- Galaxy Orb Element -->
+<div id="following-orb" class="galaxy-orb"></div>
 
-    <!-- Fixed Buttons -->
-    <div class="fixed-buttons">
-        <button id="toggle-senior-mode" 
-                class="large-button text-white rounded-full shadow-lg transition-all duration-300" 
-                style="background-color: #0aff99;"
-                title="Toggle Senior Mode"
-                aria-label="Toggle Senior Mode">
-            <i class="fas fa-universal-access text-xl"></i>
-        </button></div>
+<!-- Fixed Buttons -->
+<div class="fixed-buttons">
+    <button id="pause-voice-btn" class="voice-btn text-white hidden">
+        <i class="fas fa-pause"></i>
+    </button>
+    
+</div>
 
-    <!-- Header -->
-    <header class="hero-bg text-white shadow-lg py-8 px-4">
-        <div class="max-w-6xl mx-auto">
-            <div class="flex items-center mb-6">
-                <button onclick="window.history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 rounded-full transition-all duration-300 mr-4">
-                    <i class="fas fa-arrow-left text-xl"></i>
-                </button>
-                <div>
-                    <h1 class="text-3xl lg:text-4xl mb-2" style="color: #de3163; font-family: 'Pacifico', cursive;" data-en="Tech Sathi" data-hi="टेक साथी" data-mr="टेक साथी">Tech Sathi</h1>
-                    <p class="text-blue-100 extra-large-text" data-en="Easy Tech for Everyone" data-hi="सबके लिए आसान तकनीक" data-mr="सर्वांसाठी सोपे तंत्रज्ञान">
-                        Easy Tech for Everyone
-                    </p>
-                </div>
-            </div>
+<!-- Senior Mode Toggle -->
+<div id="senior-mode-toggle" class="fixed top-4 right-4 z-50">
+    <button id="toggle-senior-mode" class="large-button text-white rounded-full p-4 shadow-lg transition-all duration-300" style="background-color: #0aff99;" title="Toggle Senior Mode">
+        <i class="fas fa-universal-access text-2xl"></i>
+    </button>
+</div>
 
-            <div class="text-center mt-6">
-                <h2 class="text-2xl lg:text-3xl font-bold mb-2" style="color: #1e3a8a;"
-                    data-en="How to Take a Screenshot"
-                    data-hi="स्क्रीनशॉट कैसे लें"
-                    data-mr="स्क्रीनशॉट कसा घ्यावा">
-                    How to Take a Screenshot
-                </h2>
-                <p class="text-blue-100 extra-large-text"
-                   data-en="Capture your screen in seconds"
-                   data-hi="सेकंडों में अपनी स्क्रीन कैप्चर करें"
-                   data-mr="सेकंदात तुमची स्क्रीन कॅप्चर करा">
-                    Capture your screen in seconds
-                </p>
-            </div>
+<!-- Header -->
+<header class="hero-bg text-white shadow-lg relative z-10 overflow-hidden">
+  <div class="container mx-auto px-6 py-6">
+    <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center space-x-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
+          <i class="fas fa-mobile-screen-button text-xl text-white"></i>
         </div>
-    </header>
+        <div>
+          <h1 class="text-2xl" style="color: #de3163; font-family: 'Pacifico', cursive;" data-en="Tech Sathi" data-hi="टेक साथी" data-mr="टेक साथी">Tech Sathi</h1>
+          <p class="text-sm" style="color: #1D3557;" data-en="Easy Tech for Everyone" data-hi="सभी के लिए आसान टेक" data-mr="प्रत्येकासाठी सोपे टेक">Easy Tech for Everyone</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="flex items-center space-x-4">
+      <button onclick="window.history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
+        <i class="fas fa-arrow-left text-xl"></i>
+      </button>
+      <div>
+        <h2 class="text-3xl font-bold" style="color: #1e3a8a;" data-en="How to Take a Screenshot" data-hi="स्क्रीनशॉट कैसे लें" data-mr="स्क्रीनशॉट कसा काढायचा">How to Take a Screenshot</h2>
+        <p class="extra-large-text" style="color: #1D3557;" data-en="Capture your screen in just a few taps" data-hi="बस कुछ टैप में अपनी स्क्रीन कैप्चर करें" data-mr="फक्त काही टॅपमध्ये तुमची स्क्रीन कॅप्चर करा">Capture your screen in just a few taps</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Background Icons -->
+  <div class="absolute top-10 left-10 text-6xl" style="color: rgba(255, 107, 0, 0.3);">
+    <i class="fas fa-mobile-screen"></i>
+  </div>
+  <div class="absolute bottom-10 right-10 text-6xl" style="color: rgba(30, 58, 138, 0.3);">
+    <i class="fas fa-camera"></i>
+  </div>
+  <div class="absolute top-1/2 right-20 text-5xl" style="color: rgba(255, 186, 0, 0.4);">
+    <i class="fas fa-image"></i>
+  </div>
+</header>
 
-    <!-- Main Content -->
-    <main class="px-4 py-8 md:px-6 md:py-12 max-w-6xl mx-auto">
+<!-- Main Content -->
+<main class="px-4 py-8 md:px-6 md:py-12 max-w-6xl mx-auto">
 
-        <!-- Intro Section -->
-        <section class="mb-8 md:mb-12">
-            <div class="warm-card p-6 md:p-8 animate-in">
-                <div class="text-center mb-6 md:mb-8">
-                    <div class="w-16 h-16 md:w-20 md:h-20 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-camera text-2xl md:text-3xl text-white"></i>
-                    </div>
-                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4"
-                        data-en="Simple Steps to Capture Your Screen"
-                        data-hi="अपनी स्क्रीन कैप्चर करने के सरल चरण"
-                        data-mr="तुमची स्क्रीन कॅप्चर करण्याच्या सोप्या पायऱ्या">
-                        Simple Steps to Capture Your Screen
-                    </h2>
-                    <p class="extra-large-text max-w-4xl mx-auto text-gray-600 mb-6"
-                       data-en="Taking a screenshot is easy! Follow these simple steps to capture what's on your screen."
-                       data-hi="स्क्रीनशॉट लेना आसान है! अपनी स्क्रीन पर जो है उसे कैप्चर करने के लिए इन सरल चरणों का पालन करें।"
-                       data-mr="स्क्रीनशॉट घेणे सोपे आहे! तुमच्या स्क्रीनवर काय आहे ते कॅप्चर करण्यासाठी या सोप्या पायऱ्या फॉलो करा.">
-                        Taking a screenshot is easy! Follow these simple steps to capture what's on your screen.
-                    </p>
-                </div>
+  <!-- Intro Section -->
+  <section class="mb-8 md:mb-12">
+    <div class="step-card warm-card p-3 md:p-5 animate-in">
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-camera text-2xl md:text-3xl text-white"></i>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4"
+            data-en="Easy Steps to Take a Screenshot"
+            data-hi="स्क्रीनशॉट लेने के आसान चरण"
+            data-mr="स्क्रीनशॉट कसा काढायचा याचे सोपे चरण">
+          Easy Steps to Take a Screenshot
+        </h2>
+        <p class="extra-large-text text-gray-600"
+           data-en="Follow these simple steps to capture what's on your screen. Screenshots are useful for saving important information, sharing content with others, or keeping records."
+           data-hi="अपनी स्क्रीन पर जो कुछ है उसे कैप्चर करने के लिए इन सरल चरणों का पालन करें। स्क्रीनशॉट महत्वपूर्ण जानकारी सहेजने, दूसरों के साथ सामग्री साझा करने या रिकॉर्ड रखने के लिए उपयोगी हैं।"
+           data-mr="तुमच्या स्क्रीनवर काय आहे ते कॅप्चर करण्यासाठी या सोप्या चरणांचे अनुसरण करा. स्क्रीनशॉट महत्त्वाची माहिती जतन करण्यासाठी, इतरांसोबत सामग्री शेअर करण्यासाठी किंवा रेकॉर्ड ठेवण्यासाठी उपयुक्त आहेत.">
+          Follow these simple steps to capture what's on your screen. Screenshots are useful for saving important information, sharing content with others, or keeping records.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps Section -->
+  <section class="mb-12 md:mb-16">
+    <h2 class="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-center text-gray-900"
+        data-en="Simple Steps to Capture Your Screen"
+        data-hi="अपनी स्क्रीन कैप्चर करने के सरल चरण"
+        data-mr="तुमची स्क्रीन कॅप्चर करण्याच्या सोप्या पायऱ्या">
+      Simple Steps to Capture Your Screen
+    </h2>
+    
+    <div class="space-y-6 md:space-y-8">
+      
+      <!-- Step 1 -->
+      <div class="step-card warm-card p-3 md:p-5">
+        <div class="step-content">
+          <div class="step-text">
+            <div class="flex items-center justify-center md:justify-start mb-4">
+              <div class="step-number rounded-full bg-[#6082B6] flex items-center justify-center mr-4 shadow-lg">
+                <span class="text-white font-bold text-lg md:text-xl">1</span>
+              </div>
+              <div class="flex items-center">
+                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                    data-en="Press Power + Volume Down"
+                    data-hi="पावर + वॉल्यूम डाउन दबाएं"
+                    data-mr="पॉवर + व्हॉल्यूम डाऊन दाबा">
+                  Press Power + Volume Down
+                </h3>
+                <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto ml-2" onclick="toggleSpeakStep(1, this)">
+                  <i class="fas fa-volume-up text-sm mr-2"></i>
+                  <span data-en="Listen to Step 1" data-hi="चरण 1 सुनें" data-mr="पायरी 1 ऐका">Listen to Step 1</span>
+                </button>
+              </div>
             </div>
-        </section>
+            <p class="extra-large-text text-gray-600 mb-4"
+               data-en="Press and hold the Power button and Volume Down button at the same time for 1-2 seconds. Make sure to press both buttons together quickly."
+               data-hi="पावर बटन और वॉल्यूम डाउन बटन को एक साथ 1-2 सेकंड के लिए दबाकर रखें। सुनिश्चित करें कि दोनों बटन को एक साथ जल्दी से दबाएं।"
+               data-mr="पॉवर बटण आणि व्हॉल्यूम डाऊन बटण एकाच वेळी 1-2 सेकंद दाबून ठेवा. दोन्ही बटणे एकत्र पटकन दाबा याची खात्री करा.">
+              Press and hold the Power button and Volume Down button at the same time for 1-2 seconds. Make sure to press both buttons together quickly.
+            </p>
+          </div>
+          <div class="step-image-container">
+            <img src="images/s1.png" alt="Step 1: Press Power and Volume Down" class="step-image">
+          </div>
+        </div>
+      </div>
 
-        <!-- Steps Section -->
-        <section class="mb-12 md:mb-16">
-            <h2 class="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-center text-gray-900"
-                data-en="Easy Steps to Take a Screenshot"
-                data-hi="स्क्रीनशॉट लेने के आसान चरण"
-                data-mr="स्क्रीनशॉट घेण्याच्या सोप्या पायऱ्या">
-                Easy Steps to Take a Screenshot
-            </h2>
-            
-            <div class="space-y-4 md:space-y-6">
-                
-                <!-- Step 1 -->
-                <div class="step-card warm-card p-3 md:p-5">
-                    <div class="step-content">
-                        <div class="step-text">
-                            <div class="flex items-center justify-center md:justify-start mb-3">
-                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
-                                    <span class="text-white font-bold text-lg md:text-xl">1</span>
-                                </div>
-                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
-                                    data-en="Press Power + Volume Down"
-                                    data-hi="पावर + वॉल्यूम डाउन दबाएं"
-                                    data-mr="पॉवर + व्हॉल्यूम डाउन दाबा">
-                                    Press Power + Volume Down
-                                </h3>
-                            </div>
-                            <p class="text-base text-gray-600 mb-3 md:mb-4"
-                               data-en="Press and hold the Power button and Volume Down button at the same time for 1-2 seconds."
-                               data-hi="पावर बटन और वॉल्यूम डाउन बटन को एक साथ 1-2 सेकंड के लिए दबाए रखें।"
-                               data-mr="पॉवर बटण आणि व्हॉल्यूम डाउन बटण एकाच वेळी 1-2 सेकंदांसाठी दाबा आणि धरून ठेवा.">
-                                Press and hold the Power button and Volume Down button at the same time for 1-2 seconds.
-                            </p>
-                            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(1, this)">
-                                <i class="fas fa-volume-up text-sm mr-2"></i>
-                                <span data-en="Listen to Step 1" data-hi="चरण 1 सुनें" data-mr="पायरी 1 ऐका">Listen to Step 1</span>
-                            </button>
-                        </div>
-                        <div class="step-image-container">
-                            <img src="s1.png" alt="Step 1" class="step-image">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Step 2 -->
-                <div class="step-card warm-card p-3 md:p-5">
-                    <div class="step-content">
-                        <div class="step-text">
-                            <div class="flex items-center justify-center md:justify-start mb-3">
-                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
-                                    <span class="text-white font-bold text-lg md:text-xl">2</span>
-                                </div>
-                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
-                                    data-en="See the Screenshot Animation"
-                                    data-hi="स्क्रीनशॉट एनिमेशन देखें"
-                                    data-mr="स्क्रीनशॉट अॅनिमेशन पहा">
-                                    See the Screenshot Animation
-                                </h3>
-                            </div>
-                            <p class="text-base text-gray-600 mb-3 md:mb-4"
-                               data-en="Your screen will flash briefly, and you'll see a thumbnail preview at the bottom of the screen."
-                               data-hi="आपकी स्क्रीन संक्षेप में फ्लैश होगी, और आपको स्क्रीन के नीचे एक थंबनेल पूर्वावलोकन दिखाई देगा।"
-                               data-mr="तुमची स्क्रीन थोडक्यात फ्लॅश होईल, आणि तुम्हाला स्क्रीनच्या तळाशी थंबनेल पूर्वावलोकन दिसेल.">
-                                Your screen will flash briefly, and you'll see a thumbnail preview at the bottom of the screen.
-                            </p>
-                            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(2, this)">
-                                <i class="fas fa-volume-up text-sm mr-2"></i>
-                                <span data-en="Listen to Step 2" data-hi="चरण 2 सुनें" data-mr="पायरी 2 ऐका">Listen to Step 2</span>
-                            </button>
-                        </div>
-                        <div class="step-image-container">
-                            <img src="s2.png" alt="Step 2" class="step-image">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="step-card warm-card p-3 md:p-5">
-                    <div class="step-content">
-                        <div class="step-text">
-                            <div class="flex items-center justify-center md:justify-start mb-3">
-                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
-                                    <span class="text-white font-bold text-lg md:text-xl">3</span>
-                                </div>
-                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
-                                    data-en="Find Your Screenshot"
-                                    data-hi="अपना स्क्रीनशॉट खोजें"
-                                    data-mr="तुमचा स्क्रीनशॉट शोधा">
-                                    Find Your Screenshot
-                                </h3>
-                            </div>
-                            <p class="text-base text-gray-600 mb-3 md:mb-4"
-                               data-en="Open your Photos or Gallery app. Your screenshot will be saved in the Screenshots folder."
-                               data-hi="अपना फोटो या गैलरी ऐप खोलें। आपका स्क्रीनशॉट स्क्रीनशॉट फ़ोल्डर में सहेजा जाएगा।"
-                               data-mr="तुमचे फोटो किंवा गॅलरी अॅप उघडा. तुमचा स्क्रीनशॉट स्क्रीनशॉट फोल्डरमध्ये सेव्ह केला जाईल.">
-                                Open your Photos or Gallery app. Your screenshot will be saved in the Screenshots folder.
-                            </p>
-                            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(3, this)">
-                                <i class="fas fa-volume-up text-sm mr-2"></i>
-                                <span data-en="Listen to Step 3" data-hi="चरण 3 सुनें" data-mr="पायरी 3 ऐका">Listen to Step 3</span>
-                            </button>
-                        </div>
-                        <div class="step-image-container">
-                            <img src="s3.png" alt="Step 3" class="step-image">
-                        </div>
-                    </div>
-                </div>
-
+      <!-- Step 2 -->
+      <div class="step-card warm-card p-3 md:p-5">
+        <div class="step-content">
+          <div class="step-text">
+            <div class="flex items-center justify-center md:justify-start mb-4">
+              <div class="step-number rounded-full bg-[#6082B6] flex items-center justify-center mr-4 shadow-lg">
+                <span class="text-white font-bold text-lg md:text-xl">2</span>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                  data-en="See the Screenshot Animation"
+                  data-hi="स्क्रीनशॉट एनीमेशन देखें"
+                  data-mr="स्क्रीनशॉट ॲनिमेशन पहा">
+                See the Screenshot Animation
+              </h3>
+              <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto ml-2" onclick="toggleSpeakStep(2, this)">
+                <i class="fas fa-volume-up text-sm mr-2"></i>
+                <span data-en="Listen to Step 2" data-hi="चरण 2 सुनें" data-mr="पायरी 2 ऐका">Listen to Step 2</span>
+              </button>
             </div>
-        </section>
+            <p class="extra-large-text text-gray-600 mb-4"
+               data-en="Your screen will flash briefly with a white border, and you'll see a thumbnail preview at the bottom or corner of the screen. You may also hear a camera shutter sound."
+               data-hi="आपकी स्क्रीन सफेद बॉर्डर के साथ थोड़ी देर के लिए चमकेगी, और आपको स्क्रीन के नीचे या कोने में एक थंबनेल पूर्वावलोकन दिखाई देगा। आप कैमरा शटर की आवाज़ भी सुन सकते हैं।"
+               data-mr="तुमची स्क्रीन पांढऱ्या बॉर्डरसह थोड्या वेळासाठी फ्लॅश होईल आणि तुम्हाला स्क्रीनच्या तळाशी किंवा कोपऱ्यात एक थंबनेल पूर्वावलोकन दिसेल. तुम्हाला कॅमेरा शटरचा आवाज देखील ऐकू येऊ शकतो.">
+              Your screen will flash briefly with a white border, and you'll see a thumbnail preview at the bottom or corner of the screen. You may also hear a camera shutter sound.
+            </p>
+          </div>
+          <div class="step-image-container">
+            <img src="images/s2.png" alt="Step 2: See the Screenshot Animation" class="step-image">
+          </div>
+        </div>
+      </div>
 
-    </main>
+      <!-- Step 3 -->
+      <div class="step-card warm-card p-3 md:p-5">
+        <div class="step-content">
+          <div class="step-text">
+            <div class="flex items-center justify-center md:justify-start mb-4">
+              <div class="step-number rounded-full bg-[#6082B6] flex items-center justify-center mr-4 shadow-lg">
+                <span class="text-white font-bold text-lg md:text-xl">3</span>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                  data-en="Find Your Screenshot"
+                  data-hi="अपना स्क्रीनशॉट ढूंढें"
+                  data-mr="तुमचा स्क्रीनशॉट शोधा">
+                Find Your Screenshot
+              </h3>
+              <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto ml-2" onclick="toggleSpeakStep(3, this)">
+                <i class="fas fa-volume-up text-sm mr-2"></i>
+                <span data-en="Listen to Step 3" data-hi="चरण 3 सुनें" data-mr="पायरी 3 ऐका">Listen to Step 3</span>
+              </button>
+<script>
+// Use the main script's synth and voices variables for step voice buttons
+function speakStep(stepNumber) {
+  const preferredLang = localStorage.getItem('preferredLang') || 'en';
+  const stepCard = document.querySelectorAll('.step-card')[stepNumber-1];
+  if (stepCard) {
+    const textElement = stepCard.querySelector('.step-text p');
+    const text = textElement.getAttribute(`data-${preferredLang}`);
+    const heading = stepCard.querySelector('.step-text h3').getAttribute(`data-${preferredLang}`);
+    if (text) {
+      const utterance = new SpeechSynthesisUtterance(`${heading}. ${text}`);
+      utterance.voice = getVoice(preferredLang);
+      utterance.lang = utterance.voice ? utterance.voice.lang : preferredLang;
+      synth.speak(utterance);
+    }
+  }
+}
+function toggleSpeakStep(stepNumber, button) {
+  if (synth.speaking) {
+    synth.cancel();
+    const icon = button.querySelector('i');
+    icon.classList.remove('fa-pause');
+    icon.classList.add('fa-volume-up');
+  } else {
+    speakStep(stepNumber);
+    const icon = button.querySelector('i');
+    icon.classList.remove('fa-volume-up');
+    icon.classList.add('fa-pause');
+    setTimeout(() => {
+      icon.classList.remove('fa-pause');
+      icon.classList.add('fa-volume-up');
+    }, 6000);
+  }
+}
+</script>
+            </div>
+            <p class="extra-large-text text-gray-600 mb-4"
+               data-en="Open your Photos or Gallery app. Your screenshot will be saved in the Screenshots folder or in the main gallery. Look for the most recent image."
+               data-hi="अपना फोटो या गैलरी ऐप खोलें। आपका स्क्रीनशॉट स्क्रीनशॉट फोल्डर में या मुख्य गैलरी में सेव हो जाएगा। सबसे हाल की छवि देखें।"
+               data-mr="तुमचा फोटो किंवा गॅलरी ॲप उघडा. तुमचा स्क्रीनशॉट स्क्रीनशॉट फोल्डरमध्ये किंवा मुख्य गॅलरीमध्ये सेव्ह केला जाईल. सर्वात अलीकडील प्रतिमा पहा.">
+              Open your Photos or Gallery app. Your screenshot will be saved in the Screenshots folder or in the main gallery. Look for the most recent image.
+            </p>
+          </div>
+          <div class="step-image-container">
+            <img src="images/s3.png" alt="Step 3: Find Your Screenshot" class="step-image">
+          </div>
+        </div>
+      </div>
 
-    <script>
-        // ========== GALAXY ORB CURSOR ==========
-        const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-        const followingOrb = document.getElementById('following-orb');
+    </div>
+  </section>
 
-        if (isTouch) {
-            document.body.style.cursor = 'default';
-            followingOrb.remove();
-            for (let i = 0; i < 3; i++) {
-                const orb = document.createElement('div');
-                orb.className = 'galaxy-orb';
-                orb.style.cssText = `
-                    position: fixed;
-                    width: ${60 + Math.random() * 40}px;
-                    height: ${60 + Math.random() * 40}px;
-                    left: ${10 + Math.random() * 80}%;
-                    top: ${20 + Math.random() * 60}%;
-                    animation: float ${10 + Math.random() * 10}s ease-in-out infinite ${Math.random() * 5}s;
-                    opacity: 0.6;
-                `;
-                document.body.appendChild(orb);
-            }
-        } else {
-            document.addEventListener('mousemove', e => {
-                followingOrb.style.left = e.clientX + 'px';
-                followingOrb.style.top = e.clientY + 'px';
-            });
-        }
+  <!-- Tips Section -->
+  <section class="mb-12">
+    <div class="step-card warm-card p-3 md:p-5 animate-in">
+      <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-4 text-center"
+          data-en="Helpful Tips"
+          data-hi="उपयोगी सुझाव"
+          data-mr="उपयुक्त टिपा">
+        Helpful Tips
+      </h3>
+      <ul class="list-disc list-inside space-y-3 extra-large-text text-gray-600 max-w-4xl mx-auto">
+        <li data-en="Screenshots are automatically saved in your device's gallery"
+            data-hi="स्क्रीनशॉट आपके डिवाइस की गैलरी में स्वचालित रूप से सेव हो जाते हैं"
+            data-mr="स्क्रीनशॉट तुमच्या डिव्हाइसच्या गॅलरीमध्ये आपोआप सेव्ह केले जातात">
+          Screenshots are automatically saved in your device's gallery
+        </li>
+        <li data-en="You can edit or share the screenshot immediately after taking it by tapping the thumbnail"
+            data-hi="आप थंबनेल पर टैप करके स्क्रीनशॉट लेने के तुरंत बाद उसे एडिट या शेयर कर सकते हैं"
+            data-mr="तुम्ही थंबनेलवर टॅप करून स्क्रीनशॉट घेतल्यानंतर लगेचच ते एडिट किंवा शेअर करू शकता">
+          You can edit or share the screenshot immediately after taking it by tapping the thumbnail
+        </li>
+        <li data-en="If the combination doesn't work, check your device's manual as some devices use different buttons"
+            data-hi="अगर कॉम्बिनेशन काम नहीं करता है, तो अपने डिवाइस का मैनुअल देखें क्योंकि कुछ डिवाइस अलग-अलग बटन का उपयोग करते हैं"
+            data-mr="जर कॉम्बिनेशन काम करत नसेल तर तुमच्या डिव्हाइसचे मॅन्युअल तपासा कारण काही डिव्हाइस वेगवेगळी बटणे वापरतात">
+          If the combination doesn't work, check your device's manual as some devices use different buttons
+        </li>
+        <li data-en="Some phones have a three-finger swipe down gesture to take screenshots"
+            data-hi="कुछ फोन में स्क्रीनशॉट लेने के लिए तीन अंगुलियों से नीचे स्वाइप करने का जेस्चर होता है"
+            data-mr="काही फोनमध्ये स्क्रीनशॉट घेण्यासाठी तीन बोटांनी खाली स्वाइप करण्याचा जेश्चर असतो">
+          Some phones have a three-finger swipe down gesture to take screenshots
+        </li>
+      </ul>
+    </div>
+  </section>
 
-        // ========== SPARKLE CURSOR EFFECT ==========
-        const sparkleColors = ["#3b82f6", "#8b5cf6", "#ec4899"];
+</main>
 
-        function createSparkle(x, y) {
-            const sparkle = document.createElement("div");
-            sparkle.classList.add("sparkle");
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-12">
+  <div class="container mx-auto px-6 text-center">
+    <p class="extra-large-text"
+       data-en="© 2024 Tech Sathi. Made with ❤️ for our beloved seniors."
+       data-hi="© 2024 टेक साथी। हमारे प्रिय बुजुर्गों के लिए ❤️ से बनाया गया।"
+       data-mr="© 2024 टेक साथी. आमच्या प्रिय ज्येष्ठांसाठी ❤️ सह बनवले.">
+      © 2024 Tech Sathi. Made with ❤️ for our beloved seniors.
+    </p>
+  </div>
+</footer>
 
-            const color = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
-            const size = Math.random() * 15 + 5;
-            const angle = Math.random() * Math.PI * 2;
-            const distance = Math.random() * 50 + 10;
+<script>
+  const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  const followingOrb = document.getElementById('following-orb');
 
-            Object.assign(sparkle.style, {
-                backgroundColor: color,
-                boxShadow: `0 0 8px ${color}, 0 0 16px ${color}`,
-                width: `${size}px`,
-                height: `${size}px`,
-                left: `${x}px`,
-                top: `${y}px`,
-                opacity: '1',
-                transform: 'translate(-50%, -50%) scale(1)'
-            });
+  if (isTouch) {
+    document.body.style.cursor = 'default';
+    followingOrb.remove();
+    for (let i = 0; i < 3; i++) {
+      const orb = document.createElement('div');
+      orb.className = 'galaxy-orb';
+      orb.style.cssText = `
+        position: fixed;
+        width: ${60 + Math.random() * 40}px;
+        height: ${60 + Math.random() * 40}px;
+        left: ${10 + Math.random() * 80}%;
+        top: ${20 + Math.random() * 60}%;
+        animation: float ${10 + Math.random() * 10}s ease-in-out infinite ${Math.random() * 5}s;
+        opacity: 0.6;
+      `;
+      document.body.appendChild(orb);
+    }
+  } else {
+    document.addEventListener('mousemove', e => {
+      followingOrb.style.left = e.clientX + 'px';
+      followingOrb.style.top = e.clientY + 'px';
+    });
+  }
 
-            document.body.appendChild(sparkle);
+  const sparkleColors = ["#3b82f6", "#8b5cf6", "#ec4899"];
 
-            sparkle.animate([
-                { opacity: 1, transform: 'translate(-50%, -50%) scale(1)' },
-                {
-                    opacity: 0,
-                    transform: `translate(calc(-50% + ${Math.cos(angle) * distance}px), calc(-50% + ${Math.sin(angle) * distance}px)) scale(0)`
-                }
-            ], {
-                duration: 1000,
-                easing: "cubic-bezier(0.4, 0, 0.2, 1)",
-                fill: "forwards"
-            });
+  function createSparkle(x, y) {
+    const sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
 
-            setTimeout(() => sparkle.remove(), 1000);
-        }
+    const color = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
+    const size = Math.random() * 15 + 5;
+    const angle = Math.random() * Math.PI * 2;
+    const distance = Math.random() * 50 + 10;
 
-        document.addEventListener("mousemove", (e) => createSparkle(e.clientX, e.clientY));
-        document.addEventListener("touchmove", (e) => {
-            const touch = e.touches[0];
-            if (touch) createSparkle(touch.clientX, touch.clientY);
-        }, { passive: true });
+    Object.assign(sparkle.style, {
+      backgroundColor: color,
+      boxShadow: `0 0 8px ${color}, 0 0 16px ${color}`,
+      width: `${size}px`,
+      height: `${size}px`,
+      left: `${x}px`,
+      top: `${y}px`,
+      opacity: '1',
+      transform: 'translate(-50%, -50%) scale(1)'
+    });
 
-        // ========== LANGUAGE SWITCHING ==========
-        function applyLanguage() {
-            const preferredLang = localStorage.getItem('preferredLang') || 'en';
-            document.querySelectorAll('[data-en]').forEach(el => {
-                const text = el.getAttribute(`data-${preferredLang}`);
-                if (text) {
-                    el.textContent = text;
-                }
-            });
-        }
+    document.body.appendChild(sparkle);
 
-        // Apply language on page load
-        applyLanguage();
-        document.addEventListener('DOMContentLoaded', applyLanguage);
+    sparkle.animate([
+      { opacity: 1, transform: 'translate(-50%, -50%) scale(1)' },
+      {
+        opacity: 0,
+        transform: `translate(calc(-50% + ${Math.cos(angle) * distance}px), calc(-50% + ${Math.sin(angle) * distance}px)) scale(0)`
+      }
+    ], {
+      duration: 1000,
+      easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+      fill: "forwards"
+    });
 
-        // ========== SENIOR MODE TOGGLE ==========
-        const seniorModeToggle = document.getElementById('toggle-senior-mode');
-        const body = document.body;
+    setTimeout(() => sparkle.remove(), 1000);
+  }
 
-        // Load saved senior mode state
-        const isSeniorMode = localStorage.getItem('seniorMode') === 'true';
-        if (isSeniorMode) {
-            body.classList.add('senior-mode');
-            seniorModeToggle.style.backgroundColor = '#facc15';
-            updateSeniorModeTitle(true);
-        }
+  document.addEventListener("mousemove", (e) => createSparkle(e.clientX, e.clientY));
+  document.addEventListener("touchmove", (e) => {
+    const touch = e.touches[0];
+    if (touch) createSparkle(touch.clientX, touch.clientY);
+  }, { passive: true });
 
-        function updateSeniorModeTitle(isOn) {
-            const preferredLang = localStorage.getItem('preferredLang') || 'en';
-            const titles = {
-                'en': isOn ? 'Senior Mode ON' : 'Toggle Senior Mode',
-                'hi': isOn ? 'वरिष्ठ मोड चालू' : 'वरिष्ठ मोड टॉगल करें',
-                'mr': isOn ? 'ज्येष्ठ मोड चालू' : 'ज्येष्ठ मोड टॉगल करा'
-            };
-            seniorModeToggle.title = titles[preferredLang];
-        }
+  let currentLanguage = 'en';
 
-        seniorModeToggle.addEventListener('click', () => {
-            const isCurrentlySeniorMode = body.classList.contains('senior-mode');
-            if (isCurrentlySeniorMode) {
-                body.classList.remove('senior-mode');
-                seniorModeToggle.style.backgroundColor = '#0aff99';
-                updateSeniorModeTitle(false);
-                localStorage.setItem('seniorMode', 'false');
-            } else {
-                body.classList.add('senior-mode');
-                seniorModeToggle.style.backgroundColor = '#facc15';
-                updateSeniorModeTitle(true);
-                localStorage.setItem('seniorMode', 'true');
-            }
-        });
+  function updateLanguage(lang) {
+    const elements = document.querySelectorAll('[data-en]');
+    elements.forEach(element => {
+      const translation = element.getAttribute(`data-${lang}`);
+      if (translation) {
+        element.textContent = translation;
+      }
+    });
+  }
 
-        // ========== SCROLL-BASED ANIMATIONS ==========
-        const steps = document.querySelectorAll('.step-card');
+  window.addEventListener('DOMContentLoaded', () => {
+    updateLanguage(currentLanguage);
+  });
 
-        const animateOnScroll = () => {
-            steps.forEach(step => {
-                const rect = step.getBoundingClientRect();
-                if (rect.top <= window.innerHeight * 0.75) {
-                    step.classList.add('animate-in');
-                }
-            });
-        };
+  const seniorModeToggle = document.getElementById('toggle-senior-mode');
+  const body = document.body;
 
-        window.addEventListener('scroll', animateOnScroll);
-        window.addEventListener('DOMContentLoaded', animateOnScroll);
-        window.addEventListener('resize', animateOnScroll);
+  seniorModeToggle.addEventListener('click', () => {
+    if (body.classList.contains('senior-mode')) {
+      body.classList.remove('senior-mode');
+      seniorModeToggle.style.backgroundColor = '#0aff99';
+      seniorModeToggle.title = "Toggle Senior Mode";
+    } else {
+      body.classList.add('senior-mode');
+      seniorModeToggle.style.backgroundColor = '#fbbf24';
+      seniorModeToggle.title = "Senior Mode ON";
+    }
+  });
 
-        animateOnScroll();
+  function updateProgressBar() {
+    const scrollTop = window.pageYOffset;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollPercent = Math.min((scrollTop / docHeight) * 100, 100);
+    document.getElementById('progressBar').style.width = scrollPercent + '%';
+  }
 
-        // ========== PROGRESS BAR ==========
-        const updateProgressBar = () => {
-            const totalHeight = document.body.scrollHeight - window.innerHeight;
-            if (totalHeight <= 0) {
-                document.getElementById('progressBar').style.width = '100%';
-                return;
-            }
-            const scrollPosition = window.pageYOffset;
-            const progress = (scrollPosition / totalHeight) * 100;
-            document.getElementById('progressBar').style.width = progress + '%';
-        };
+  window.addEventListener('scroll', updateProgressBar);
+  window.addEventListener('resize', updateProgressBar);
+  updateProgressBar();
 
-        window.addEventListener('scroll', updateProgressBar);
-        window.addEventListener('DOMContentLoaded', updateProgressBar);
-        window.addEventListener('resize', updateProgressBar);
-        
-        // ============ TEXT-TO-SPEECH (TTS) ============
-        const globalVoiceBtn = document.getElementById('global-voice-btn');
-        let synth = window.speechSynthesis;
-        let voices = [];
-        let isSpeaking = false;
-        
-        const populateVoiceList = () => {
-            voices = synth.getVoices();
-        };
+  function animateOnScroll() {
+    const cards = document.querySelectorAll('.step-card:not(.animate-in)');
+    const windowHeight = window.innerHeight;
 
-        populateVoiceList();
-        if (synth.onvoiceschanged !== undefined) {
-            synth.onvoiceschanged = populateVoiceList;
-        }
+    cards.forEach(card => {
+      const cardTop = card.getBoundingClientRect().top;
+      if (cardTop < windowHeight * 0.85) {
+        card.classList.add('animate-in');
+      }
+    });
+  }
 
-        const getVoice = (langCode) => {
-            let preferredVoice = null;
-            switch(langCode) {
-                case 'hi':
-                    preferredVoice = voices.find(voice => voice.lang.includes('hi-IN'));
-                    break;
-                case 'mr':
-                    preferredVoice = voices.find(voice => voice.lang.includes('mr-IN'));
-                    break;
-                case 'en':
-                default:
-                    preferredVoice = voices.find(voice => voice.lang.includes('en-IN') || voice.lang.includes('en-US'));
-            }
-            return preferredVoice || voices.find(voice => voice.default);
-        };
-        
-        const speakText = (text) => {
-            if (synth.speaking) {
-                synth.cancel();
-            }
-            
-            const utterance = new SpeechSynthesisUtterance(text);
-            const preferredLang = localStorage.getItem('preferredLang') || 'en';
-            utterance.voice = getVoice(preferredLang);
-            utterance.lang = utterance.voice ? utterance.voice.lang : preferredLang;
-            
-            utterance.onstart = () => {
-                isSpeaking = true;
-                globalVoiceBtn.classList.add('speaking');
-            };
+  window.addEventListener('scroll', animateOnScroll);
+  window.addEventListener('load', animateOnScroll);
+  animateOnScroll();
 
-            utterance.onend = () => {
-                isSpeaking = false;
-                globalVoiceBtn.classList.remove('speaking');
-            };
+  let synth = window.speechSynthesis;
+  let currentUtterance = null;
+  let voices = [];
+  let isPaused = false;
 
-            utterance.onerror = (event) => {
-                console.error('SpeechSynthesisUtterance.onerror', event);
-                isSpeaking = false;
-                globalVoiceBtn.classList.remove('speaking');
-            };
+  function loadVoices() {
+    voices = synth.getVoices();
+  }
 
-            synth.speak(utterance);
-        };
-        
-        const speakAllInstructions = () => {
-            const preferredLang = localStorage.getItem('preferredLang') || 'en';
-            const elementsToSpeak = document.querySelectorAll(`[data-${preferredLang}]:not(button):not([title]):not([alt])`);
-            const textToSpeak = Array.from(elementsToSpeak)
-                                .map(el => el.textContent.trim())
-                                .filter(text => text.length > 0)
-                                .join('. ');
-            
-            speakText(textToSpeak);
-        };
+  loadVoices();
+  if (synth.onvoiceschanged !== undefined) {
+    synth.onvoiceschanged = loadVoices;
+  }
 
-        globalVoiceBtn.addEventListener('click', () => {
-            if (isSpeaking) {
-                synth.cancel();
-                isSpeaking = false;
-            } else {
-                speakAllInstructions();
-            }
-        });
+  const globalVoiceBtn = document.getElementById('global-voice-btn');
+  const pauseVoiceBtn = document.getElementById('pause-voice-btn');
 
-        function speakStep(stepNumber) {
-            const preferredLang = localStorage.getItem('preferredLang') || 'en';
-            const stepCard = document.querySelector(`.step-card:nth-of-type(${stepNumber})`);
-            if (stepCard) {
-                const textElement = stepCard.querySelector('.step-text p');
-                const text = textElement.getAttribute(`data-${preferredLang}`);
-                const heading = stepCard.querySelector('.step-text h3').getAttribute(`data-${preferredLang}`);
-                
-                if (text) {
-                    speakText(`${heading}. ${text}`);
-                }
-            }
-        }
+  function getVoice(langCode) {
+    let preferredVoice = null;
+    switch(langCode) {
+      case 'hi':
+        preferredVoice = voices.find(voice => voice.lang.includes('hi-IN'));
+        break;
+      case 'mr':
+        preferredVoice = voices.find(voice => voice.lang.includes('mr-IN'));
+        break;
+      case 'en':
+      default:
+        preferredVoice = voices.find(voice => voice.lang.includes('en-IN') || voice.lang.includes('en-US'));
+    }
+    return preferredVoice || voices.find(voice => voice.default);
+  }
 
-        function speakStep1() { speakStep(1); }
-        function speakStep2() { speakStep(2); }
-        function speakStep3() { speakStep(3); }
-        
-        function toggleSpeakStep(stepNumber, button) {
-            if (synth.speaking) {
-                synth.cancel();
-                const icon = button.querySelector('i');
-                icon.classList.remove('fa-pause');
-                icon.classList.add('fa-volume-up');
-            } else {
-                speakStep(stepNumber);
-                const icon = button.querySelector('i');
-                icon.classList.remove('fa-volume-up');
-                icon.classList.add('fa-pause');
-                
-                // Reset icon when speech ends
-                setTimeout(() => {
-                    icon.classList.remove('fa-pause');
-                    icon.classList.add('fa-volume-up');
-                }, 5000);
-            }
-        }
-    </script>
+  function speakAllInstructions() {
+    if (synth.speaking) {
+      synth.cancel();
+      globalVoiceBtn.classList.remove('speaking');
+      pauseVoiceBtn.classList.add('hidden');
+      isPaused = false;
+      return;
+    }
+
+    const allText = `
+      How to Take a Screenshot. 
+      Easy Steps to Take a Screenshot.
+      Follow these simple steps to capture what's on your screen. Screenshots are useful for saving important information, sharing content with others, or keeping records.
+      Step 1: Press Power and Volume Down. Press and hold the Power button and Volume Down button at the same time for 1 to 2 seconds. Make sure to press both buttons together quickly.
+      Step 2: See the Screenshot Animation. Your screen will flash briefly with a white border, and you will see a thumbnail preview at the bottom or corner of the screen. You may also hear a camera shutter sound.
+      Step 3: Find Your Screenshot. Open your Photos or Gallery app. Your screenshot will be saved in the Screenshots folder or in the main gallery. Look for the most recent image.
+      Helpful Tips: Screenshots are automatically saved in your device's gallery. You can edit or share the screenshot immediately after taking it by tapping the thumbnail. If the combination doesn't work, check your device's manual as some devices use different buttons. Some phones have a three-finger swipe down gesture to take screenshots.
+    `;
+
+    const utterance = new SpeechSynthesisUtterance(allText);
+    utterance.voice = getVoice(currentLanguage);
+    utterance.lang = utterance.voice ? utterance.voice.lang : currentLanguage;
+    utterance.rate = 0.85;
+    utterance.pitch = 1.0;
+
+    utterance.onstart = () => {
+      if (globalVoiceBtn) {
+        globalVoiceBtn.classList.add('speaking');
+      }
+      if (pauseVoiceBtn) {
+        pauseVoiceBtn.classList.remove('hidden');
+      }
+      isPaused = false;
+    };
+
+    utterance.onend = () => {
+      if (globalVoiceBtn) {
+        globalVoiceBtn.classList.remove('speaking');
+      }
+      if (pauseVoiceBtn) {
+        pauseVoiceBtn.classList.add('hidden');
+      }
+      currentUtterance = null;
+      isPaused = false;
+    };
+
+    utterance.onerror = () => {
+      if (globalVoiceBtn) {
+        globalVoiceBtn.classList.remove('speaking');
+      }
+      if (pauseVoiceBtn) {
+        pauseVoiceBtn.classList.add('hidden');
+      }
+      currentUtterance = null;
+      isPaused = false;
+    };
+
+    currentUtterance = utterance;
+    synth.speak(utterance);
+  }
+
+  if (globalVoiceBtn) {
+    globalVoiceBtn.addEventListener('click', speakAllInstructions);
+  }
+
+  pauseVoiceBtn.addEventListener('click', () => {
+    if (synth.speaking && !isPaused) {
+      synth.pause();
+      isPaused = true;
+      pauseVoiceBtn.innerHTML = '<i class="fas fa-play text-lg"></i>';
+      pauseVoiceBtn.title = 'Resume Voice';
+    } else if (isPaused) {
+      synth.resume();
+      isPaused = false;
+      pauseVoiceBtn.innerHTML = '<i class="fas fa-pause text-lg"></i>';
+      pauseVoiceBtn.title = 'Pause Voice';
+    }
+  });
+</script>
+
 </body>
 </html>
-
-
-
-
-
-
-
-

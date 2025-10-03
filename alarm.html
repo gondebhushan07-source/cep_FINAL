@@ -1,1076 +1,508 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title data-en="How to Set an Alarm - Tech Sathi"
-         data-hi="अलार्म कैसे सेट करें - टेक साथी"
-         data-mr="गजर कसा लावावा - टेक साथी">
-    How to Set an Alarm - Tech Sathi
-  </title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    * {
-      font-family: 'Inter', Arial, sans-serif;
-    }
-
-    /* MOBILE FIRST - Base styles for mobile */
-
-    /* Text Sizes - Mobile First */
-    .extra-large-text {
-      font-size: 1.125rem;
-      line-height: 1.75;
-    }
-
-    /* Large buttons for mobile */
-    .large-button {
-      min-height: 3.5rem;
-      min-width: 3.5rem;
-      font-size: 1rem;
-      font-weight: 600;
-      padding: 0.75rem;
-    }
-
-    /* Voice buttons - mobile optimized */
-    .voice-btn {
-      background: linear-gradient(135deg, #10b981, #059669);
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-      min-height: 3rem;
-      font-size: 0.875rem;
-      padding: 0.75rem 1rem;
-    }
-
-    /* Background */
-    .warm-bg {
-      background: linear-gradient(135deg, #fef7cd 0%, #fce4ec 50%, #e8f5e8 100%);
-    }
-
-    /* Mobile-first step cards */
-    .step-card {
-      background: #ffffff;
-      border: 1px solid #77599e;
-      border-left: 4px solid #976db9;
-      transition: all 0.5s ease;
-      position: relative;
-      isolation: isolate;
-      color: #111827;
-      opacity: 0;
-      transform: translateY(20px);
-      margin-bottom: 1.5rem;
-    }
-
-    .step-card.animate-in {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Mobile hover effects - simplified */
-    .step-card:active,
-    .step-card:focus {
-      background: #f3f4f6;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
-    }
-
-    /* Step images - mobile optimized */
-    .step-image {
-      transition: all 0.3s ease;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-      width: 100%;
-      height: auto;
-      max-width: 100%;
-    }
-
-    /* Step number circles - mobile */
-    .step-number {
-      width: 2.5rem;
-      height: 2.5rem;
-      flex-shrink: 0;
-    }
-
-    /* Fixed buttons positioning - mobile */
-    .fixed-buttons {
-      position: fixed;
-      top: 1rem;
-      right: 1rem;
-      z-index: 50;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    /* Progress Bar */
-    .progress-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 0%;
-      height: 4px;
-      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
-      z-index: 1000;
-      transition: width 0.3s ease;
-    }
-
-    /* Header - mobile optimized */
-    .header-content {
-      padding: 1.5rem 1rem;
-    }
-
-    /* Tutorial steps - mobile layout */
-    .step-content {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      text-align: center;
-    }
-
-    .step-text {
-      order: 1;
-    }
-
-    .step-image-container {
-      order: 2;
-    }
-
-    /* Senior Mode - Mobile optimized */
-    .senior-mode {
-      font-size: 1.25rem !important;
-      line-height: 1.6 !important;
-    }
-
-    .senior-mode h1 {
-      font-size: 2rem !important;
-    }
-
-    .senior-mode h2 {
-      font-size: 1.75rem !important;
-    }
-
-    .senior-mode h3 {
-      font-size: 1.5rem !important;
-    }
-
-    .senior-mode .extra-large-text {
-      font-size: 1.25rem !important;
-      line-height: 1.6 !important;
-    }
-
-    .senior-mode button {
-      font-size: 1.125rem !important;
-      padding: 1rem 1.5rem !important;
-      min-height: 4rem !important;
-    }
-
-    .senior-mode .step-card {
-      background: white !important;
-      border: 2px solid #e5e7eb !important;
-      color: #111 !important;
-      padding: 1.5rem !important;
-    }
-
-    /* Voice button animations */
-    .voice-btn:hover,
-    .voice-btn:active {
-      transform: scale(1.05);
-      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
-    }
-
-    .voice-btn.speaking {
-      animation: pulse-voice 1s ease-in-out infinite;
-    }
-
-    @keyframes pulse-voice {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-    }
-
-    /* Icon Bounce */
-    .icon-bounce {
-      animation: bounce 2s infinite;
-    }
-
-    @keyframes bounce {
-      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-      40% { transform: translateY(-8px); }
-      60% { transform: translateY(-4px); }
-    }
-
-    /* Header Animations */
-    .fade-in-up {
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeInUp 0.8s ease forwards;
-    }
-
-    @keyframes fadeInUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="How to Set a Mobile Alarm - Tech Sathi"
+           data-hi="मोबाइल अलार्म कैसे सेट करें - टेक साथी"
+           data-mr="मोबाइल अलार्म कसा सेट करावा - टेक साथी">
+        How to Set a Mobile Alarm - Tech Sathi
+    </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+      * {
+        font-family: 'Poppins', Arial, sans-serif;
       }
-    }
 
-    /* ============ TABLET STYLES ============ */
-    @media (min-width: 768px) {
-      .extra-large-text {
-        font-size: 1.25rem;
-        line-height: 1.75;
+      .hero-bg {
+        background: #A0D9E3;
+        position: relative;
+      }
+
+      .warm-bg {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
+      }
+
+      .warm-card {
+        background: white;
+        border-radius: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+      }
+
+      .warm-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.12);
       }
 
       .large-button {
         min-height: 4rem;
-        min-width: 4rem;
+        min-width: 8rem;
         font-size: 1.1rem;
-        padding: 1rem;
+        font-weight: 600;
+        border-radius: 1rem;
       }
 
+      .extra-large-text {
+        font-size: 1.125rem;
+        line-height: 1.75;
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #3b82f6;
+        border-radius: 4px;
+      }
+      
+      .fixed-buttons {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        z-index: 9999;
+      }
+      
       .voice-btn {
-        font-size: 1rem;
-        padding: 0.875rem 1.25rem;
-        min-height: 3.5rem;
+        background-color: #3b82f6;
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        transition: all 0.3s ease;
+        font-size: 0.875rem;
       }
 
-      .step-content {
-        flex-direction: row;
-        align-items: center;
-        text-align: left;
+      .senior-mode {
+        font-size: 1.25rem !important;
       }
-
-      .step-text {
-        flex: 1;
-        order: 1;
-        padding-right: 1.5rem;
-      }
-
-      .step-image-container {
-        flex: 1;
-        order: 2;
-        max-width: 50%;
-      }
-
-      /* Alternate layout for even steps */
-      .step-card:nth-child(even) .step-content {
-        flex-direction: row-reverse;
-      }
-
-      .step-card:nth-child(even) .step-text {
-        padding-right: 0;
-        padding-left: 1.5rem;
-      }
-
+      
+      .senior-mode h1 { font-size: 2.5rem !important; }
+      .senior-mode h2 { font-size: 2rem !important; }
+      .senior-mode h3 { font-size: 1.75rem !important; }
+      .senior-mode p { font-size: 1.5rem !important; }
+      .senior-mode button { font-size: 1.25rem !important; }
+      
       .step-number {
         width: 3rem;
         height: 3rem;
       }
-
-      .header-content {
-        padding: 2rem 1.5rem;
+      
+      .step-text {
+        flex: 1;
+      }
+      
+      .step-image-container {
+        flex: 1;
+      }
+      
+      .step-image {
+        width: 100%;
+        height: auto;
+        border-radius: 1rem;
+        margin-top: 1rem;
       }
 
-      .fixed-buttons {
-        top: 1.5rem;
-        right: 1.5rem;
-        gap: 1rem;
+      .step-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
       }
 
-      /* Tablet hover effects */
-      .step-card:hover {
-        background: #f3f4f6;
-        transform: translateY(-4px);
-        box-shadow: 0 12px 30px rgba(180, 122, 75, 0.4);
+      @media (min-width: 768px) {
+        .step-content {
+          flex-direction: row;
+          text-align: left;
+          gap: 2rem;
+        }
+        .step-image {
+          margin-top: 0;
+        }
       }
 
-      .step-image:hover {
-        transform: scale(1.03);
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      .animate-in {
+        animation: fadeInDown 0.6s ease-out forwards;
       }
 
-      .senior-mode h1 {
-        font-size: 2.5rem !important;
+      .galaxy-orb {
+        position: fixed;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        background: radial-gradient(
+          circle at 40% 40%,
+          rgba(100, 200, 255, 0.5),
+          rgba(150, 100, 255, 0.4) 40%,
+          rgba(255, 100, 200, 0.3) 70%,
+          transparent 90%
+        );
+        filter: blur(6px);
+        animation: pulse-orb 4s ease-in-out infinite;
+        opacity: 0.4;
+      }
+      @keyframes pulse-orb {
+        0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.7; }
+        50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.9; }
       }
 
-      .senior-mode h2 {
-        font-size: 2rem !important;
+      .sparkle {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
       }
 
-      .senior-mode h3 {
-        font-size: 1.75rem !important;
-      }
-    }
-
-    /* ============ DESKTOP STYLES ============ */
-    @media (min-width: 1024px) {
-      .extra-large-text {
-        font-size: 1.375rem;
-        line-height: 1.8;
+      @keyframes float {
+        0%, 100% { transform: translate(0, 0) rotate(0deg); }
+        25% { transform: translate(50px, -30px) rotate(90deg); }
+        50% { transform: translate(0, -60px) rotate(180deg); }
+        75% { transform: translate(-50px, -30px) rotate(270deg); }
       }
 
-      .large-button {
-        min-height: 4.5rem;
-        min-width: 4.5rem;
-        font-size: 1.2rem;
-        padding: 1.25rem;
+      .progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0%;
+        height: 4px;
+        background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+        z-index: 1000;
+        transition: width 0.3s ease;
       }
-
-      .voice-btn {
-        font-size: 1.125rem;
-        padding: 1rem 1.5rem;
-        min-height: 4rem;
-      }
-
-      .step-number {
-        width: 3.5rem;
-        height: 3.5rem;
-      }
-
-      .header-content {
-        padding: 3rem 2rem;
-      }
-
-      .fixed-buttons {
-        top: 2rem;
-        right: 2rem;
-        gap: 1.25rem;
-      }
-
-      /* Desktop hover effects with glow */
-      .step-card:hover {
-        background: #f3f4f6;
-        transform: translateY(-6px) scale(1.01);
-        box-shadow: 0 0 25px rgba(27, 20, 26, 0.6),
-                    0 0 50px rgba(59, 130, 246, 0.3),
-                    0 20px 40px rgba(0, 0, 0, 0.2);
-      }
-
-      .step-card:hover::before {
-        content: '';
-        position: absolute;
-        top: -2px;
-        left: -2px;
-        right: -2px;
-        bottom: -2px;
-        background: linear-gradient(45deg, #f63bd7, #8b5cf6, #06b6d4, #3b82f6);
-        border-radius: inherit;
-        z-index: -1;
-        opacity: 0;
-        animation: glow-border 2s linear infinite;
-        filter: blur(8px);
-      }
-
-      @keyframes glow-border {
-        0%, 100% { opacity: 0; }
-        50% { opacity: 1; }
-      }
-
-      .step-image:hover {
-        transform: scale(1.05);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-      }
-
-      .senior-mode h1 {
-        font-size: 3.2rem !important;
-      }
-
-      .senior-mode h2 {
-        font-size: 2.6rem !important;
-      }
-
-      .senior-mode h3 {
-        font-size: 2.2rem !important;
-      }
-
-      .senior-mode .extra-large-text {
-        font-size: 1.6rem !important;
-      }
-
-      .senior-mode button {
-        font-size: 1.8rem !important;
-        padding: 1.5rem 3rem !important;
-        min-height: 5rem !important;
-      }
-    }
-
-    /* ============ LARGE DESKTOP STYLES ============ */
-    @media (min-width: 1280px) {
-      .extra-large-text {
-        font-size: 1.5rem;
-        line-height: 1.8;
-      }
-
-      .header-content {
-        padding: 4rem 2.5rem;
-      }
-    }
-
-    /* Reduce motion for accessibility */
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-
-    /* Galaxy Orb */
-    .galaxy-orb {
-      position: fixed;
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9999;
-      background: radial-gradient(
-        circle at 40% 40%,
-        rgba(100, 200, 255, 0.5),
-        rgba(150, 100, 255, 0.4) 40%,
-        rgba(255, 100, 200, 0.3) 70%,
-        transparent 90%
-      );
-      filter: blur(6px);
-      animation: pulse-orb 4s ease-in-out infinite;
-      opacity: 0.4;
-    }
-    @keyframes pulse-orb {
-      0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.7; }
-      50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.9; }
-    }
-
-    /* Sparkles */
-    .sparkle {
-      position: fixed;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9998;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      25% { transform: translate(50px, -30px) rotate(90deg); }
-      50% { transform: translate(0, -60px) rotate(180deg); }
-      75% { transform: translate(-50px, -30px) rotate(270deg); }
-    }
-
-    .hero-bg {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      position: relative;
-    }
-
-    /* High contrast mode support */
-    @media (prefers-contrast: high) {
-      .step-card {
-        border: 2px solid #000;
-        background: #fff;
-      }
-
-      .voice-btn {
-        border: 2px solid #000;
-      }
-    }
-  </style>
+    </style>
 </head>
 <body class="warm-bg min-h-screen">
+    <div class="progress-bar" id="progressBar"></div>
 
-<!-- Progress Bar -->
-<div class="progress-bar" id="progressBar"></div>
+    <div id="following-orb" class="galaxy-orb"></div>
 
-<!-- Galaxy Orb Element -->
-<div id="following-orb" class="galaxy-orb"></div>
-
-<!-- Navigation Bar -->
-<nav class="bg-white/90 backdrop-blur-md shadow-lg sticky top-0 z-50">
-  <div class="container mx-auto px-4 py-3">
-    <div class="flex justify-between items-center">
-      <div class="flex items-center space-x-3">
-        <button onclick="window.history.back()" class="bg-primary-500 hover:bg-primary-600 text-white rounded-full p-2 transition-all duration-300">
-          <i class="fas fa-arrow-left text-lg"></i>
+    <div class="fixed-buttons">
+        <button id="toggle-senior-mode" 
+                class="large-button text-white rounded-full shadow-lg transition-all duration-300" 
+                style="background-color: #0aff99;"
+                title="Toggle Senior Mode"
+                aria-label="Toggle Senior Mode">
+            <i class="fas fa-universal-access text-xl"></i>
         </button>
-        <a href="index.html" class="flex items-center space-x-2">
-          <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center shadow-lg">
-            <i class="fas fa-heart text-lg text-white"></i>
+    </div>
+
+    <header class="hero-bg text-white shadow-lg relative z-10 overflow-hidden">
+      <div class="container mx-auto px-6 py-6">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
+              <i class="fas fa-heart text-xl text-white"></i>
+            </div>
+            <div>
+              <h1 class="text-2xl" style="color: #de3163; font-family: 'Pacifico', cursive;" 
+                  data-en="Tech Sathi" data-hi="टेक साथी" data-mr="टेक साथी">Tech Sathi</h1>
+              <p class="text-sm" style="color: #1D3557;" 
+                 data-en="Easy Tech for Everyone" data-hi="सबके लिए आसान तकनीक" data-mr="सर्वांसाठी सोपे तंत्रज्ञान">Easy Tech for Everyone</p>
+            </div>
           </div>
+        </div>
+        
+        <div class="flex items-center space-x-4">
+          <button onclick="window.history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
+            <i class="fas fa-arrow-left text-xl"></i>
+          </button>
           <div>
-            <h1 class="text-xl font-bold" style="color: #de3163;" data-en="Tech Sathi" data-hi="टेक साथी" data-mr="टेक साथी">Tech Sathi</h1>
-            <p class="text-xs text-gray-600" data-en="Easy Tech for Everyone" data-hi="सबके लिए आसान तकनीक" data-mr="सर्वांसाठी सोपे तंत्रज्ञान">Easy Tech for Everyone</p>
+            <h2 class="text-3xl font-bold" style="color: #1e3a8a;" 
+                data-en="How to Set a Mobile Alarm"
+                data-hi="मोबाइल अलार्म कैसे सेट करें"
+                data-mr="मोबाइल अलार्म कसा सेट करावा">
+              How to Set a Mobile Alarm
+            </h2>
+            <p class="extra-large-text" style="color: #1D3557;" 
+               data-en="Wake up on time, every time"
+               data-hi="हर बार समय पर उठें"
+               data-mr="प्रत्येक वेळी वेळेवर उठा">
+              Wake up on time, every time
+            </p>
           </div>
-        </a>
-      </div>
-      <div class="flex items-center space-x-2">
-        <!-- Senior Mode Toggle in Navigation -->
-        <button id="toggle-senior-mode" class="bg-yellow-400 hover:bg-yellow-500 text-gray-800 rounded-full p-3 shadow-lg transition-all duration-300 pulse-gentle" title="Toggle Senior Mode" aria-label="Toggle Senior Mode">
-          <i class="fas fa-universal-access text-xl"></i>
-        </button>
-        <!-- Global Voice Button -->
-        <button id="global-voice-btn" class="bg-green-500 hover:bg-green-600 text-white rounded-full p-3 shadow-lg transition-all duration-300" title="Listen to All Instructions" aria-label="Listen to All Instructions">
-          <i class="fas fa-volume-up text-xl"></i>
-        </button>
-      </div>
-    </div>
-  </div>
-</nav>
-
-<!-- Header -->
-<header class="hero-bg text-white shadow-lg">
-  <div class="header-content">
-
-    <div class="text-center fade-in-up mt-6" style="animation-delay: 0.2s;">
-      <h2 class="text-xl md:text-2xl lg:text-3xl font-bold mb-2"
-          data-en="How to Set an Alarm"
-          data-hi="अलार्म कैसे सेट करें"
-          data-mr="गजर कसा लावावा">
-        How to Set an Alarm
-      </h2>
-      <p class="text-blue-100 extra-large-text"
-         data-en="Never miss an important moment with a simple alarm"
-         data-hi="सरल अलार्म के साथ महत्वपूर्ण पल कभी न चूकें"
-         data-mr="सोप्या गजरासह महत्वाचे क्षण कधीही चुकवू नका">
-        Never miss an important moment with a simple alarm
-      </p>
-    </div>
-  </div>
-</header>
-
-<!-- Main Content -->
-<main class="px-4 py-8 md:px-6 md:py-12 max-w-6xl mx-auto">
-
-  <!-- Intro Section -->
-  <section class="mb-8 md:mb-12">
-    <div class="step-card p-6 md:p-8 rounded-2xl shadow-lg animate-in" style="animation-delay: 0.3s;">
-      <div class="text-center mb-6 md:mb-8">
-        <div class="w-16 h-16 md:w-20 md:h-20 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-4 icon-bounce">
-          <i class="fas fa-clock text-2xl md:text-3xl text-white"></i>
         </div>
-        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4"
-            data-en="Wake Up on Time, Every Time"
-            data-hi="हर बार समय पर जागें"
-            data-mr="प्रत्येक वेळी वेळेवर जागे व्हा">
-          Wake Up on Time, Every Time
-        </h2>
-        <p class="extra-large-text max-w-4xl mx-auto text-gray-600 mb-6"
-           data-en="Setting an alarm on your Android phone is simple and reliable. Learn to create personalized alarms with custom sounds, repeat schedules, and labels to never miss important moments!"
-           data-hi="अपने एंड्रॉइड फोन पर अलार्म सेट करना सरल और विश्वसनीय है। कस्टम ध्वनि, दोहराव कार्यक्रम और लेबल के साथ व्यक्तिगत अलार्म बनाना सीखें!"
-           data-mr="तुमच्या Android फोनवर गजर सेट करणे सोपे आणि विश्वसनीय आहे. कस्टम आवाज, पुनरावृत्ती वेळापत्रक आणि लेबल सह वैयक्तिक गजर तयार करणे शिका!">
-          Setting an alarm on your Android phone is simple and reliable. Learn to create personalized alarms with custom sounds, repeat schedules, and labels to never miss important moments!
-        </p>
       </div>
-    </div>
-  </section>
-
-  <!-- Steps Section -->
-  <section class="mb-12 md:mb-16">
-    <h2 class="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-center text-gray-900"
-        data-en="Easy Steps to Set an Alarm"
-        data-hi="अलार्म सेट करने के आसान चरण"
-        data-mr="गजर सेट करण्याच्या सोप्या पायऱ्या">
-      Easy Steps to Set an Alarm
-    </h2>
-    
-    <div class="space-y-6 md:space-y-8">
       
-      <!-- Step 1 -->
-      <div class="step-card p-6 md:p-8 rounded-2xl shadow-lg" style="animation-delay: 0.4s;">
-        <div class="step-content">
-          <div class="step-text">
-            <div class="flex items-center justify-center md:justify-start mb-4">
-              <div class="step-number bg-blue-500 rounded-full flex items-center justify-center mr-4">
-                <span class="text-white font-bold text-lg md:text-xl">1</span>
-              </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900">Open the Clock App</h3>
-            </div>
-            <p class="extra-large-text text-gray-600 mb-4 md:mb-6"
-               data-en="Tap the clock-shaped app in your Android's list of apps. You may need to open the app drawer by swiping up from the bottom or tapping the Apps icon."
-               data-hi="अपने एंड्रॉइड के ऐप्स की सूची में घड़ी के आकार के ऐप पर टैप करें। आपको ऐप्स की सूची खोलने के लिए नीचे से ऊपर स्वाइप करना या ऐप्स आइकन टैप करना पड़ सकता है।"
-               data-mr="तुमच्या Android च्या अॅप्सच्या यादीतील घड्याळाच्या आकाराच्या अॅपवर टॅप करा. तुम्हाला अॅप्सची यादी उघडण्यासाठी तळापासून वर स्वाइप करावे लागेल किंवा अॅप्स आयकॉन टॅप करावे लागेल.">
-              Tap the clock-shaped app in your Android's list of apps. You may need to open the app drawer by swiping up from the bottom or tapping the Apps icon.
-            </p>
-            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="speakText('Step 1: Open the Clock App. Tap the clock-shaped app in your Android list of apps. You may need to open the app drawer by swiping up from the bottom or tapping the Apps icon.')">
-              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
-              <span>Listen to Step 1</span>
-            </button>
-          </div>
-          <div class="step-image-container">
-            <img src="images/everyday_tools/alarm/alarm1.jpg" alt="Step 1: Open Clock App" class="step-image">
-          </div>
-        </div>
+      <div class="absolute top-10 left-10 text-6xl" style="color: rgba(255, 255, 255, 0.3);">
+        <i class="fas fa-clock"></i>
       </div>
-
-      <!-- Step 2 -->
-      <div class="step-card p-6 md:p-8 rounded-2xl shadow-lg" style="animation-delay: 0.5s;">
-        <div class="step-content">
-          <div class="step-text">
-            <div class="flex items-center justify-center md:justify-start mb-4">
-              <div class="step-number bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <span class="text-white font-bold text-lg md:text-xl">2</span>
-              </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900">Tap the Alarm Icon</h3>
-            </div>
-            <p class="extra-large-text text-gray-600 mb-4 md:mb-6"
-               data-en="Look for the alarm clock symbol, usually in the top-left area of the Clock app. It resembles an alarm clock and will take you to the alarms section."
-               data-hi="क्लॉक ऐप के शीर्ष-बाएं क्षेत्र में अलार्म घड़ी के प्रतीक को ढूंढें। यह एक अलार्म घड़ी की तरह दिखता है और आपको अलार्म सेक्शन में ले जाएगा।"
-               data-mr="क्लॉक अॅपच्या वरच्या-डाव्या क्षेत्रात गजर घड्याळाचे प्रतीक शोधा. हे एक गजर घड्याळासारखे दिसते आणि तुम्हाला गजर विभागात घेऊन जाईल.">
-              Look for the alarm clock symbol, usually in the top-left area of the Clock app. It resembles an alarm clock and will take you to the alarms section.
-            </p>
-            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="speakText('Step 2: Tap the Alarm Icon. Look for the alarm clock symbol, usually in the top-left area of the Clock app. It resembles an alarm clock and will take you to the alarms section.')">
-              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
-              <span>Listen to Step 2</span>
-            </button>
-          </div>
-          <div class="step-image-container">
-            <img src="images/everyday_tools/alarm/alarm2.jpg" alt="Step 2: Tap Alarm Icon" class="step-image">
-          </div>
-        </div>
+      <div class="absolute bottom-10 right-10 text-6xl" style="color: rgba(255, 255, 255, 0.3);">
+        <i class="fas fa-bell"></i>
       </div>
+    </header>
 
-      <!-- Step 3 -->
-      <div class="step-card p-6 md:p-8 rounded-2xl shadow-lg" style="animation-delay: 0.6s;">
-        <div class="step-content">
-          <div class="step-text">
-            <div class="flex items-center justify-center md:justify-start mb-4">
-              <div class="step-number bg-purple-500 rounded-full flex items-center justify-center mr-4">
-                <span class="text-white font-bold text-lg md:text-xl">3</span>
-              </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900">Add New Alarm</h3>
+    <main class="px-4 py-8 md:px-6 md:py-12 max-w-6xl mx-auto">
+        <section class="mb-8 md:mb-12">
+            <div class="warm-card p-6 md:p-8 animate-in">
+                <div class="text-center mb-6 md:mb-8">
+                    <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-red-500 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                        <i class="fas fa-bell text-2xl md:text-3xl text-white"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4"
+                        data-en="Why Use Mobile Alarms?"
+                        data-hi="मोबाइल अलार्म का उपयोग क्यों करें?"
+                        data-mr="मोबाइल अलार्म का वापर का करावा?">
+                        Why Use Mobile Alarms?
+                    </h2>
+                    <p class="extra-large-text max-w-4xl mx-auto text-gray-600 mb-6"
+                       data-en="Mobile alarms help you wake up on time, remind you of important tasks, and keep your daily schedule on track. They're easy to set and customize to your needs."
+                       data-hi="मोबाइल अलार्म आपको समय पर जगाने, महत्वपूर्ण कार्यों की याद दिलाने और आपके दैनिक कार्यक्रम को ट्रैक पर रखने में मदद करते हैं। वे सेट करने में आसान हैं और आपकी आवश्यकताओं के अनुसार अनुकूलित किए जा सकते हैं।"
+                       data-mr="मोबाइल अलार्म तुम्हाला वेळेवर जागे करण्यास, महत्त्वाच्या कामांची आठवण करून देण्यास आणि तुमचे दैनंदिन वेळापत्रक व्यवस्थित ठेवण्यास मदत करतात. ते सेट करणे सोपे आहे आणि तुमच्या गरजेनुसार सानुकूलित केले जाऊ शकते.">
+                        Mobile alarms help you wake up on time, remind you of important tasks, and keep your daily schedule on track. They're easy to set and customize to your needs.
+                    </p>
+                </div>
             </div>
-            <p class="extra-large-text text-gray-600 mb-4 md:mb-6"
-               data-en="Tap the '+' button to add a new alarm. You'll usually find this option at the bottom of the screen. This will open a new alarm creation page."
-               data-hi="नया अलार्म जोड़ने के लिए '+' बटन टैप करें। आपको आमतौर पर यह विकल्प स्क्रीन के नीचे मिलेगा। यह एक नया अलार्म निर्माण पेज खोलेगा।"
-               data-mr="नवीन गजर जोडण्यासाठी '+' बटण टॅप करा. तुम्हाला हा पर्याय सामान्यपणे स्क्रीनच्या तळाशी सापडेल. हे एक नवीन गजर तयार करण्याचे पृष्ठ उघडेल.">
-              Tap the '+' button to add a new alarm. You'll usually find this option at the bottom of the screen. This will open a new alarm creation page.
-            </p>
-            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="speakText('Step 3: Add New Alarm. Tap the plus button to add a new alarm. You will usually find this option at the bottom of the screen. This will open a new alarm creation page.')">
-              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
-              <span>Listen to Step 3</span>
-            </button>
-          </div>
-          <div class="step-image-container">
-            <img src="images/everyday_tools/alarm/alarm3.jpg" alt="Step 3: Tap Plus Button" class="step-image">
-          </div>
-        </div>
-      </div>
+        </section>
 
-      <!-- Step 4 -->
-      <div class="step-card p-6 md:p-8 rounded-2xl shadow-lg" style="animation-delay: 0.7s;">
-        <div class="step-content">
-          <div class="step-text">
-            <div class="flex items-center justify-center md:justify-start mb-4">
-              <div class="step-number bg-red-500 rounded-full flex items-center justify-center mr-4">
-                <span class="text-white font-bold text-lg md:text-xl">4</span>
-              </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900">Set the Time</h3>
+        <section class="mb-12 md:mb-16">
+            <h2 class="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-center text-gray-900"
+                data-en="Easy Steps to Set an Alarm"
+                data-hi="अलार्म सेट करने के आसान चरण"
+                data-mr="अलार्म सेट करण्याच्या सोप्या पायऱ्या">
+                Easy Steps to Set an Alarm
+            </h2>
+            
+            <div class="space-y-4 md:space-y-6">
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">1</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Open the Clock App"
+                                    data-hi="Clock ऐप खोलें"
+                                    data-mr="Clock अॅप उघडा">
+                                    Open the Clock App
+                                </h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4"
+                               data-en="Tap the Clock app on your phone. It usually has a clock icon and can be found on your home screen or app drawer."
+                               data-hi="अपने फोन पर Clock ऐप पर टैप करें। इसमें आमतौर पर एक घड़ी का आइकन होता है और यह आपकी होम स्क्रीन या ऐप ड्रॉअर में पाया जा सकता है।"
+                               data-mr="तुमच्या फोनवरील Clock अॅपवर टॅप करा. यात सामान्यतः घड्याळाचे चिन्ह असते आणि ते तुमच्या होम स्क्रीन किंवा अॅप ड्रॉवरमध्ये आढळू शकते.">
+                                Tap the Clock app on your phone. It usually has a clock icon and can be found on your home screen or app drawer.
+                            </p>
+                            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" style="background-color: #3b82f6;" onclick="toggleSpeakStep(1, this)">
+                                <i class="fas fa-volume-up text-sm mr-2"></i>
+                                <span data-en="Listen to Step 1" data-hi="चरण 1 सुनें" data-mr="पायरी 1 ऐका">Listen to Step 1</span>
+                            </button>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/alarm1.jpg" 
+                                 alt="Clock app icon" 
+                                 class="step-image">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">2</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Go to Alarms"
+                                    data-hi="Alarms पर जाएं"
+                                    data-mr="Alarms वर जा">
+                                    Go to Alarms
+                                </h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4"
+                               data-en="Select the Alarm tab at the bottom of the screen. This will show you all your existing alarms."
+                               data-hi="स्क्रीन के नीचे Alarm टैब का चयन करें। यह आपको आपके सभी मौजूदा अलार्म दिखाएगा।"
+                               data-mr="स्क्रीनच्या तळाशी Alarm टॅब निवडा. हे तुम्हाला तुमचे सर्व विद्यमान अलार्म दाखवेल.">
+                                Select the Alarm tab at the bottom of the screen. This will show you all your existing alarms.
+                            </p>
+                            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" style="background-color: #3b82f6;" onclick="toggleSpeakStep(2, this)">
+                                <i class="fas fa-volume-up text-sm mr-2"></i>
+                                <span data-en="Listen to Step 2" data-hi="चरण 2 सुनें" data-mr="पायरी 2 ऐका">Listen to Step 2</span>
+                            </button>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/alarm2.jpg" 
+                                 alt="Alarm tab interface" 
+                                 class="step-image">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">3</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Add New Alarm"
+                                    data-hi="नया अलार्म जोड़ें"
+                                    data-mr="नवीन अलार्म जोडा">
+                                    Add New Alarm
+                                </h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4"
+                               data-en="Tap the plus sign (+) or 'Add' button to create a new alarm. This is usually located at the top or bottom of the screen."
+                               data-hi="एक नया अलार्म बनाने के लिए प्लस चिह्न (+) या 'Add' बटन पर टैप करें। यह आमतौर पर स्क्रीन के ऊपर या नीचे स्थित होता है।"
+                               data-mr="नवीन अलार्म तयार करण्यासाठी प्लस चिन्ह (+) किंवा 'Add' बटणावर टॅप करा. हे सामान्यतः स्क्रीनच्या वर किंवा खाली असते.">
+                                Tap the plus sign (+) or "Add" button to create a new alarm. This is usually located at the top or bottom of the screen.
+                            </p>
+                            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" style="background-color: #3b82f6;" onclick="toggleSpeakStep(3, this)">
+                                <i class="fas fa-volume-up text-sm mr-2"></i>
+                                <span data-en="Listen to Step 3" data-hi="चरण 3 सुनें" data-mr="पायरी 3 ऐका">Listen to Step 3</span>
+                            </button>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/alarm3.jpg" 
+                                 alt="Add alarm button" 
+                                 class="step-image">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">4</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Set the Time"
+                                    data-hi="समय सेट करें"
+                                    data-mr="वेळ सेट करा">
+                                    Set the Time
+                                </h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4"
+                               data-en="Choose the desired hour and minute for your alarm. Scroll or tap to select the time. Don't forget to select AM or PM if your phone uses 12-hour format."
+                               data-hi="अपने अलार्म के लिए वांछित घंटा और मिनट चुनें। समय चुनने के लिए स्क्रॉल करें या टैप करें। यदि आपका फोन 12-घंटे के प्रारूप का उपयोग करता है तो AM या PM का चयन करना न भूलें।"
+                               data-mr="तुमच्या अलार्मसाठी इच्छित तास आणि मिनिट निवडा. वेळ निवडण्यासाठी स्क्रोल करा किंवा टॅप करा. तुमचा फोन 12-तासांचा स्वरूप वापरत असल्यास AM किंवा PM निवडायला विसरू नका.">
+                                Choose the desired hour and minute for your alarm. Scroll or tap to select the time. Don't forget to select AM or PM if your phone uses 12-hour format.
+                            </p>
+                            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" style="background-color: #3b82f6;" onclick="toggleSpeakStep(4, this)">
+                                <i class="fas fa-volume-up text-sm mr-2"></i>
+                                <span data-en="Listen to Step 4" data-hi="चरण 4 सुनें" data-mr="पायरी 4 ऐका">Listen to Step 4</span>
+                            </button>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/alarm4.jpg" 
+                                 alt="Time picker interface" 
+                                 class="step-image">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">5</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Customize (Optional)"
+                                    data-hi="कस्टमाइज़ करें (वैकल्पिक)"
+                                    data-mr="सानुकूलित करा (पर्यायी)">
+                                    Customize (Optional)
+                                </h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4"
+                               data-en="Choose a ringtone, label, or repeat days if needed. You can also set snooze options or vibration patterns."
+                               data-hi="यदि आवश्यक हो तो एक रिंगटोन, लेबल या दोहराने के दिन चुनें। आप स्नूज़ विकल्प या कंपन पैटर्न भी सेट कर सकते हैं।"
+                               data-mr="आवश्यक असल्यास रिंगटोन, लेबल किंवा पुनरावृत्ती दिवस निवडा. तुम्ही स्नूझ पर्याय किंवा कंपन पॅटर्न देखील सेट करू शकता.">
+                                Choose a ringtone, label, or repeat days if needed. You can also set snooze options or vibration patterns.
+                            </p>
+                            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" style="background-color: #3b82f6;" onclick="toggleSpeakStep(5, this)">
+                                <i class="fas fa-volume-up text-sm mr-2"></i>
+                                <span data-en="Listen to Step 5" data-hi="चरण 5 सुनें" data-mr="पायरी 5 ऐका">Listen to Step 5</span>
+                            </button>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/alarm5.jpg" 
+                                 alt="Alarm customization options" 
+                                 class="step-image">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-card warm-card p-3 md:p-5">
+                    <div class="step-content">
+                        <div class="step-text">
+                            <div class="flex items-center justify-center md:justify-start mb-3">
+                                <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
+                                    <span class="text-white font-bold text-lg md:text-xl">6</span>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                    data-en="Save the Alarm"
+                                    data-hi="अलार्म सहेजें"
+                                    data-mr="अलार्म सेव्ह करा">
+                                    Save the Alarm
+                                </h3>
+                            </div>
+                            <p class="text-base text-gray-600 mb-3 md:mb-4"
+                               data-en="Once you're satisfied with your alarm settings, tap 'Save', 'OK', or 'Done' to activate it."
+                               data-hi="एक बार जब आप अपनी अलार्म सेटिंग्स से संतुष्ट हो जाएं, तो उसे सक्रिय करने के लिए 'Save', 'OK' या 'Done' पर टैप करें।"
+                               data-mr="एकदा तुम्ही तुमच्या अलार्म सेटिंग्जवर समाधानी झाल्यावर, तो सक्रिय करण्यासाठी 'Save', 'OK' किंवा 'Done' वर टॅप करा.">
+                                Once you're satisfied with your alarm settings, tap 'Save', 'OK', or 'Done' to activate it.
+                            </p>
+                            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" style="background-color: #3b82f6;" onclick="toggleSpeakStep(6, this)">
+                                <i class="fas fa-volume-up text-sm mr-2"></i>
+                                <span data-en="Listen to Step 6" data-hi="चरण 6 सुनें" data-mr="पायरी 6 ऐका">Listen to Step 6</span>
+                            </button>
+                        </div>
+                        <div class="step-image-container">
+                            <img src="images/alarm6.jpg" 
+                                 alt="Save alarm button" 
+                                 class="step-image">
+                        </div>
+                    </div>
+                </div>
             </div>
-            <p class="extra-large-text text-gray-600 mb-4 md:mb-6"
-               data-en="Tap the hour value and spin the dial to reach your desired hour, then tap the minute value and repeat. If your phone doesn't use 24-hour time, also tap AM or PM as needed."
-               data-hi="घंटे के मान पर टैप करें और जिस घंटे तक पहुंचना चाहते हैं उसके लिए डायल को घुमाएं, फिर मिनट के मान पर टैप करें और दोहराएं। यदि आपका फोन 24-घंटे समय का उपयोग नहीं करता है तो आवश्यकतानुसार AM या PM भी टैप करें।"
-               data-mr="तासाचे मूल्य टॅप करा आणि तुमच्या इच्छित तासापर्यंत पोहोचण्यासाठी डायल फिरवा, नंतर मिनिटाचे मूल्य टॅप करा आणि पुन्हा करा. जर तुमचा फोन 24-तास वेळ वापरत नसेल तर आवश्यकतेनुसार AM किंवा PM देखील टॅप करा.">
-              Tap the hour value and spin the dial to reach your desired hour, then tap the minute value and repeat. If your phone doesn't use 24-hour time, also tap AM or PM as needed.
-            </p>
-            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="speakText('Step 4: Set the Time. Tap the hour value and spin the dial to reach your desired hour, then tap the minute value and repeat. If your phone does not use 24-hour time, also tap AM or PM as needed.')">
-              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
-              <span>Listen to Step 4</span>
-            </button>
-          </div>
-          <div class="step-image-container">
-            <img src="images/everyday_tools/alarm/alarm4.jpg" alt="Step 4: Set Time" class="step-image">
-          </div>
-        </div>
-      </div>
+        </section>
+    </main>
 
-      <!-- Step 5 -->
-      <div class="step-card p-6 md:p-8 rounded-2xl shadow-lg" style="animation-delay: 0.8s;">
-        <div class="step-content">
-          <div class="step-text">
-            <div class="flex items-center justify-center md:justify-start mb-4">
-              <div class="step-number bg-yellow-500 rounded-full flex items-center justify-center mr-4">
-                <span class="text-white font-bold text-lg md:text-xl">5</span>
-              </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900">Confirm Your Alarm</h3>
-            </div>
-            <p class="extra-large-text text-gray-600 mb-4 md:mb-6"
-               data-en="Tap 'OK' in the bottom-right corner of the alarm window. This will create your alarm and turn it on automatically. Your alarm is now set and ready!"
-               data-hi="अलार्म विंडो के निचले-दाएं कोने में 'OK' टैप करें। यह आपका अलार्म बनाएगा और इसे स्वचालित रूप से चालू कर देगा। आपका अलार्म अब सेट और तैयार है!"
-               data-mr="गजर विंडोच्या खालच्या-उजव्या कोपर्‍यात 'OK' टॅप करा. हे तुमचा गजर तयार करेल आणि त्यास स्वयंचलितपणे चालू करेल. तुमचा गजर आता सेट आणि तयार आहे!">
-              Tap 'OK' in the bottom-right corner of the alarm window. This will create your alarm and turn it on automatically. Your alarm is now set and ready!
-            </p>
-            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="speakText('Step 5: Confirm Your Alarm. Tap OK in the bottom-right corner of the alarm window. This will create your alarm and turn it on automatically. Your alarm is now set and ready!')">
-              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
-              <span>Listen to Step 5</span>
-            </button>
-          </div>
-          <div class="step-image-container">
-            <img src="images/everyday_tools/alarm/alarm5.jpg" alt="Step 5: Tap OK" class="step-image">
-          </div>
-        </div>
-      </div>
+    <script>
+        function toggleSpeakStep(step, btn) {
+            alert('Step ' + step + ' audio would play here.');
+        }
 
-      <!-- Step 6 -->
-      <div class="step-card p-6 md:p-8 rounded-2xl shadow-lg" style="animation-delay: 0.9s;">
-        <div class="step-content">
-          <div class="step-text">
-            <div class="flex items-center justify-center md:justify-start mb-4">
-              <div class="step-number bg-indigo-500 rounded-full flex items-center justify-center mr-4">
-                <span class="text-white font-bold text-lg md:text-xl">6</span>
-              </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900">Customize Your Alarm (Optional)</h3>
-            </div>
-            <p class="extra-large-text text-gray-600 mb-4 md:mb-6"
-               data-en="You can customize your alarm by tapping on it after creation. Here are the options available:"
-               data-hi="निर्माण के बाद अपने अलार्म पर टैप करके आप इसे अनुकूलित कर सकते हैं। यहाँ उपलब्ध विकल्प हैं:"
-               data-mr="निर्मितीनंतर त्यावर टॅप करून तुम्ही तुमचा गजर सानुकूलित करू शकता. येथे उपलब्ध पर्याय आहेत:">
-              You can customize your alarm by tapping on it after creation. Here are the options available:
-            </p>
-            <ul class="list-disc list-inside extra-large-text text-gray-600 mb-4 md:mb-6 space-y-2">
-              <li><strong data-en="Repeat" data-hi="दोहराएं" data-mr="पुनरावृत्ती">Repeat</strong> — <span data-en="Set which days of the week you want the alarm to repeat" data-hi="सप्ताह के कौन से दिन अलार्म दोहराना चाहते हैं, वह सेट करें" data-mr="आठवड्याचे कोणते दिवस तुम्हाला गजर पुनरावृत्ती करायची आहे ते सेट करा">Set which days of the week you want the alarm to repeat</span></li>
-              <li><strong data-en="Sound" data-hi="आवाज" data-mr="आवाज">Sound</strong> — <span data-en="Tap the Bell icon to choose your favorite alarm tone" data-hi="अपनी पसंदीदा अलार्म टोन चुनने के लिए बेल आइकन टैप करें" data-mr="तुमची आवडती गजर टोन निवडण्यासाठी बेल आयकॉन टॅप करा">Tap the Bell icon to choose your favorite alarm tone</span></li>
-              <li><strong data-en="Vibrate" data-hi="कंपन" data-mr="कंपन">Vibrate</strong> — <span data-en="Enable vibration along with the sound for extra wake-up power" data-hi="अतिरिक्त जागने की शक्ति के लिए ध्वनि के साथ कंपन सक्षम करें" data-mr="अतिरिक्त जागृत शक्तीसाठी आवाजासह कंपन सक्षम करा">Enable vibration along with the sound for extra wake-up power</span></li>
-              <li><strong data-en="Label" data-hi="लेबल" data-mr="लेबल">Label</strong> — <span data-en='Add a custom name like "Morning Workout" or "Take Medicine"' data-hi='"सुबह की कसरत" या "दवा लें" जैसा कस्टम नाम जोड़ें' data-mr='"सकाळची कसरत" किंवा "औषध घ्या" सारखे कस्टम नाव जोडा'>Add a custom name like "Morning Workout" or "Take Medicine"</span></li>
-            </ul>
-            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="speakText('Step 6: Customize Your Alarm. You can customize your alarm by tapping on it after creation. You can set repeat days, choose alarm sounds, enable vibration, and add custom labels.')">
-              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
-              <span>Listen to Step 6</span>
-            </button>
-          </div>
-          <div class="step-image-container">
-            <img src="images/everyday_tools/alarm/alarm6.jpg" alt="Step 6: Customize Alarm" class="step-image">
-          </div>
-        </div>
-      </div>
+        document.getElementById('toggle-senior-mode').addEventListener('click', () => {
+            document.body.classList.toggle('senior-mode');
+        });
 
-      <!-- Step 7 - Final Step -->
-      <div class="step-card p-6 md:p-8 rounded-2xl shadow-lg" style="animation-delay: 1.0s;">
-        <div class="step-content">
-          <div class="step-text">
-            <div class="flex items-center justify-center md:justify-start mb-4">
-              <div class="step-number bg-green-600 rounded-full flex items-center justify-center mr-4">
-                <span class="text-white font-bold text-lg md:text-xl">7</span>
-              </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900">Your Alarm is Ready!</h3>
-            </div>
-            <p class="extra-large-text text-gray-600 mb-4 md:mb-6"
-               data-en="Congratulations! Your phone will now ring at the scheduled time. You can always return to the alarm screen to edit, delete, or add more alarms. Sweet dreams and wake up refreshed!"
-               data-hi="बधाई हो! आपका फोन अब निर्धारित समय पर बजेगा। आप अलार्म को संपादित करने, हटाने या अधिक अलार्म जोड़ने के लिए हमेशा अलार्म स्क्रीन पर वापस आ सकते हैं। मीठे सपने और तरोताजा होकर जागें!"
-               data-mr="अभिनंदन! तुमचा फोन आता नियोजित वेळी वाजेल. तुम्ही नेहमी गजर संपादित करण्यासाठी, हटवण्यासाठी किंवा अधिक गजर जोडण्यासाठी गजर स्क्रीनवर परत येऊ शकता. गोड स्वप्ने आणि ताजेतवाने जागे व्हा!">
-              Congratulations! Your phone will now ring at the scheduled time. You can always return to the alarm screen to edit, delete, or add more alarms. Sweet dreams and wake up refreshed!
-            </p>
-            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="speakText('Step 7: Your Alarm is Ready! Congratulations! Your phone will now ring at the scheduled time. You can always return to the alarm screen to edit, delete, or add more alarms.')">
-              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
-              <span>Listen to Step 7</span>
-            </button>
-          </div>
-          <div class="step-image-container">
-            <div class="w-full h-48 bg-gradient-to-r from-green-400 to-blue-500 rounded-2xl flex items-center justify-center">
-              <div class="text-center text-white">
-                <i class="fas fa-check-circle text-6xl mb-4"></i>
-                <h4 class="text-2xl font-bold" data-en="All Set!" data-hi="सब तैयार!" data-mr="सर्व तयार!">All Set!</h4>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Tips Section -->
-  <section class="mb-12 md:mb-16">
-    <div class="step-card p-6 md:p-8 rounded-2xl shadow-lg animate-in" style="animation-delay: 1.1s;">
-      <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-4 text-center">Quick Tips for Alarm Management</h3>
-      <ul class="list-disc list-inside space-y-3 extra-large-text text-gray-600 max-w-4xl mx-auto">
-        <li><i class="fas fa-check-circle text-green-500 mr-2"></i> <strong>Multiple Alarms:</strong> Create different alarms for weekdays and weekends with custom labels</li>
-        <li><i class="fas fa-check-circle text-green-500 mr-2"></i> <strong>Volume Control:</strong> Your alarm will use the system alarm volume, not your media volume</li>
-        <li><i class="fas fa-check-circle text-green-500 mr-2"></i> <strong>Snooze Feature:</strong> When your alarm rings, you can tap snooze for a few extra minutes of sleep</li>
-        <li><i class="fas fa-check-circle text-green-500 mr-2"></i> <strong>Battery Saving:</strong> Alarms work even when your phone is in Do Not Disturb mode</li>
-      </ul>
-      <div class="mt-6 text-center">
-        <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center" onclick="speakAllTips()">
-          <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
-          <span>Listen to Tips</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<!-- Footer -->
-<footer class="bg-gray-800 text-white py-8 md:py-12">
-  <div class="container mx-auto px-6 text-center">
-    <p class="extra-large-text"
-       data-en="© 2024 Tech Sathi. Made with ❤ for our beloved seniors."
-       data-hi="© 2024 टेक साथी। हमारे प्रिय बुजुर्गों के लिए ❤ के साथ बनाया गया।"
-       data-mr="© 2024 टेक साथी. आमच्या प्रिय ज्येष्ठांसाठी ❤ सह बनवले.">
-      © 2024 Tech Sathi. Made with ❤ for our beloved seniors.
-    </p>
-  </div>
-</footer>
-
-<script>
-  // ========== GALAXY ORB CURSOR ==========
-  const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-  const followingOrb = document.getElementById('following-orb');
-
-  if (isTouch) {
-    document.body.style.cursor = 'default';
-    followingOrb.remove();
-    for (let i = 0; i < 3; i++) {
-      const orb = document.createElement('div');
-      orb.className = 'galaxy-orb';
-      orb.style.cssText = `
-        position: fixed;
-        width: ${60 + Math.random() * 40}px;
-        height: ${60 + Math.random() * 40}px;
-        left: ${10 + Math.random() * 80}%;
-        top: ${20 + Math.random() * 60}%;
-        animation: float ${10 + Math.random() * 10}s ease-in-out infinite ${Math.random() * 5}s;
-        opacity: 0.6;
-      `;
-      document.body.appendChild(orb);
-    }
-  } else {
-    document.addEventListener('mousemove', e => {
-      followingOrb.style.left = e.clientX + 'px';
-      followingOrb.style.top = e.clientY + 'px';
-    });
-  }
-
-  // ========== SPARKLE CURSOR EFFECT ==========
-  const sparkleColors = ["#3b82f6", "#8b5cf6", "#ec4899"];
-
-  function createSparkle(x, y) {
-    const sparkle = document.createElement("div");
-    sparkle.classList.add("sparkle");
-
-    const color = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
-    const size = Math.random() * 15 + 5;
-    const angle = Math.random() * Math.PI * 2;
-    const distance = Math.random() * 50 + 10;
-
-    Object.assign(sparkle.style, {
-      backgroundColor: color,
-      boxShadow: `0 0 8px ${color}, 0 0 16px ${color}`,
-      width: `${size}px`,
-      height: `${size}px`,
-      left: `${x}px`,
-      top: `${y}px`,
-      opacity: '1',
-      transform: 'translate(-50%, -50%) scale(1)'
-    });
-
-    document.body.appendChild(sparkle);
-
-    sparkle.animate([
-      { opacity: 1, transform: 'translate(-50%, -50%) scale(1)' },
-      {
-        opacity: 0,
-        transform: `translate(calc(-50% + ${Math.cos(angle) * distance}px), calc(-50% + ${Math.sin(angle) * distance}px)) scale(0)`
-      }
-    ], {
-      duration: 1000,
-      easing: "cubic-bezier(0.4, 0, 0.2, 1)",
-      fill: "forwards"
-    });
-
-    setTimeout(() => sparkle.remove(), 1000);
-  }
-
-  document.addEventListener("mousemove", (e) => createSparkle(e.clientX, e.clientY));
-  document.addEventListener("touchmove", (e) => {
-    const touch = e.touches[0];
-    if (touch) createSparkle(touch.clientX, touch.clientY);
-  }, { passive: true });
-
-  // ========== LANGUAGE SUPPORT ==========
-  const lang = localStorage.getItem("selectedLanguage") || "en";
-  document.querySelectorAll("[data-en], [data-hi], [data-mr]").forEach(el => {
-    const text = el.getAttribute(`data-${lang}`);
-    if (text) {
-      if (el.tagName === 'TITLE') el.textContent = text;
-      else if (el.hasAttribute('title')) el.title = text;
-      else if (el.hasAttribute('alt')) el.alt = text;
-      else if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', text);
-      else el.textContent = text;
-    }
-  });
-
-  // ========== SENIOR MODE TOGGLE ==========
-  const seniorModeToggle = document.getElementById('toggle-senior-mode');
-  const body = document.body;
-
-  // Load saved senior mode state
-  const isSeniorMode = localStorage.getItem('seniorMode') === 'true';
-  if (isSeniorMode) {
-    body.classList.add('senior-mode');
-    seniorModeToggle.classList.remove('bg-yellow-400');
-    seniorModeToggle.classList.add('bg-yellow-600');
-    seniorModeToggle.title = "Senior Mode ON";
-  }
-
-  seniorModeToggle.addEventListener('click', () => {
-    if (body.classList.contains('senior-mode')) {
-      body.classList.remove('senior-mode');
-      seniorModeToggle.classList.remove('bg-yellow-600');
-      seniorModeToggle.classList.add('bg-yellow-400');
-      seniorModeToggle.title = "Toggle Senior Mode";
-      localStorage.setItem('seniorMode', 'false');
-    } else {
-      body.classList.add('senior-mode');
-      seniorModeToggle.classList.remove('bg-yellow-400');
-      seniorModeToggle.classList.add('bg-yellow-600');
-      seniorModeToggle.title = "Senior Mode ON";
-      localStorage.setItem('seniorMode', 'true');
-    }
-  });
-
-  
-
-
-
-  });
-
-  // ========== SCROLL ANIMATIONS ==========
-  function animateOnScroll() {
-    const cards = document.querySelectorAll('.step-card:not(.animate-in)');
-    const windowHeight = window.innerHeight;
-
-    cards.forEach(card => {
-      const cardTop = card.getBoundingClientRect().top;
-      if (cardTop < windowHeight * 0.85) {
-        card.classList.add('animate-in');
-      }
-    });
-  }
-
-  window.addEventListener('scroll', animateOnScroll);
-  window.addEventListener('load', animateOnScroll);
-
-  // ========== PROGRESS BAR ==========
-  function updateProgressBar() {
-    const scrollTop = window.pageYOffset;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const scrollPercent = Math.min((scrollTop / docHeight) * 100, 100);
-    document.getElementById('progressBar').style.width = scrollPercent + '%';
-  }
-
-  window.addEventListener('scroll', updateProgressBar);
-
-  // ========== VOICE FUNCTIONALITY ==========
-  let currentSpeech = null;
-  let voices = [];
-
-  function loadVoices() {
-    voices = speechSynthesis.getVoices();
-  }
-
-  speechSynthesis.addEventListener('voiceschanged', loadVoices);
-  loadVoices();
-
-  function speakText(text) {
-    if (currentSpeech) {
-      speechSynthesis.cancel();
-    }
-
-    const utterance = new SpeechSynthesisUtterance(text);
-
-    const preferredVoice = voices.find(voice =>
-      voice.lang.includes('en') && (voice.name.toLowerCase().includes('female') || voice.name.toLowerCase().includes('woman'))
-    ) || voices.find(voice => voice.lang.includes('en')) || voices[0];
-
-    if (preferredVoice) {
-      utterance.voice = preferredVoice;
-    }
-
-    utterance.rate = 0.75; // Slower for seniors
-    utterance.pitch = 1.1;
-    utterance.volume = 0.9;
-
-    const voiceButtons = document.querySelectorAll('.voice-btn');
-    voiceButtons.forEach(btn => btn.classList.add('speaking'));
-
-    utterance.addEventListener('end', () => {
-      voiceButtons.forEach(btn => btn.classList.remove('speaking'));
-      currentSpeech = null;
-    });
-
-    currentSpeech = utterance;
-    speechSynthesis.speak(utterance);
-  }
-
-  // Global voice button
-  document.getElementById('global-voice-btn').addEventListener('click', () => {
-    const allText = `
-      How to Set an Alarm Tutorial.
-      Setting an alarm on your Android phone is simple and reliable.
-      Step 1: Open the Clock App. Tap the clock-shaped app in your Android list of apps.
-      Step 2: Tap the Alarm Icon. Look for the alarm clock symbol in the Clock app.
-      Step 3: Add New Alarm. Tap the plus button to create a new alarm.
-      Step 4: Set the Time. Use the dial to set your desired hour and minute.
-      Step 5: Confirm Your Alarm. Tap OK to save and activate your alarm.
-      Step 6: Customize Your Alarm. Add repeat days, sounds, vibration, and labels.
-      Step 7: Your Alarm is Ready! Your phone will ring at the scheduled time.
-    `;
-    speakText(allText);
-  });
-
-  function speakAllTips() {
-    const tipsText = `
-      Quick Tips for Alarm Management:
-      First, multiple alarms: Create different alarms for weekdays and weekends with custom labels.
-      Second, volume control: Your alarm will use the system alarm volume, not your media volume.
-      Third, snooze feature: When your alarm rings, you can tap snooze for a few extra minutes of sleep.
-      Fourth, battery saving: Alarms work even when your phone is in Do Not Disturb mode.
-    `;
-    speakText(tipsText);
-  }
-
-  // ========== INITIAL ANIMATIONS ==========
-  document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => {
-      const cards = document.querySelectorAll('.step-card');
-      cards.forEach((card, index) => {
-        setTimeout(() => {
-          card.classList.add('animate-in');
-        }, index * 100);
-      });
-    }, 100);
-  });
-
-  // ========== ACCESSIBILITY IMPROVEMENTS ==========
-
-  // Keyboard navigation for voice buttons
-  document.querySelectorAll('.voice-btn').forEach(btn => {
-    btn.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        btn.click();
-      }
-    });
-  });
-
-  // Focus management for better keyboard navigation
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && currentSpeech) {
-      speechSynthesis.cancel();
-      document.querySelectorAll('.voice-btn').forEach(btn => {
-        btn.classList.remove('speaking');
-      });
-      currentSpeech = null;
-    }
-  });
-
-  // Auto-scroll to content when senior mode is toggled
-  seniorModeToggle.addEventListener('click', () => {
-    setTimeout(() => {
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
-    }, 100);
-  });
-
-</script>
-
+        // Optional: Implement the progress bar logic
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + "%";
+        });
+    </script>
 </body>
 </html>

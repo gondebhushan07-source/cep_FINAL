@@ -474,7 +474,7 @@
             <i class="fas fa-bluetooth"></i>
             <span>Bluetooth</span>
         </a>
-        <a href="tv-tutorial.html" class="menu-item">
+        <a href="tv.html" class="menu-item">
             <i class="fas fa-tv"></i>
             <span>TV Connection</span>
         </a>
@@ -568,8 +568,11 @@
     <div class="container mx-auto px-6 py-4">
         <div class="flex justify-between items-center">
             <div class="flex items-center space-x-3">
-                <img src="images/tech_sathi_logo.png" alt="Tech Sathi Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="w-14 h-14 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center shadow-lg" style="display:none;">
+                <button id="back-button" onclick="goBack()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300 shrink-0" aria-label="Go Back" type="button">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                </button>
+                <img src="images/tech_sathi_logo.png" alt="Tech Sathi Logo" class="logo-img w-14 h-14 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="w-14 h-14 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center shadow-lg shrink-0" style="display:none;">
                     <i class="fas fa-heart text-2xl text-white"></i>
                 </div>
                 <div>
@@ -1203,6 +1206,21 @@
         once: true,
         offset: 100
     });
+
+    // Robust back navigation for header back button
+    function goBack() {
+        try {
+            const url = new URL(document.referrer);
+            const sameOrigin = url.origin === window.location.origin;
+            if (document.referrer && sameOrigin) {
+                window.history.back();
+                return;
+            }
+        } catch (e) {
+            // ignore URL parsing errors
+        }
+        window.location.href = 'index.html';
+    }
 </script>
 
 </body>
