@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wi-Fi Connection Tutorial</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+  body {
+  font-family: sans-serif;
+  background: #f2f5ff;
+  color: #333;
+  padding: 20px;
+}
+
+header {
+  background-color: #4c6ef5;
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+#site-title {
+  font-size: 24px;
+}
+
+input, select {
+  padding: 8px;
+  margin: 8px 4px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.step {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 20px 0;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+}
+
+.step img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.speak {
+  background-color: #e0e7ff;
+  border: none;
+  padding: 5px 10px;
+  margin-left: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+#site-title {
+  margin: 0;
+  font-size: 2rem;
+  color: #ffffff;
+}
+  </style>
+</head>
+<body>
+  <header>
+     <h1 class="text-2xl font-bold" data-en="Digital Guide" data-hi="डिजिटल गाइड" data-mr="डिजिटल मार्गदर्शक">Tech Sathi</h1>
+    <!-- <h1 id="site-title">How to Send Money via UPI</h1> -->
+    <p>Payments & Banking</p>
+     <nav>
+      <a href="index.html" style="text-decoration:none; color:#ffffff; font-weight:bold;">← Back to Home</a>
+    </nav>
+    <select id="lang-select">
+      <option value="en">English</option>
+      <option value="hi">हिंदी</option>
+      <option value="mr">मराठी</option>
+    </select>
+    <input type="text" id="search" placeholder="Search steps..." />
+  </header>
+
+  <main id="content"></main>
+
+  <script>
+    const tutorials = [
+      {
+        id: 'upi',
+        title: {
+          en: 'How to Connect to WiFi',
+          hi: 'वाई-फाई से कैसे जुड़ें',
+          mr: 'वाई-फाईला कसे कनेक्ट करायचे'
+          },
+          steps: [
+          { en: 'Swipe down from the top of your phone screen.', hi: 'अपने फ़ोन स्क्रीन के ऊपर से नीचे स्वाइप करें।', mr: 'फोनच्या स्क्रीनच्या वरून खाली स्वाइप करा.', img: 'wifi1.png' },
+          { en: 'Tap the WiFi icon in Quick Settings.', hi: 'क्विक सेटिंग्स में वाई-फाई आइकन पर टैप करें।', mr: 'क्विक सेटिंग्जमध्ये वाय-फाय आयकॉनवर टॅप करा.', img: 'wifi2.png' },
+          { en: 'Select your WiFi network.', hi: 'अपना वाई-फाई नेटवर्क चुनें।', mr: 'तुमचे वाय-फाय नेटवर्क निवडा.', img: 'wifi3.png' },
+          { en: 'Enter password if required and connect.', hi: 'जरूरत हो तो पासवर्ड डालें और कनेक्ट करें।', mr: 'गरज असेल तर पासवर्ड टाका आणि कनेक्ट करा.', img: 'wifi4.png' }
+        
+        ]
+
+      }
+    ];
+
+    let lang = 'en';
+    const contentDiv = document.getElementById('content');
+    const searchInput = document.getElementById('search');
+    const langSelect = document.getElementById('lang-select');
+
+    langSelect.addEventListener('change', () => {
+      lang = langSelect.value;
+      render();
+    });
+
+    searchInput.addEventListener('input', () => render());
+
+    function render() {
+      const q = searchInput.value.toLowerCase();
+      contentDiv.innerHTML = '';
+      tutorials.forEach(t => {
+        const sec = document.createElement('section');
+        sec.className = 'step';
+        const h2 = document.createElement('h2');
+        h2.textContent = t.title[lang];
+        sec.appendChild(h2);
+
+        t.steps.forEach((s, i) => {
+          const p = document.createElement('p');
+          p.textContent = `${i + 1}. ${s[lang]} `;
+          const btn = document.createElement('button');
+          btn.className = 'speak';
+          btn.textContent = lang === 'en' ? '🔊' : '🔈';
+          btn.addEventListener('click', () => speak(s[lang], lang));
+          p.appendChild(btn);
+          sec.appendChild(p);
+
+          const img = document.createElement('img');
+          img.src = s.img;
+          img.alt = s[lang];
+          img.className = 'step-image';
+          sec.appendChild(img);
+        });
+
+        contentDiv.appendChild(sec);
+      });
+    }
+
+    let voices = [];
+    window.speechSynthesis.onvoiceschanged = () => {
+      voices = speechSynthesis.getVoices();
+    };
+
+    function speak(text, lang) {
+      const utter = new SpeechSynthesisUtterance(text);
+      const voiceLang = lang === 'hi' ? 'hi-IN' : lang === 'mr' ? 'mr-IN' : 'en-US';
+      const matchedVoice = voices.find(v => v.lang === voiceLang);
+
+      if (lang === 'mr' && !matchedVoice) {
+        const fallback = voices.find(v => v.lang.includes('hi') || v.name.toLowerCase().includes('india'));
+        if (fallback) utter.voice = fallback;
+      } else if (matchedVoice) {
+        utter.voice = matchedVoice;
+      }
+
+      utter.lang = voiceLang;
+      speechSynthesis.speak(utter);
+    }
+
+    render();
+  </script>
+</body>
+</html>

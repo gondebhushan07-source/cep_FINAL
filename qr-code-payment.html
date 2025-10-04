@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Scan a QR Code for Payment - Tech Sathi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Inter', Arial, sans-serif;
+    }
+
+    .extra-large-text {
+      font-size: 1.125rem;
+      line-height: 1.75;
+    }
+
+    .large-button {
+      min-height: 3.5rem;
+      min-width: 3.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.75rem;
+    }
+
+    .voice-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      transition: all 0.3s ease;
+      min-height: 3rem;
+      font-size: 0.875rem;
+      padding: 0.75rem 1rem;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 9999px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .warm-bg {
+      background: white;
+    }
+
+    .step-card {
+      background: #ffffff;
+      border: 1px solid #976db9;
+      border-left: 4px solid #667eea;
+      transition: all 0.5s ease;
+      color: #111827;
+      opacity: 0;
+      transform: translateY(20px);
+      margin-bottom: 1.5rem;
+      border-radius: 1rem;
+      padding: 1.5rem;
+    }
+
+    .step-card.animate-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .step-image {
+      transition: all 0.3s ease;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      height: auto;
+    }
+
+    .step-number {
+      width: 2.5rem;
+      height: 2.5rem;
+      flex-shrink: 0;
+    }
+
+    .fixed-buttons {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      z-index: 1000;
+      transition: width 0.3s ease;
+    }
+
+    .step-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .step-text {
+      flex: 1;
+      order: 2;
+    }
+
+    .step-image-container {
+      flex: 1;
+      order: 1;
+    }
+
+    .senior-mode {
+      font-size: 1.25rem !important;
+    }
+
+    .senior-mode h1 {
+      font-size: 2.5rem !important;
+    }
+
+    .senior-mode h2 {
+      font-size: 2rem !important;
+    }
+
+    .senior-mode h3 {
+      font-size: 1.75rem !important;
+    }
+
+    .senior-mode p {
+      font-size: 1.5rem !important;
+    }
+
+    .senior-mode button {
+      font-size: 1.125rem !important;
+      min-height: 4rem !important;
+    }
+
+    .voice-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    }
+
+    .voice-btn.speaking {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      animation: pulse-voice 1s ease-in-out infinite;
+    }
+
+    @keyframes pulse-voice {
+      50% { transform: scale(1.05); }
+    }
+
+    .sparkle {
+      position: fixed;
+      font-size: 16px;
+      color: #ffd700;
+      pointer-events: none;
+      z-index: 9998;
+      animation: sparkle-anim 1s ease-out forwards;
+    }
+
+    @keyframes sparkle-anim {
+      0% { opacity: 1; transform: scale(0) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1) rotate(180deg); }
+      100% { opacity: 0; transform: scale(0) rotate(360deg); }
+    }
+
+    .hero-bg {
+      background: #A0D9E3;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .extra-large-text {
+        font-size: 1.25rem;
+      }
+
+      .large-button {
+        min-height: 4rem;
+        min-width: 4rem;
+        font-size: 1.1rem;
+      }
+
+      .voice-btn {
+        font-size: 1rem;
+        padding: 0.875rem 1.25rem;
+      }
+
+      .step-content {
+        flex-direction: row;
+        text-align: left;
+        gap: 2rem;
+      }
+
+      .step-text {
+        flex: 1;
+        padding-right: 1.5rem;
+      }
+
+      .step-image-container {
+        flex: 1;
+        max-width: 50%;
+      }
+
+      .step-number {
+        width: 3rem;
+        height: 3rem;
+      }
+
+      .step-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4);
+      }
+
+      .senior-mode h1 {
+        font-size: 3rem !important;
+      }
+
+      .senior-mode h2 {
+        font-size: 2rem !important;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .extra-large-text {
+        font-size: 1.375rem;
+      }
+
+      .step-number {
+        width: 3.5rem;
+        height: 3.5rem;
+      }
+
+      .step-card:hover {
+        transform: translateY(-6px) scale(1.01);
+        box-shadow: 0 0 25px rgba(102, 126, 234, 0.6);
+      }
+
+      .senior-mode h1 {
+        font-size: 3.5rem !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="warm-bg min-h-screen">
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="fixed-buttons">
+  <button id="toggle-senior-mode" 
+          class="large-button bg-purple-600 hover:bg-purple-700 text-white rounded-full shadow-lg transition-all duration-300" 
+          title="Toggle Senior Mode">
+    <i class="fas fa-universal-access text-xl"></i>
+  </button>
+</div>
+
+<header class="hero-bg text-white shadow-lg relative z-10 overflow-hidden">
+  <div class="container mx-auto px-6 py-6">
+    <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center space-x-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg">
+          <i class="fas fa-qrcode text-xl text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-2xl" style="color: #de3163; font-family: 'Pacifico', cursive;">Tech Sathi</h1>
+          <p class="text-sm" style="color: #1D3557;">Easy Tech for Everyone</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="flex items-center space-x-4">
+      <button onclick="window.history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
+        <i class="fas fa-arrow-left text-xl"></i>
+      </button>
+      <div>
+        <h2 class="text-3xl font-bold" style="color: #1e3a8a;"
+            data-en="How to Scan a QR Code for Payment"
+            data-hi="भुगतान के लिए क्यूआर कोड कैसे स्कैन करें"
+            data-mr="पेमेंटसाठी QR कोड कसा स्कॅन करावा">How to Scan a QR Code for Payment</h2>
+        <p class="extra-large-text" style="color: #1D3557;"
+           data-en="Make quick and secure payments by scanning QR codes"
+           data-hi="क्यूआर कोड स्कैन करके तेज़ और सुरक्षित भुगतान करें"
+           data-mr="QR कोड स्कॅन करून जलद आणि सुरक्षित पेमेंट करा">Make quick and secure payments by scanning QR codes</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="absolute top-10 left-10 text-6xl" style="color: rgba(255, 107, 0, 0.3);">
+    <i class="fas fa-qrcode"></i>
+  </div>
+  <div class="absolute bottom-10 right-10 text-6xl" style="color: rgba(30, 58, 138, 0.3);">
+    <i class="fas fa-mobile-alt"></i>
+  </div>
+</header>
+
+<main class="px-4 py-8 md:px-6 md:py-12 max-w-6xl mx-auto">
+  <section class="mb-12 md:mb-16">
+    <h2 class="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-center text-gray-900"
+        data-en="Easy Steps to Scan QR Code and Make Payment"
+        data-hi="क्यूआर कोड स्कैन करके भुगतान करने के आसान कदम"
+        data-mr="QR कोड स्कॅन करून पेमेंट करण्याची सोपी पावले">Easy Steps to Scan QR Code and Make Payment</h2>
+    
+    <div class="space-y-6 md:space-y-8">
+      
+      <!-- Step 1 -->
+      <div class="step-card">
+        <div class="step-content">
+          <div class="step-text">
+            <div class="flex items-center justify-center md:justify-start mb-4">
+              <div class="step-number rounded-full bg-purple-600 flex items-center justify-center mr-4 shadow-lg">
+                <span class="text-white font-bold text-lg md:text-xl">1</span>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                  data-en="Open Your UPI App"
+                  data-hi="अपना UPI ऐप खोलें"
+                  data-mr="तुमचा UPI अॅप उघडा">Open Your UPI App</h3>
+            </div>
+            <p class="extra-large-text text-gray-600 mb-4 md:mb-6"
+               data-en="Open your UPI app (like Google Pay, PhonePe, Paytm, or BHIM) and tap on the 'Scan QR' or a similar option. This is usually prominently displayed on the home screen."
+               data-hi="अपना UPI ऐप (जैसे Google Pay, PhonePe, Paytm या BHIM) खोलें और 'Scan QR' या इसी तरह के विकल्प पर टैप करें। यह आमतौर पर होम स्क्रीन पर प्रमुख रूप से दिखता है।"
+               data-mr="तुमचा UPI अॅप (जसे Google Pay, PhonePe, Paytm किंवा BHIM) उघडा आणि 'Scan QR' किंवा तत्सम पर्यायावर टॅप करा. हा पर्याय साधारणपणे होम स्क्रीनवर ठळकपणे दिसतो.">Open your UPI app (like Google Pay, PhonePe, Paytm, or BHIM) and tap on the "Scan QR" or a similar option. This is usually prominently displayed on the home screen.</p>
+            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(0, this)">
+              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
+              <span>Listen to Step 1</span>
+            </button>
+          </div>
+          <div class="step-image-container">
+            <img src="images/upi1.png" alt="Step 1: Open Your UPI App" class="step-image">
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-card">
+        <div class="step-content">
+          <div class="step-text">
+            <div class="flex items-center justify-center md:justify-start mb-4">
+              <div class="step-number rounded-full bg-purple-600 flex items-center justify-center mr-4 shadow-lg">
+                <span class="text-white font-bold text-lg md:text-xl">2</span>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                  data-en="Point Camera at QR Code"
+                  data-hi="कैमरा क्यूआर कोड पर रखें"
+                  data-mr="कॅमेरा QR कोडकडे धरा">Point Camera at QR Code</h3>
+            </div>
+            <p class="extra-large-text text-gray-600 mb-4 md:mb-6"
+               data-en="Your phone's camera will open automatically. Point it at the QR code provided by the merchant. Make sure the QR code is clearly visible and well-lit for best results."
+               data-hi="आपके फोन का कैमरा अपने आप खुल जाएगा। इसे व्यापारी द्वारा दिए गए क्यूआर कोड पर रखें। बेहतर परिणाम के लिए सुनिश्चित करें कि क्यूआर कोड स्पष्ट रूप से दिखाई दे और पर्याप्त रोशनी हो।"
+               data-mr="तुमच्या फोनचा कॅमेरा आपोआप उघडेल. तो व्यापाऱ्याकडून दिलेल्या QR कोडकडे धरा. सर्वोत्तम परिणामांसाठी QR कोड स्पष्ट दिसत आहे आणि चांगला प्रकाश आहे याची खात्री करा.">Your phone's camera will open automatically. Point it at the QR code provided by the merchant. Make sure the QR code is clearly visible and well-lit for best results.</p>
+            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(1, this)">
+              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
+              <span>Listen to Step 2</span>
+            </button>
+          </div>
+          <div class="step-image-container">
+            <img src="images/upi2.png" alt="Step 2: Point Camera at QR Code" class="step-image">
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-card">
+        <div class="step-content">
+          <div class="step-text">
+            <div class="flex items-center justify-center md:justify-start mb-4">
+              <div class="step-number rounded-full bg-purple-600 flex items-center justify-center mr-4 shadow-lg">
+                <span class="text-white font-bold text-lg md:text-xl">3</span>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                  data-en="Recipient Details Fetched"
+                  data-hi="प्राप्तकर्ता विवरण प्राप्त हुआ"
+                  data-mr="प्राप्तकर्त्याची माहिती मिळाली">Recipient Details Fetched</h3>
+            </div>
+            <p class="extra-large-text text-gray-600 mb-4 md:mb-6"
+               data-en="The app will automatically fetch the recipient's details from the QR code. You'll see the merchant's name or business name on your screen. Verify that it's correct before proceeding."
+               data-hi="ऐप क्यूआर कोड से प्राप्तकर्ता का विवरण अपने आप ले लेगा। आपकी स्क्रीन पर व्यापारी का नाम या व्यवसाय का नाम दिखाई देगा। आगे बढ़ने से पहले सुनिश्चित करें कि यह सही है।"
+               data-mr="अॅप QR कोडमधून प्राप्तकर्त्याची माहिती आपोआप घेईल. तुमच्या स्क्रीनवर व्यापाऱ्याचे नाव किंवा व्यवसायाचे नाव दिसेल. पुढे जाण्यापूर्वी ते बरोबर आहे याची खात्री करा.">The app will automatically fetch the recipient's details from the QR code. You'll see the merchant's name or business name on your screen. Verify that it's correct before proceeding.</p>
+            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(2, this)">
+              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
+              <span>Listen to Step 3</span>
+            </button>
+          </div>
+          <div class="step-image-container">
+            <img src="images/upi3.png" alt="Step 3: Recipient Details Fetched" class="step-image">
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step-card">
+        <div class="step-content">
+          <div class="step-text">
+            <div class="flex items-center justify-center md:justify-start mb-4">
+              <div class="step-number rounded-full bg-purple-600 flex items-center justify-center mr-4 shadow-lg">
+                <span class="text-white font-bold text-lg md:text-xl">4</span>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                  data-en="Enter Payment Amount"
+                  data-hi="भुगतान राशि दर्ज करें"
+                  data-mr="पेमेंट रक्कम भरा">Enter Payment Amount</h3>
+            </div>
+            <p class="extra-large-text text-gray-600 mb-4 md:mb-6"
+               data-en="Enter the amount you wish to pay in the provided field. Double-check the amount to make sure it's correct. Some QR codes may have the amount pre-filled."
+               data-hi="दिए गए फ़ील्ड में आप जितनी राशि का भुगतान करना चाहते हैं, उसे दर्ज करें। सही होने के लिए राशि को दोबारा जांचें। कुछ क्यूआर कोड में राशि पहले से भरी हो सकती है।"
+               data-mr="दिलेल्या फील्डमध्ये तुम्हाला देय रक्कम भरा. रक्कम बरोबर आहे याची पुन्हा खात्री करा. काही QR कोडमध्ये रक्कम आधीच भरलेली असू शकते.">Enter the amount you wish to pay in the provided field. Double-check the amount to make sure it's correct. Some QR codes may have the amount pre-filled.</p>
+            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(3, this)">
+              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
+              <span>Listen to Step 4</span>
+            </button>
+          </div>
+          <div class="step-image-container">
+            <img src="images/upi4.png" alt="Step 4: Enter Payment Amount" class="step-image">
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="step-card">
+        <div class="step-content">
+          <div class="step-text">
+            <div class="flex items-center justify-center md:justify-start mb-4">
+              <div class="step-number rounded-full bg-purple-600 flex items-center justify-center mr-4 shadow-lg">
+                <span class="text-white font-bold text-lg md:text-xl">5</span>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                  data-en="Enter Your UPI PIN"
+                  data-hi="अपना UPI पिन दर्ज करें"
+                  data-mr="तुमचा UPI पिन भरा">Enter Your UPI PIN</h3>
+            </div>
+            <p class="extra-large-text text-gray-600 mb-4 md:mb-6"
+               data-en="Enter your UPI PIN to authorize the transaction. This is your secure 4 or 6-digit PIN that you set up when creating your UPI account. Never share this PIN with anyone."
+               data-hi="लेन-देन को अधिकृत करने के लिए अपना UPI पिन दर्ज करें। यह आपका सुरक्षित 4 या 6 अंकों का पिन है जिसे आपने UPI अकाउंट बनाते समय सेट किया था। इस पिन को किसी के साथ साझा न करें।"
+               data-mr="व्यवहार मंजूर करण्यासाठी तुमचा UPI पिन भरा. हा तुमचा सुरक्षित 4 किंवा 6 अंकी पिन आहे जो UPI खाते तयार करताना सेट केला होता. हा पिन कोणाशीही शेअर करू नका.">Enter your UPI PIN to authorize the transaction. This is your secure 4 or 6-digit PIN that you set up when creating your UPI account. Never share this PIN with anyone.</p>
+            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(4, this)">
+              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
+              <span>Listen to Step 5</span>
+            </button>
+          </div>
+          <div class="step-image-container">
+            <img src="images/upi5.png" alt="Step 5: Enter Your UPI PIN" class="step-image">
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 6 -->
+      <div class="step-card">
+        <div class="step-content">
+          <div class="step-text">
+            <div class="flex items-center justify-center md:justify-start mb-4">
+              <div class="step-number rounded-full bg-purple-600 flex items-center justify-center mr-4 shadow-lg">
+                <span class="text-white font-bold text-lg md:text-xl">6</span>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                  data-en="Payment Successful"
+                  data-hi="भुगतान सफल"
+                  data-mr="पेमेंट यशस्वी">Payment Successful</h3>
+            </div>
+            <p class="extra-large-text text-gray-600 mb-4 md:mb-6"
+               data-en="You will receive a confirmation message once the payment is successful. The message will show the transaction details including the amount, recipient name, and transaction ID. You can take a screenshot for your records."
+               data-hi="भुगतान सफल होने के बाद आपको एक पुष्टि संदेश मिलेगा। संदेश में राशि, प्राप्तकर्ता का नाम और लेन-देन ID सहित विवरण दिखेगा। अपने रिकॉर्ड के लिए स्क्रीनशॉट ले सकते हैं।"
+               data-mr="पेमेंट यशस्वी झाल्यावर तुम्हाला पुष्टीकरण संदेश मिळेल. संदेशामध्ये रक्कम, प्राप्तकर्त्याचे नाव आणि व्यवहार आयडी यासह तपशील दिसतील. नोंदीसाठी स्क्रीनशॉट घेऊ शकता.">You will receive a confirmation message once the payment is successful. The message will show the transaction details including the amount, recipient name, and transaction ID. You can take a screenshot for your records.</p>
+            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(5, this)">
+              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
+              <span>Listen to Step 6</span>
+            </button>
+          </div>
+          <div class="step-image-container">
+            <img src="images/upi6.png" alt="Step 6: Payment Successful" class="step-image">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="bg-gray-800 text-white py-8 md:py-12">
+  <div class="container mx-auto px-6 text-center">
+    <p class="extra-large-text">
+      © 2024 Tech Sathi. Made with ❤ for our beloved seniors.
+    </p>
+  </div>
+</footer>
+
+<script>
+  // Language switching for elements with data-en/data-hi/data-mr
+  function applyLanguage() {
+    const preferredLang = localStorage.getItem('techSathiLanguage') || 'en';
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const text = el.getAttribute(`data-${preferredLang}`);
+      if (text) el.textContent = text;
+    });
+  }
+  document.addEventListener('DOMContentLoaded', applyLanguage);
+
+  let appState = { seniorMode: false };
+
+  document.getElementById('toggle-senior-mode').addEventListener('click', () => {
+    document.body.classList.toggle('senior-mode');
+    appState.seniorMode = !appState.seniorMode;
+  });
+
+  function createSparkle(x, y) {
+    const sparkle = document.createElement('div');
+    sparkle.innerHTML = '✨';
+    sparkle.className = 'sparkle';
+    sparkle.style.left = x + 'px';
+    sparkle.style.top = y + 'px';
+    document.body.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 1000);
+  }
+
+  let lastSparkle = 0;
+  document.addEventListener('mousemove', (e) => {
+    const now = Date.now();
+    if (now - lastSparkle > 150 && Math.random() < 0.08) {
+      createSparkle(e.clientX, e.clientY);
+      lastSparkle = now;
+    }
+  });
+
+  function animateOnScroll() {
+    document.querySelectorAll('.step-card:not(.animate-in)').forEach(card => {
+      if (card.getBoundingClientRect().top < window.innerHeight * 0.85) {
+        card.classList.add('animate-in');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', () => {
+    animateOnScroll();
+    const p = Math.min((window.pageYOffset / (document.documentElement.scrollHeight - window.innerHeight)) * 100, 100);
+    document.getElementById('progressBar').style.width = p + '%';
+  });
+
+  window.addEventListener('load', animateOnScroll);
+  animateOnScroll();
+
+  const synth = window.speechSynthesis;
+  let voices = [];
+
+  function loadVoices() {
+    voices = synth.getVoices();
+  }
+
+  loadVoices();
+  if (synth.onvoiceschanged !== undefined) {
+    synth.onvoiceschanged = loadVoices;
+  }
+
+  const stepTexts = [
+    "Step 1: Open Your UPI App. Open your UPI app like Google Pay, PhonePe, Paytm, or BHIM and tap on the Scan QR or a similar option. This is usually prominently displayed on the home screen.",
+    "Step 2: Point Camera at QR Code. Your phone's camera will open automatically. Point it at the QR code provided by the merchant. Make sure the QR code is clearly visible and well-lit for best results.",
+    "Step 3: Recipient Details Fetched. The app will automatically fetch the recipient's details from the QR code. You'll see the merchant's name or business name on your screen. Verify that it's correct before proceeding.",
+    "Step 4: Enter Payment Amount. Enter the amount you wish to pay in the provided field. Double-check the amount to make sure it's correct. Some QR codes may have the amount pre-filled.",
+    "Step 5: Enter Your UPI PIN. Enter your UPI PIN to authorize the transaction. This is your secure 4 or 6-digit PIN that you set up when creating your UPI account. Never share this PIN with anyone.",
+    "Step 6: Payment Successful. You will receive a confirmation message once the payment is successful. The message will show the transaction details including the amount, recipient name, and transaction ID. You can take a screenshot for your records."
+  ];
+
+  function toggleSpeakStep(num, btn) {
+    if (synth.speaking) {
+      synth.cancel();
+      btn.querySelector('i').className = 'fas fa-volume-up text-sm md:text-lg mr-2';
+      btn.classList.remove('speaking');
+    } else {
+      const u = new SpeechSynthesisUtterance(stepTexts[num]);
+      u.voice = voices.find(v => v.lang.includes('en')) || voices[0];
+      u.rate = 0.85;
+      synth.speak(u);
+      btn.querySelector('i').className = 'fas fa-pause text-sm md:text-lg mr-2';
+      btn.classList.add('speaking');
+      setTimeout(() => {
+        btn.querySelector('i').className = 'fas fa-volume-up text-sm md:text-lg mr-2';
+        btn.classList.remove('speaking');
+      }, 12000);
+    }
+  }
+</script>
+
+</body>
+</html>

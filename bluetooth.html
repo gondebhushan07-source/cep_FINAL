@@ -58,7 +58,6 @@
         border-radius: 4px;
       }
       
-      /* Fixed buttons positioned at top-right like Screenshot.html */
       .fixed-buttons {
         position: fixed;
         top: 1rem;
@@ -67,6 +66,32 @@
         flex-direction: column;
         gap: 0.75rem;
         z-index: 9999;
+      }
+
+      .voice-btn {
+        background-color: #3b82f6;
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        transition: all 0.3s ease;
+        font-size: 0.875rem;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+
+      .voice-btn:hover {
+        background-color: #2563eb;
+        transform: scale(1.05);
+      }
+
+      .voice-btn.speaking {
+        background-color: #ef4444;
+        animation: pulse 1.5s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
       }
 
       .senior-mode {
@@ -116,7 +141,6 @@
         }
       }
 
-      /* Animations */
       @keyframes fadeInDown {
         from {
           opacity: 0;
@@ -131,7 +155,6 @@
         animation: fadeInDown 0.6s ease-out forwards;
       }
 
-      /* Galaxy Orb */
       .galaxy-orb {
         position: fixed;
         width: 80px;
@@ -155,7 +178,6 @@
         50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.9; }
       }
 
-      /* Sparkles */
       .sparkle {
         position: fixed;
         width: 10px;
@@ -187,11 +209,8 @@
 <body class="warm-bg min-h-screen">
 
     <div class="progress-bar" id="progressBar"></div>
-
-    <!-- Galaxy Orb Element -->
     <div id="following-orb" class="galaxy-orb"></div>
 
-    <!-- Fixed Buttons -->
     <div class="fixed-buttons">
         <button id="toggle-senior-mode" 
                 class="large-button text-white rounded-full shadow-lg transition-all duration-300" 
@@ -202,7 +221,6 @@
         </button>
     </div>
 
-    <!-- Header -->
     <header class="hero-bg text-white shadow-lg relative z-10 overflow-hidden">
       <div class="container mx-auto px-6 py-6">
         <div class="flex items-center justify-between mb-4">
@@ -238,7 +256,6 @@
         </div>
       </div>
       
-      <!-- Background Icons -->
       <div class="absolute top-10 left-10 text-6xl" style="color: rgba(255, 107, 0, 0.3);">
         <i class="fab fa-bluetooth"></i>
       </div>
@@ -247,10 +264,8 @@
       </div>
     </header>
 
-    <!-- Main Content -->
     <main class="px-4 py-8 md:px-6 md:py-12 max-w-6xl mx-auto">
 
-        <!-- Intro Section -->
         <section class="mb-8 md:mb-12">
             <div class="warm-card p-6 md:p-8 animate-in">
                 <div class="text-center mb-6 md:mb-8">
@@ -273,7 +288,6 @@
             </div>
         </section>
 
-        <!-- Steps Section -->
         <section class="mb-12 md:mb-16">
             <h2 class="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-center text-gray-900"
                 data-en="Easy Steps to Connect Bluetooth"
@@ -284,7 +298,6 @@
             
             <div class="space-y-4 md:space-y-6">
                 
-                <!-- Step 1 -->
                 <div class="step-card warm-card p-3 md:p-5">
                     <div class="step-content">
                         <div class="step-text">
@@ -292,12 +305,18 @@
                                 <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
                                     <span class="text-white font-bold text-lg md:text-xl">1</span>
                                 </div>
-                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
-                                    data-en="Open Settings"
-                                    data-hi="सेटिंग्स खोलें"
-                                    data-mr="सेटिंग्ज उघडा">
-                                    Open Settings
-                                </h3>
+                                <div class="flex items-center flex-wrap gap-2">
+                                    <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                        data-en="Open Settings"
+                                        data-hi="सेटिंग्स खोलें"
+                                        data-mr="सेटिंग्ज उघडा">
+                                        Open Settings
+                                    </h3>
+                                    <button class="voice-btn rounded-full shadow-lg inline-flex items-center justify-center" onclick="toggleSpeakStep(0, this)">
+                                        <i class="fas fa-volume-up text-sm mr-2"></i>
+                                        <span data-en="Speak" data-hi="सुनें" data-mr="ऐका">Speak</span>
+                                    </button>
+                                </div>
                             </div>
                             <p class="text-base text-gray-600 mb-3 md:mb-4"
                                data-en="Go to your phone's Settings app. Look for the gear icon on your home screen or app drawer."
@@ -312,7 +331,6 @@
                     </div>
                 </div>
 
-                <!-- Step 2 -->
                 <div class="step-card warm-card p-3 md:p-5">
                     <div class="step-content">
                         <div class="step-text">
@@ -320,12 +338,18 @@
                                 <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
                                     <span class="text-white font-bold text-lg md:text-xl">2</span>
                                 </div>
-                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
-                                    data-en="Turn On Bluetooth"
-                                    data-hi="ब्लूटूथ चालू करें"
-                                    data-mr="ब्लूटूथ चालू करा">
-                                    Turn On Bluetooth
-                                </h3>
+                                <div class="flex items-center flex-wrap gap-2">
+                                    <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                        data-en="Turn On Bluetooth"
+                                        data-hi="ब्लूटूथ चालू करें"
+                                        data-mr="ब्लूटूथ चालू करा">
+                                        Turn On Bluetooth
+                                    </h3>
+                                    <button class="voice-btn rounded-full shadow-lg inline-flex items-center justify-center" onclick="toggleSpeakStep(1, this)">
+                                        <i class="fas fa-volume-up text-sm mr-2"></i>
+                                        <span data-en="Speak" data-hi="सुनें" data-mr="ऐका">Speak</span>
+                                    </button>
+                                </div>
                             </div>
                             <p class="text-base text-gray-600 mb-3 md:mb-4"
                                data-en="Tap on 'Bluetooth' or 'Connected devices'. Toggle the Bluetooth switch to ON (it will turn blue)."
@@ -340,7 +364,6 @@
                     </div>
                 </div>
 
-                <!-- Step 3 -->
                 <div class="step-card warm-card p-3 md:p-5">
                     <div class="step-content">
                         <div class="step-text">
@@ -348,12 +371,18 @@
                                 <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
                                     <span class="text-white font-bold text-lg md:text-xl">3</span>
                                 </div>
-                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
-                                    data-en="Pair Your Device"
-                                    data-hi="अपना डिवाइस पेयर करें"
-                                    data-mr="तुमचे डिव्हाइस पेअर करा">
-                                    Pair Your Device
-                                </h3>
+                                <div class="flex items-center flex-wrap gap-2">
+                                    <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                        data-en="Pair Your Device"
+                                        data-hi="अपना डिवाइस पेयर करें"
+                                        data-mr="तुमचे डिव्हाइस पेअर करा">
+                                        Pair Your Device
+                                    </h3>
+                                    <button class="voice-btn rounded-full shadow-lg inline-flex items-center justify-center" onclick="toggleSpeakStep(2, this)">
+                                        <i class="fas fa-volume-up text-sm mr-2"></i>
+                                        <span data-en="Speak" data-hi="सुनें" data-mr="ऐका">Speak</span>
+                                    </button>
+                                </div>
                             </div>
                             <p class="text-base text-gray-600 mb-3 md:mb-4"
                                data-en="Make sure your Bluetooth device (headphones, speaker) is in pairing mode. Your phone will show available devices. Tap on your device name to connect."
@@ -368,7 +397,6 @@
                     </div>
                 </div>
 
-                <!-- Step 4 -->
                 <div class="step-card warm-card p-3 md:p-5">
                     <div class="step-content">
                         <div class="step-text">
@@ -376,12 +404,18 @@
                                 <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
                                     <span class="text-white font-bold text-lg md:text-xl">4</span>
                                 </div>
-                                <h3 class="text-lg md:text-xl font-bold text-gray-900"
-                                    data-en="Connected Successfully"
-                                    data-hi="सफलतापूर्वक कनेक्ट हो गया"
-                                    data-mr="यशस्वीरित्या कनेक्ट झाले">
-                                    Connected Successfully
-                                </h3>
+                                <div class="flex items-center flex-wrap gap-2">
+                                    <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                                        data-en="Connected Successfully"
+                                        data-hi="सफलतापूर्वक कनेक्ट हो गया"
+                                        data-mr="यशस्वीरित्या कनेक्ट झाले">
+                                        Connected Successfully
+                                    </h3>
+                                    <button class="voice-btn rounded-full shadow-lg inline-flex items-center justify-center" onclick="toggleSpeakStep(3, this)">
+                                        <i class="fas fa-volume-up text-sm mr-2"></i>
+                                        <span data-en="Speak" data-hi="सुनें" data-mr="ऐका">Speak</span>
+                                    </button>
+                                </div>
                             </div>
                             <p class="text-base text-gray-600 mb-3 md:mb-4"
                                data-en="Once connected, you'll see 'Connected' next to the device name. You can now use your Bluetooth device!"
@@ -401,19 +435,24 @@
 
     </main>
 
-    <!-- Footer -->
     <footer class="bg-gray-900 text-white py-12">
         <div class="container mx-auto px-6 text-center">
             <p class="extra-large-text"
-               data-en="© 2025 Tech Sathi. Made with ❤️ for our beloved seniors."
-               data-hi="© 2025 टेक साथी। हमारे प्रिय बुजुर्गों के लिए ❤️ से बनाया गया।"
-               data-mr="© 2025 टेक साथी. आमच्या प्रिय ज्येष्ठांसाठी ❤️ सह बनवले.">
+               data-en="© 2024 Tech Sathi. Made with ❤️ for our beloved seniors."
+               data-hi="© 2024 टेक साथी। हमारे प्रिय बुजुर्गों के लिए ❤️ से बनाया गया।"
+               data-mr="© 2024 टेक साथी. आमच्या प्रिय ज्येष्ठांसाठी ❤️ सह बनवले.">
                 © 2024 Tech Sathi. Made with ❤️ for our beloved seniors.
             </p>
         </div>
     </footer>
 
     <script>
+        // State management (no localStorage)
+        let appState = {
+            language: 'en',
+            seniorMode: false
+        };
+
         // ========== GALAXY ORB CURSOR ==========
         const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
         const followingOrb = document.getElementById('following-orb');
@@ -488,18 +527,17 @@
             if (touch) createSparkle(touch.clientX, touch.clientY);
         }, { passive: true });
 
-        // ========== LANGUAGE SWITCHING ==========
+        // ========== LANGUAGE MANAGEMENT ==========
         function applyLanguage() {
-            const preferredLang = localStorage.getItem('preferredLang') || 'en';
+            const lang = appState.language;
             document.querySelectorAll('[data-en]').forEach(el => {
-                const text = el.getAttribute(`data-${preferredLang}`);
+                const text = el.getAttribute(`data-${lang}`);
                 if (text) {
                     el.textContent = text;
                 }
             });
         }
 
-        // Apply language on page load
         applyLanguage();
         document.addEventListener('DOMContentLoaded', applyLanguage);
 
@@ -507,36 +545,17 @@
         const seniorModeToggle = document.getElementById('toggle-senior-mode');
         const body = document.body;
 
-        // Load saved senior mode state
-        const isSeniorMode = localStorage.getItem('seniorMode') === 'true';
-        if (isSeniorMode) {
-            body.classList.add('senior-mode');
-            seniorModeToggle.style.backgroundColor = '#facc15';
-            updateSeniorModeTitle(true);
-        }
-
-        function updateSeniorModeTitle(isOn) {
-            const preferredLang = localStorage.getItem('preferredLang') || 'en';
-            const titles = {
-                'en': isOn ? 'Senior Mode ON' : 'Toggle Senior Mode',
-                'hi': isOn ? 'वरिष्ठ मोड चालू' : 'वरिष्ठ मोड टॉगल करें',
-                'mr': isOn ? 'ज्येष्ठ मोड चालू' : 'ज्येष्ठ मोड टॉगल करा'
-            };
-            seniorModeToggle.title = titles[preferredLang];
-        }
-
         seniorModeToggle.addEventListener('click', () => {
-            const isCurrentlySeniorMode = body.classList.contains('senior-mode');
-            if (isCurrentlySeniorMode) {
+            if (body.classList.contains('senior-mode')) {
                 body.classList.remove('senior-mode');
                 seniorModeToggle.style.backgroundColor = '#0aff99';
-                updateSeniorModeTitle(false);
-                localStorage.setItem('seniorMode', 'false');
+                seniorModeToggle.title = 'Toggle Senior Mode';
+                appState.seniorMode = false;
             } else {
                 body.classList.add('senior-mode');
                 seniorModeToggle.style.backgroundColor = '#facc15';
-                updateSeniorModeTitle(true);
-                localStorage.setItem('seniorMode', 'true');
+                seniorModeToggle.title = 'Senior Mode ON';
+                appState.seniorMode = true;
             }
         });
 
@@ -573,6 +592,74 @@
         window.addEventListener('scroll', updateProgressBar);
         window.addEventListener('DOMContentLoaded', updateProgressBar);
         window.addEventListener('resize', updateProgressBar);
+
+        // ========== TEXT-TO-SPEECH ==========
+        let synth = window.speechSynthesis;
+        let voices = [];
+
+        function loadVoices() {
+            voices = synth.getVoices();
+        }
+
+        loadVoices();
+        if (synth.onvoiceschanged !== undefined) {
+            synth.onvoiceschanged = loadVoices;
+        }
+
+        function getVoice(langCode) {
+            let preferredVoice = null;
+            switch(langCode) {
+                case 'hi':
+                    preferredVoice = voices.find(voice => voice.lang.includes('hi-IN'));
+                    break;
+                case 'mr':
+                    preferredVoice = voices.find(voice => voice.lang.includes('mr-IN'));
+                    break;
+                case 'en':
+                default:
+                    preferredVoice = voices.find(voice => voice.lang.includes('en-IN') || voice.lang.includes('en-US'));
+            }
+            return preferredVoice || voices.find(voice => voice.default);
+        }
+
+        function speakStep(stepNumber) {
+            const preferredLang = appState.language;
+            const stepCards = document.querySelectorAll('.step-card');
+            const stepCard = stepCards[stepNumber];
+            if (stepCard) {
+                const textElement = stepCard.querySelector('.step-text p');
+                const text = textElement.getAttribute(`data-${preferredLang}`);
+                const heading = stepCard.querySelector('.step-text h3').getAttribute(`data-${preferredLang}`);
+                if (text) {
+                    const utterance = new SpeechSynthesisUtterance(`${heading}. ${text}`);
+                    utterance.voice = getVoice(preferredLang);
+                    utterance.lang = utterance.voice ? utterance.voice.lang : preferredLang;
+                    utterance.rate = 0.85;
+                    synth.speak(utterance);
+                }
+            }
+        }
+
+        function toggleSpeakStep(stepNumber, button) {
+            if (synth.speaking) {
+                synth.cancel();
+                const icon = button.querySelector('i');
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-volume-up');
+                button.classList.remove('speaking');
+            } else {
+                speakStep(stepNumber);
+                const icon = button.querySelector('i');
+                icon.classList.remove('fa-volume-up');
+                icon.classList.add('fa-pause');
+                button.classList.add('speaking');
+                setTimeout(() => {
+                    icon.classList.remove('fa-pause');
+                    icon.classList.add('fa-volume-up');
+                    button.classList.remove('speaking');
+                }, 8000);
+            }
+        }
     </script>
 </body>
 </html>

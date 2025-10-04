@@ -566,18 +566,21 @@
             if (touch) createSparkle(touch.clientX, touch.clientY);
         }, { passive: true });
 
+        // Language retrieval and application - Updated to use consistent localStorage key
         function applyLanguage() {
-            const preferredLang = localStorage.getItem('preferredLang') || 'en';
+            const savedLanguage = localStorage.getItem('techSathiLanguage') || 'en';
             document.querySelectorAll('[data-en]').forEach(el => {
-                const text = el.getAttribute(`data-${preferredLang}`);
+                const text = el.getAttribute(`data-${savedLanguage}`);
                 if (text) {
                     el.textContent = text;
                 }
             });
         }
 
-        applyLanguage();
+        // Apply language on page load
         document.addEventListener('DOMContentLoaded', applyLanguage);
+        window.addEventListener('load', applyLanguage);
+        applyLanguage();
 
         const seniorModeToggle = document.getElementById('toggle-senior-mode');
         const body = document.body;
@@ -590,7 +593,7 @@
         }
 
         function updateSeniorModeTitle(isOn) {
-            const preferredLang = localStorage.getItem('preferredLang') || 'en';
+            const preferredLang = localStorage.getItem('techSathiLanguage') || 'en';
             const titles = {
                 'en': isOn ? 'Senior Mode ON' : 'Toggle Senior Mode',
                 'hi': isOn ? 'वरिष्ठ मोड चालू' : 'वरिष्ठ मोड टॉगल करें',
@@ -681,7 +684,7 @@
             }
             
             const utterance = new SpeechSynthesisUtterance(text);
-            const preferredLang = localStorage.getItem('preferredLang') || 'en';
+            const preferredLang = localStorage.getItem('techSathiLanguage') || 'en';
             utterance.voice = getVoice(preferredLang);
             utterance.lang = utterance.voice ? utterance.voice.lang : preferredLang;
             
@@ -702,7 +705,7 @@
         };
 
         function speakStep(stepNumber) {
-            const preferredLang = localStorage.getItem('preferredLang') || 'en';
+            const preferredLang = localStorage.getItem('techSathiLanguage') || 'en';
             const stepCard = document.querySelector(`.step-card:nth-of-type(${stepNumber})`);
             if (stepCard) {
                 const textElement = stepCard.querySelector('.step-text p');

@@ -1,12 +1,46 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
-<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>How to Set Ringtone - Tech Sathi</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com">
+  // ========== STEP-BY-STEP VOICE FUNCTIONS ==========
+  function speakStep(stepNumber) {
+    const preferredLang = localStorage.getItem('techSathiLanguage') || 'en';
+    const stepCards = document.querySelectorAll('.step-card');
+    const stepCard = stepCards[stepNumber];
+    if (stepCard) {
+      const textElement = stepCard.querySelector('.step-text p');
+      const text = textElement.getAttribute(`data-${preferredLang}`);
+      const heading = stepCard.querySelector('.step-text h3').getAttribute(`data-${preferredLang}`);
+      if (text) {
+        const utterance = new SpeechSynthesisUtterance(`${heading}. ${text}`);
+        utterance.voice = getVoice(preferredLang);
+        utterance.lang = utterance.voice ? utterance.voice.lang : preferredLang;
+        synth.speak(utterance);
+      }
+    }
+  }
+
+  function toggleSpeakStep(stepNumber, button) {
+    if (synth.speaking) {
+      synth.cancel();
+      const icon = button.querySelector('i');
+      icon.classList.remove('fa-pause');
+      icon.classList.add('fa-volume-up');
+    } else {
+      speakStep(stepNumber);
+      const icon = button.querySelector('i');
+      icon.classList.remove('fa-volume-up');
+      icon.classList.add('fa-pause');
+      setTimeout(() => {
+        icon.classList.remove('fa-pause');
+        icon.classList.add('fa-volume-up');
+      }, 6000);
+    }
+  }
+</script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
     <style>
       * {
@@ -75,6 +109,21 @@
         border-radius: 9999px; /* rounded-full */
         transition: all 0.3s ease;
         font-size: 0.875rem;
+      }
+
+      .voice-btn:hover {
+        background-color: #2563eb;
+        transform: scale(1.05);
+      }
+
+      .voice-btn.speaking {
+        background-color: #ef4444;
+        animation: pulse 1.5s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
       }
 
       .senior-mode {
@@ -272,186 +321,223 @@
   </section>
 
   <!-- Steps Section -->
-  <section class="mb-12 md:mb-16">
-    <h2 class="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-center text-gray-900"
-        data-en="Simple Steps to Set Your Ringtone"
-        data-hi="अपनी रिंगटोन सेट करने के सरल चरण"
-        data-mr="तुमची रिंगटोन सेट करण्याच्या सोप्या पायऱ्या">
-      Simple Steps to Set Your Ringtone
-    </h2>
-    
-    <div class="space-y-6 md:space-y-8">
+    <!-- Steps Section -->
+    <section class="mb-12 md:mb-16">
+      <h2 class="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-center text-gray-900"
+          data-en="Simple Steps to Set Your Ringtone"
+          data-hi="अपनी रिंगटोन सेट करने के सरल चरण"
+          data-mr="तुमची रिंगटोन सेट करण्याच्या सोप्या पायऱ्या">
+        Simple Steps to Set Your Ringtone
+      </h2>
       
-      <!-- Step 1 -->
-      <div class="step-card warm-card p-3 md:p-5" >
-        <div class="step-content" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
-          <div class="step-text">
-            <div class="flex items-center justify-center md:justify-start mb-4">
-              <div class="step-number rounded-full bg-[#6082B6] flex items-center justify-center mr-4 rounded-full flex items-center justify-center mr-4 shadow-lg">
-                <span class="text-white font-bold text-lg md:text-xl">1</span>
+      <div class="space-y-6 md:space-y-8">
+        
+        <!-- Step 1 -->
+        <div class="step-card warm-card p-3 md:p-5" >
+          <div class="step-content" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <div class="step-text">
+              <div class="flex items-center justify-center md:justify-start mb-4">
+                <div class="step-number rounded-full bg-[#6082B6] flex items-center justify-center mr-4 rounded-full flex items-center justify-center mr-4 shadow-lg">
+                  <span class="text-white font-bold text-lg md:text-xl">1</span>
+                </div>
+                <div class="flex items-center">
+                  <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                    data-en="Open Settings"
+                    data-hi="सेटिंग्स खोलें"
+                    data-mr="सेटिंग्ज उघडा">
+                  Open Settings
+                </h3>
+                  <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto ml-2" onclick="toggleSpeakStep(0, this)">
+                    <i class="fas fa-volume-up text-sm mr-2"></i>
+                    <span data-en="Click to Speak Step 1" data-hi="चरण 1 सनन क लए कलक कर" data-mr="पयर 1 ऐकणयसठ कलक कर">Click to Speak Step 1</span>
+                  </button>
+                </div>
               </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900"
-                  data-en="Open Settings"
-                  data-hi="सेटिंग्स खोलें"
-                  data-mr="सेटिंग्ज उघडा">
-                Open Settings
-              </h3>
+              <p class="extra-large-text text-gray-600 mb-4"
+                 data-en="Find and tap the Settings app on your phone. It usually looks like a gear icon and can be found on your home screen or in the app drawer."
+                 data-hi="अपने फोन पर सेटिंग्स ऐप खोजें और टैप करें। यह आमतौर पर गियर आइकन जैसा दिखता है और आपकी होम स्क्रीन या ऐप ड्रॉअर में मिल सकता है।"
+                 data-mr="तुमच्या फोनवर सेटिंग्ज अॅप शोधा आणि टॅप करा. हे सामान्यतः गियर आयकॉनसारखे दिसते आणि तुमच्या होम स्क्रीनवर किंवा अॅप ड्रॉवरमध्ये आढळू शकते.">
+                Find and tap the Settings app on your phone. It usually looks like a gear icon and can be found on your home screen or in the app drawer.
+              </p>
             </div>
-            <p class="extra-large-text text-gray-600 mb-4"
-               data-en="Find and tap the Settings app on your phone. It usually looks like a gear icon and can be found on your home screen or in the app drawer."
-               data-hi="अपने फोन पर सेटिंग्स ऐप खोजें और टैप करें। यह आमतौर पर गियर आइकन जैसा दिखता है और आपकी होम स्क्रीन या ऐप ड्रॉअर में मिल सकता है।"
-               data-mr="तुमच्या फोनवर सेटिंग्ज अॅप शोधा आणि टॅप करा. हे सामान्यतः गियर आयकॉनसारखे दिसते आणि तुमच्या होम स्क्रीनवर किंवा अॅप ड्रॉवरमध्ये आढळू शकते.">
-              Find and tap the Settings app on your phone. It usually looks like a gear icon and can be found on your home screen or in the app drawer.
-            </p>
-          </div>
-          <div class="step-image-container">
-            <img src="images/ringtone1.jpg" alt="Step 1: Open Settings" class="step-image" style="width: 100%; height: auto; border-radius: 1rem; margin-top: 1rem;">
+            <div class="step-image-container">
+              <img src="images/ringtone1.jpg" alt="Step 1: Open Settings" class="step-image" style="width: 100%; height: auto; border-radius: 1rem; margin-top: 1rem;">
+            </div>
           </div>
         </div>
-      </div>
-
-      <!-- Step 2 -->
-      <div class="step-card warm-card p-3 md:p-5" >
-        <div class="step-content" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
-          <div class="step-text">
-            <div class="flex items-center justify-center md:justify-start mb-4">
-              <div class="step-number rounded-full bg-[#6082B6] flex items-center justify-center mr-4 rounded-full flex items-center justify-center mr-4 shadow-lg">
-                <span class="text-white font-bold text-lg md:text-xl">2</span>
+  
+        <!-- Step 2 -->
+        <div class="step-card warm-card p-3 md:p-5" >
+          <div class="step-content" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <div class="step-text">
+              <div class="flex items-center justify-center md:justify-start mb-4">
+                <div class="step-number rounded-full bg-[#6082B6] flex items-center justify-center mr-4 rounded-full flex items-center justify-center mr-4 shadow-lg">
+                  <span class="text-white font-bold text-lg md:text-xl">2</span>
+                </div>
+                <div class="flex items-center">
+                  <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                    data-en="Go to Sound & Vibration"
+                    data-hi="साउंड और वाइब्रेशन पर जाएं"
+                    data-mr="साउंड आणि व्हायब्रेशनवर जा">
+                  Go to Sound & Vibration
+                </h3>
+                  <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto ml-2" onclick="toggleSpeakStep(1, this)">
+                    <i class="fas fa-volume-up text-sm mr-2"></i>
+                    <span data-en="Click to Speak Step 2" data-hi="चरण 2 सनन क लए कलक कर" data-mr="पयर 2 ऐकणयसठ कलक कर">Click to Speak Step 2</span>
+                  </button>
+                </div>
               </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900"
-                  data-en="Go to Sound & Vibration"
-                  data-hi="साउंड और वाइब्रेशन पर जाएं"
-                  data-mr="साउंड आणि व्हायब्रेशनवर जा">
-                Go to Sound & Vibration
-              </h3>
+              <p class="extra-large-text text-gray-600 mb-4"
+                 data-en="In Settings, scroll down and tap on 'Sound & vibration' or simply 'Sound'. Different phones may have slightly different names for this option."
+                 data-hi="सेटिंग्स में, नीचे स्क्रॉल करें और 'साउंड और वाइब्रेशन' या बस 'साउंड' पर टैप करें। विभिन्न फोनों में इस विकल्प के लिए थोड़े अलग नाम हो सकते हैं।"
+                 data-mr="सेटिंग्जमध्ये, खाली स्क्रोल करा आणि 'साउंड आणि व्हायब्रेशन' किंवा फक्त 'साउंड' वर टॅप करा. वेगवेगळ्या फोनमध्ये या पर्यायासाठी थोडी वेगळी नावे असू शकतात.">
+                In Settings, scroll down and tap on 'Sound & vibration' or simply 'Sound'. Different phones may have slightly different names for this option.
+              </p>
             </div>
-            <p class="extra-large-text text-gray-600 mb-4"
-               data-en="In Settings, scroll down and tap on 'Sound & vibration' or simply 'Sound'. Different phones may have slightly different names for this option."
-               data-hi="सेटिंग्स में, नीचे स्क्रॉल करें और 'साउंड और वाइब्रेशन' या बस 'साउंड' पर टैप करें। विभिन्न फोनों में इस विकल्प के लिए थोड़े अलग नाम हो सकते हैं।"
-               data-mr="सेटिंग्जमध्ये, खाली स्क्रोल करा आणि 'साउंड आणि व्हायब्रेशन' किंवा फक्त 'साउंड' वर टॅप करा. वेगवेगळ्या फोनमध्ये या पर्यायासाठी थोडी वेगळी नावे असू शकतात.">
-              In Settings, scroll down and tap on 'Sound & vibration' or simply 'Sound'. Different phones may have slightly different names for this option.
-            </p>
-          </div>
-          <div class="step-image-container">
-            <img src="images/ringtone2.jpg" alt="Step 2: Sound & Vibration" class="step-image" style="width: 100%; height: auto; border-radius: 1rem; margin-top: 1rem;">
+            <div class="step-image-container">
+              <img src="images/ringtone2.jpg" alt="Step 2: Sound & Vibration" class="step-image" style="width: 100%; height: auto; border-radius: 1rem; margin-top: 1rem;">
+            </div>
           </div>
         </div>
-      </div>
-
-      <!-- Step 3 -->
-      <div class="step-card warm-card p-3 md:p-5" >
-        <div class="step-content" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
-          <div class="step-text">
-            <div class="flex items-center justify-center md:justify-start mb-4">
-              <div class="step-number rounded-full bg-[#6082B6] flex items-center justify-center mr-4 rounded-full flex items-center justify-center mr-4 shadow-lg">
-                <span class="text-white font-bold text-lg md:text-xl">3</span>
+  
+        <!-- Step 3 -->
+        <div class="step-card warm-card p-3 md:p-5" >
+          <div class="step-content" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <div class="step-text">
+              <div class="flex items-center justify-center md:justify-start mb-4">
+                <div class="step-number rounded-full bg-[#6082B6] flex items-center justify-center mr-4 rounded-full flex items-center justify-center mr-4 shadow-lg">
+                  <span class="text-white font-bold text-lg md:text-xl">3</span>
+                </div>
+                <div class="flex items-center">
+                  <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                    data-en="Select Phone Ringtone"
+                    data-hi="फोन रिंगटोन चुनें"
+                    data-mr="फोन रिंगटोन निवडा">
+                  Select Phone Ringtone
+                </h3>
+                  <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto ml-2" onclick="toggleSpeakStep(2, this)">
+                    <i class="fas fa-volume-up text-sm mr-2"></i>
+                    <span data-en="Click to Speak Step 3" data-hi="चरण 3 सनन क लए कलक कर" data-mr="पयर 3 ऐकणयसठ कलक कर">Click to Speak Step 3</span>
+                  </button>
+                </div>
               </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900"
-                  data-en="Select Phone Ringtone"
-                  data-hi="फोन रिंगटोन चुनें"
-                  data-mr="फोन रिंगटोन निवडा">
-                Select Phone Ringtone
-              </h3>
+              <p class="extra-large-text text-gray-600 mb-4"
+                 data-en="Tap on 'Phone ringtone' or just 'Ringtone'. This will open the list of available ringtones on your phone. Some phones may also show 'SIM 1 ringtone' or 'SIM 2 ringtone' if you have a dual SIM phone."
+                 data-hi="'फोन रिंगटोन' या सिर्फ 'रिंगटोन' पर टैप करें। यह आपके फोन पर उपलब्ध रिंगटोन की सूची खोल देगा। कुछ फोन 'SIM 1 रिंगटोन' या 'SIM 2 रिंगटोन' भी दिखा सकते हैं यदि आपके पास ड्यूल सिम फोन है।"
+                 data-mr="'फोन रिंगटोन' किंवा फक्त 'रिंगटोन' वर टॅप करा. हे तुमच्या फोनवर उपलब्ध रिंगटोनची यादी उघडेल. काही फोन 'SIM 1 रिंगटोन' किंवा 'SIM 2 रिंगटोन' देखील दाखवू शकतात जर तुमच्याकडे ड्युअल सिम फोन असेल.">
+                Tap on 'Phone ringtone' or just 'Ringtone'. This will open the list of available ringtones on your phone. Some phones may also show 'SIM 1 ringtone' or 'SIM 2 ringtone' if you have a dual SIM phone.
+              </p>
             </div>
-            <p class="extra-large-text text-gray-600 mb-4"
-               data-en="Tap on 'Phone ringtone' or just 'Ringtone'. This will open the list of available ringtones on your phone. Some phones may also show 'SIM 1 ringtone' or 'SIM 2 ringtone' if you have a dual SIM phone."
-               data-hi="'फोन रिंगटोन' या सिर्फ 'रिंगटोन' पर टैप करें। यह आपके फोन पर उपलब्ध रिंगटोन की सूची खोल देगा। कुछ फोन 'SIM 1 रिंगटोन' या 'SIM 2 रिंगटोन' भी दिखा सकते हैं यदि आपके पास ड्यूल सिम फोन है।"
-               data-mr="'फोन रिंगटोन' किंवा फक्त 'रिंगटोन' वर टॅप करा. हे तुमच्या फोनवर उपलब्ध रिंगटोनची यादी उघडेल. काही फोन 'SIM 1 रिंगटोन' किंवा 'SIM 2 रिंगटोन' देखील दाखवू शकतात जर तुमच्याकडे ड्युअल सिम फोन असेल.">
-              Tap on 'Phone ringtone' or just 'Ringtone'. This will open the list of available ringtones on your phone. Some phones may also show 'SIM 1 ringtone' or 'SIM 2 ringtone' if you have a dual SIM phone.
-            </p>
-          </div>
-          <div class="step-image-container">
-            <img src="images/ringtone3.jpg" alt="Step 3: Phone Ringtone" class="step-image" style="width: 100%; height: auto; border-radius: 1rem; margin-top: 1rem;">
+            <div class="step-image-container">
+              <img src="images/ringtone3.jpg" alt="Step 3: Phone Ringtone" class="step-image" style="width: 100%; height: auto; border-radius: 1rem; margin-top: 1rem;">
+            </div>
           </div>
         </div>
-      </div>
-
-      <!-- Step 4 -->
-      <div class="step-card warm-card p-3 md:p-5" >
-        <div class="step-content" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
-          <div class="step-text">
-            <div class="flex items-center justify-center md:justify-start mb-4">
-              <div class="step-number rounded-full bg-[#6082B6] flex items-center justify-center mr-4 rounded-full flex items-center justify-center mr-4 shadow-lg">
-                <span class="text-white font-bold text-lg md:text-xl">4</span>
+  
+        <!-- Step 4 -->
+        <div class="step-card warm-card p-3 md:p-5" >
+          <div class="step-content" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <div class="step-text">
+              <div class="flex items-center justify-center md:justify-start mb-4">
+                <div class="step-number rounded-full bg-[#6082B6] flex items-center justify-center mr-4 rounded-full flex items-center justify-center mr-4 shadow-lg">
+                  <span class="text-white font-bold text-lg md:text-xl">4</span>
+                </div>
+                <div class="flex items-center">
+                  <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                    data-en="Choose Your Ringtone"
+                    data-hi="अपनी रिंगटोन चुनें"
+                    data-mr="तुमची रिंगटोन निवडा">
+                  Choose Your Ringtone
+                </h3>
+                  <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto ml-2" onclick="toggleSpeakStep(3, this)">
+                    <i class="fas fa-volume-up text-sm mr-2"></i>
+                    <span data-en="Click to Speak Step 4" data-hi="चरण 4 सनन क लए कलक कर" data-mr="पयर 4 ऐकणयसठ कलक कर">Click to Speak Step 4</span>
+                  </button>
+                </div>
               </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900"
-                  data-en="Choose Your Ringtone"
-                  data-hi="अपनी रिंगटोन चुनें"
-                  data-mr="तुमची रिंगटोन निवडा">
-                Choose Your Ringtone
-              </h3>
+              <p class="extra-large-text text-gray-600 mb-4"
+                 data-en="You'll see a list of pre-installed ringtones. Tap on any ringtone to hear a preview. Choose the one you like best. The sound will play so you can decide if you like it."
+                 data-hi="आपको पहले से इंस्टॉल की गई रिंगटोन की एक सूची दिखाई देगी। किसी भी रिंगटोन पर टैप करके पूर्वावलोकन सुनें। जो आपको सबसे अच्छा लगे उसे चुनें। ध्वनि बजेगी ताकि आप तय कर सकें कि आपको यह पसंद है या नहीं।"
+                 data-mr="तुम्हाला आधीपासून इंस्टॉल केलेल्या रिंगटोनची यादी दिसेल. कोणत्याही रिंगटोनवर टॅप करून पूर्वावलोकन ऐका. तुम्हाला सर्वात चांगली वाटणारी निवडा. ध्वनी वाजेल जेणेकरून तुम्ही ठरवू शकाल की तुम्हाला ते आवडते की नाही.">
+                You'll see a list of pre-installed ringtones. Tap on any ringtone to hear a preview. Choose the one you like best. The sound will play so you can decide if you like it.
+              </p>
             </div>
-            <p class="extra-large-text text-gray-600 mb-4"
-               data-en="You'll see a list of pre-installed ringtones. Tap on any ringtone to hear a preview. Choose the one you like best. The sound will play so you can decide if you like it."
-               data-hi="आपको पहले से इंस्टॉल की गई रिंगटोन की एक सूची दिखाई देगी। किसी भी रिंगटोन पर टैप करके पूर्वावलोकन सुनें। जो आपको सबसे अच्छा लगे उसे चुनें। ध्वनि बजेगी ताकि आप तय कर सकें कि आपको यह पसंद है या नहीं।"
-               data-mr="तुम्हाला आधीपासून इंस्टॉल केलेल्या रिंगटोनची यादी दिसेल. कोणत्याही रिंगटोनवर टॅप करून पूर्वावलोकन ऐका. तुम्हाला सर्वात चांगली वाटणारी निवडा. ध्वनी वाजेल जेणेकरून तुम्ही ठरवू शकाल की तुम्हाला ते आवडते की नाही.">
-              You'll see a list of pre-installed ringtones. Tap on any ringtone to hear a preview. Choose the one you like best. The sound will play so you can decide if you like it.
-            </p>
-          </div>
-          <div class="step-image-container">
-            <img src="images/ringtone4.jpg" alt="Step 4: Choose Ringtone" class="step-image" style="width: 100%; height: auto; border-radius: 1rem; margin-top: 1rem;">
+            <div class="step-image-container">
+              <img src="images/ringtone4.jpg" alt="Step 4: Choose Ringtone" class="step-image" style="width: 100%; height: auto; border-radius: 1rem; margin-top: 1rem;">
+            </div>
           </div>
         </div>
-      </div>
-
-      <!-- Step 5 -->
-      <div class="step-card warm-card p-3 md:p-5" >
-        <div class="step-content" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
-          <div class="step-text">
-            <div class="flex items-center justify-center md:justify-start mb-4">
-              <div class="step-number rounded-full bg-[#6082B6] flex items-center justify-center mr-4 rounded-full flex items-center justify-center mr-4 shadow-lg">
-                <span class="text-white font-bold text-lg md:text-xl">5</span>
+  
+        <!-- Step 5 -->
+        <div class="step-card warm-card p-3 md:p-5" >
+          <div class="step-content" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <div class="step-text">
+              <div class="flex items-center justify-center md:justify-start mb-4">
+                <div class="step-number rounded-full bg-[#6082B6] flex items-center justify-center mr-4 rounded-full flex items-center justify-center mr-4 shadow-lg">
+                  <span class="text-white font-bold text-lg md:text-xl">5</span>
+                </div>
+                <div class="flex items-center">
+                  <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                    data-en="Add Custom Ringtone (Optional)"
+                    data-hi="कस्टम रिंगटोन जोड़ें (वैकल्पिक)"
+                    data-mr="कस्टम रिंगटोन जोडा (पर्यायी)">
+                  Add Custom Ringtone (Optional)
+                </h3>
+                  <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto ml-2" onclick="toggleSpeakStep(4, this)">
+                    <i class="fas fa-volume-up text-sm mr-2"></i>
+                    <span data-en="Click to Speak Step 5" data-hi="चरण 5 सनन क लए कलक कर" data-mr="पयर 5 ऐकणयसठ कलक कर">Click to Speak Step 5</span>
+                  </button>
+                </div>
               </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900"
-                  data-en="Add Custom Ringtone (Optional)"
-                  data-hi="कस्टम रिंगटोन जोड़ें (वैकल्पिक)"
-                  data-mr="कस्टम रिंगटोन जोडा (पर्यायी)">
-                Add Custom Ringtone (Optional)
-              </h3>
+              <p class="extra-large-text text-gray-600 mb-4"
+                 data-en="If you have a custom sound file and want to use it as a ringtone, look for a '+' icon or 'Add ringtone' button at the top or bottom of the list. Tap it to browse your phone's files and select your custom sound. Not all phones have this feature."
+                 data-hi="यदि आपके पास एक कस्टम साउंड फ़ाइल है और आप इसे रिंगटोन के रूप में उपयोग करना चाहते हैं, तो सूची के शीर्ष या नीचे '+' आइकन या 'रिंगटोन जोड़ें' बटन देखें। अपने फोन की फ़ाइलों को ब्राउज़ करने और अपनी कस्टम साउंड चुनने के लिए इस पर टैप करें। सभी फोनों में यह सुविधा नहीं होती है।"
+                 data-mr="जर तुमच्याकडे कस्टम साउंड फाइल असेल आणि तुम्हाला ती रिंगटोन म्हणून वापरायची असेल, तर यादीच्या वरच्या किंवा खालच्या बाजूला '+' चिन्ह किंवा 'रिंगटोन जोडा' बटण शोधा. तुमच्या फोनच्या फाइल्स ब्राउझ करण्यासाठी आणि तुमचा कस्टम साउंड निवडण्यासाठी त्यावर टॅप करा. सर्व फोनमध्ये हे वैशिष्ट्य नसते.">
+                If you have a custom sound file and want to use it as a ringtone, look for a '+' icon or 'Add ringtone' button at the top or bottom of the list. Tap it to browse your phone's files and select your custom sound. Not all phones have this feature.
+              </p>
             </div>
-            <p class="extra-large-text text-gray-600 mb-4"
-               data-en="If you have a custom sound file and want to use it as a ringtone, look for a '+' icon or 'Add ringtone' button at the top or bottom of the list. Tap it to browse your phone's files and select your custom sound. Not all phones have this feature."
-               data-hi="यदि आपके पास एक कस्टम साउंड फ़ाइल है और आप इसे रिंगटोन के रूप में उपयोग करना चाहते हैं, तो सूची के शीर्ष या नीचे '+' आइकन या 'रिंगटोन जोड़ें' बटन देखें। अपने फोन की फ़ाइलों को ब्राउज़ करने और अपनी कस्टम साउंड चुनने के लिए इस पर टैप करें। सभी फोनों में यह सुविधा नहीं होती है।"
-               data-mr="जर तुमच्याकडे कस्टम साउंड फाइल असेल आणि तुम्हाला ती रिंगटोन म्हणून वापरायची असेल, तर यादीच्या वरच्या किंवा खालच्या बाजूला '+' चिन्ह किंवा 'रिंगटोन जोडा' बटण शोधा. तुमच्या फोनच्या फाइल्स ब्राउझ करण्यासाठी आणि तुमचा कस्टम साउंड निवडण्यासाठी त्यावर टॅप करा. सर्व फोनमध्ये हे वैशिष्ट्य नसते.">
-              If you have a custom sound file and want to use it as a ringtone, look for a '+' icon or 'Add ringtone' button at the top or bottom of the list. Tap it to browse your phone's files and select your custom sound. Not all phones have this feature.
-            </p>
-          </div>
-          <div class="step-image-container">
-            <img src="images/ringtone5.jpg" alt="Step 5: Add Custom Ringtone" class="step-image" style="width: 100%; height: auto; border-radius: 1rem; margin-top: 1rem;">
+            <div class="step-image-container">
+              <img src="images/ringtone5.jpg" alt="Step 5: Add Custom Ringtone" class="step-image" style="width: 100%; height: auto; border-radius: 1rem; margin-top: 1rem;">
+            </div>
           </div>
         </div>
-      </div>
-
-      <!-- Step 6 -->
-      <div class="step-card warm-card p-3 md:p-5" >
-        <div class="step-content" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
-          <div class="step-text">
-            <div class="flex items-center justify-center md:justify-start mb-4">
-              <div class="step-number rounded-full bg-[#6082B6] flex items-center justify-center mr-4 rounded-full flex items-center justify-center mr-4 shadow-lg">
-                <span class="text-white font-bold text-lg md:text-xl">6</span>
+  
+        <!-- Step 6 -->
+        <div class="step-card warm-card p-3 md:p-5" >
+          <div class="step-content" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <div class="step-text">
+              <div class="flex items-center justify-center md:justify-start mb-4">
+                <div class="step-number rounded-full bg-[#6082B6] flex items-center justify-center mr-4 rounded-full flex items-center justify-center mr-4 shadow-lg">
+                  <span class="text-white font-bold text-lg md:text-xl">6</span>
+                </div>
+                <div class="flex items-center">
+                  <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                    data-en="Save Your Choice"
+                    data-hi="अपनी पसंद सहेजें"
+                    data-mr="तुमची निवड जतन करा">
+                  Save Your Choice
+                </h3>
+                  <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto ml-2" onclick="toggleSpeakStep(5, this)">
+                    <i class="fas fa-volume-up text-sm mr-2"></i>
+                    <span data-en="Click to Speak Step 6" data-hi="चरण 6 सनन क लए कलक कर" data-mr="पयर 6 ऐकणयसठ कलक कर">Click to Speak Step 6</span>
+                  </button>
+                </div>
               </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900"
-                  data-en="Save Your Choice"
-                  data-hi="अपनी पसंद सहेजें"
-                  data-mr="तुमची निवड जतन करा">
-                Save Your Choice
-              </h3>
+              <p class="extra-large-text text-gray-600 mb-4"
+                 data-en="Once you've selected your preferred ringtone, tap 'Save' or 'OK' to confirm your choice. Your new ringtone is now set and will play for all incoming calls!"
+                 data-hi="एक बार जब आप अपनी पसंदीदा रिंगटोन चुन लेते हैं, तो अपनी पसंद की पुष्टि करने के लिए 'सेव' या 'ओके' टैप करें। आपकी नई रिंगटोन अब सेट हो गई है और सभी आने वाली कॉल के लिए बजेगी!"
+                 data-mr="एकदा तुम्ही तुमची पसंतीची रिंगटोन निवडली की, तुमची निवड निश्चित करण्यासाठी 'सेव्ह' किंवा 'ओके' वर टॅप करा. तुमची नवीन रिंगटोन आता सेट झाली आहे आणि सर्व येणाऱ्या कॉलसाठी वाजेल!">
+                Once you've selected your preferred ringtone, tap 'Save' or 'OK' to confirm your choice. Your new ringtone is now set and will play for all incoming calls!
+              </p>
             </div>
-            <p class="extra-large-text text-gray-600 mb-4"
-               data-en="Once you've selected your preferred ringtone, tap 'Save' or 'OK' to confirm your choice. Your new ringtone is now set and will play for all incoming calls!"
-               data-hi="एक बार जब आप अपनी पसंदीदा रिंगटोन चुन लेते हैं, तो अपनी पसंद की पुष्टि करने के लिए 'सेव' या 'ओके' टैप करें। आपकी नई रिंगटोन अब सेट हो गई है और सभी आने वाली कॉल के लिए बजेगी!"
-               data-mr="एकदा तुम्ही तुमची पसंतीची रिंगटोन निवडली की, तुमची निवड निश्चित करण्यासाठी 'सेव्ह' किंवा 'ओके' वर टॅप करा. तुमची नवीन रिंगटोन आता सेट झाली आहे आणि सर्व येणाऱ्या कॉलसाठी वाजेल!">
-              Once you've selected your preferred ringtone, tap 'Save' or 'OK' to confirm your choice. Your new ringtone is now set and will play for all incoming calls!
-            </p>
-          </div>
-          <div class="step-image-container">
-            <img src="images/ringtone6.jpg" alt="Step 6: Save Your Choice" class="step-image" style="width: 100%; height: auto; border-radius: 1rem; margin-top: 1rem;">
+            <div class="step-image-container">
+              <img src="images/ringtone6.jpg" alt="Step 6: Save Your Choice" class="step-image" style="width: 100%; height: auto; border-radius: 1rem; margin-top: 1rem;">
+            </div>
           </div>
         </div>
+  
       </div>
-
-    </div>
-  </section>
+    </section>
 
   <!-- Tips Section -->
   <section class="mb-12">
@@ -589,9 +675,20 @@
     });
   }
 
-  window.addEventListener('DOMContentLoaded', () => {
-    updateLanguage(currentLanguage);
-  });
+  // Language retrieval and application
+  function applyLanguage() {
+    const savedLanguage = localStorage.getItem('techSathiLanguage') || 'en';
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const text = el.getAttribute(`data-${savedLanguage}`);
+      if (text) {
+        el.textContent = text;
+      }
+    });
+  }
+  
+  document.addEventListener('DOMContentLoaded', applyLanguage);
+  window.addEventListener('load', applyLanguage);
+  applyLanguage();
 
   // ========== SENIOR MODE TOGGLE ==========
   const seniorModeToggle = document.getElementById('toggle-senior-mode');
@@ -745,6 +842,42 @@
       pauseVoiceBtn.title = 'Pause Voice';
     }
   });
+
+  // ========== STEP-BY-STEP VOICE FUNCTIONS ==========
+  function speakStep(stepNumber) {
+    const preferredLang = localStorage.getItem('techSathiLanguage') || 'en';
+    const stepCards = document.querySelectorAll('.step-card');
+    const stepCard = stepCards[stepNumber];
+    if (stepCard) {
+      const textElement = stepCard.querySelector('.step-text p');
+      const text = textElement.getAttribute(`data-${preferredLang}`);
+      const heading = stepCard.querySelector('.step-text h3').getAttribute(`data-${preferredLang}`);
+      if (text) {
+        const utterance = new SpeechSynthesisUtterance(`${heading}. ${text}`);
+        utterance.voice = getVoice(preferredLang);
+        utterance.lang = utterance.voice ? utterance.voice.lang : preferredLang;
+        synth.speak(utterance);
+      }
+    }
+  }
+
+  function toggleSpeakStep(stepNumber, button) {
+    if (synth.speaking) {
+      synth.cancel();
+      const icon = button.querySelector('i');
+      icon.classList.remove('fa-pause');
+      icon.classList.add('fa-volume-up');
+    } else {
+      speakStep(stepNumber);
+      const icon = button.querySelector('i');
+      icon.classList.remove('fa-volume-up');
+      icon.classList.add('fa-pause');
+      setTimeout(() => {
+        icon.classList.remove('fa-pause');
+        icon.classList.add('fa-volume-up');
+      }, 6000);
+    }
+  }
 </script>
 
 </body>

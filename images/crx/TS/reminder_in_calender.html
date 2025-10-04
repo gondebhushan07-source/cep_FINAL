@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-en="How to Use Google App for Reminders - Tech Sathi"
+         data-hi="Google ऐप का उपयोग करके रिमाइंडर कैसे सेट करें - टेक साथी"
+         data-mr="Google अ‍ॅप वापरून स्मरणपत्र कसे सेट करावे - टेक साथी">
+    How to Use Google App for Reminders - Tech Sathi
+  </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ... [Your full CSS from above remains unchanged] ... */
+    * {
+      font-family: 'Inter', Arial, sans-serif;
+    }
+
+    /* Background */
+    .warm-bg {
+      background: linear-gradient(135deg, #fef7cd 0%, #fce4ec 50%, #e8f5e8 100%);
+    }
+
+    /* Text */
+    .extra-large-text {
+      font-size: 1.125rem;
+      line-height: 1.75;
+    }
+
+    /* Buttons */
+    .large-button {
+      min-height: 3.5rem;
+      min-width: 3.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.75rem;
+    }
+
+    /* Voice Button */
+    .voice-button {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #000;
+      border: none;
+      border-radius: 0.5rem;
+      padding: 0.4rem 0.8rem;
+      margin-left: 0.75rem;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .voice-button:hover {
+      background-color: #f59e0b;
+      transform: scale(1.05);
+    }
+    .voice-button:active {
+      transform: scale(0.95);
+    }
+    .voice-button.playing {
+      background-color: #ef4444;
+    }
+    .voice-button.playing:hover {
+      background-color: #dc2626;
+    }
+
+    /* Step Cards */
+    .step-card {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      transition: all 0.5s ease;
+      position: relative;
+      isolation: isolate;
+      color: #111827;
+      opacity: 0;
+      transform: translateY(20px);
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      padding: 1rem;
+    }
+    @media (min-width: 640px) {
+      .step-card { padding: 1.5rem; }
+    }
+    .step-card.animate-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Step Number */
+    .step-number {
+      width: 2.5rem;
+      height: 2.5rem;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    /* Step Image */
+    .step-image {
+      display: inline-block;
+      vertical-align: top;
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      border-radius: 0.375rem;
+      margin: 0.5rem 0 0.75rem 1rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      float: right;
+    }
+
+    /* Clearfix */
+    .step-clearfix::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+
+    /* Fixed Buttons */
+    .fixed-buttons {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    /* Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      z-index: 1000;
+      transition: width 0.3s ease;
+    }
+
+    /* Header */
+    header {
+      padding: 1rem;
+    }
+    @media (min-width: 640px) {
+      header { padding: 1.5rem 2rem; }
+    }
+    @media (min-width: 1024px) {
+      header { padding: 2rem 3rem; }
+    }
+
+    /* Main */
+    main {
+      padding: 1rem;
+    }
+    @media (min-width: 640px) {
+      main { padding: 1.5rem 2rem; }
+    }
+    @media (min-width: 1024px) {
+      main { padding: 2rem 3rem; }
+    }
+
+    /* Hero Background */
+    .hero-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      position: relative;
+    }
+
+    /* Animations */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.8s ease forwards;
+    }
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Senior Mode */
+    .senior-mode {
+      font-size: 1.6rem !important;
+      line-height: 1.7 !important;
+      background: #fefefe !important;
+      color: #111 !important;
+    }
+    .senior-mode h1 { font-size: 3.2rem !important; }
+    .senior-mode h2 { font-size: 2.6rem !important; }
+    .senior-mode h3 { font-size: 2.2rem !important; }
+    .senior-mode .extra-large-text { font-size: 1.6rem !important; }
+    .senior-mode button {
+      font-size: 1.8rem !important;
+      padding: 1.5rem 3rem !important;
+      min-height: 5rem !important;
+    }
+    .senior-mode .step-card {
+      background: white !important;
+      border: 2px solid #e5e7eb !important;
+      color: #111 !important;
+      transform: scale(1.05) !important;
+      padding: 1.5rem !important;
+    }
+    .senior-mode .step-card h2,
+    .senior-mode .step-card h3,
+    .senior-mode .step-card p,
+    .senior-mode .step-card ol,
+    .senior-mode .step-card li {
+      color: #111 !important;
+    }
+
+    /* Responsive Enhancements */
+    @media (min-width: 768px) {
+      .extra-large-text { font-size: 1.25rem; }
+      .large-button { min-height: 4rem; font-size: 1.1rem; padding: 1rem; }
+      .step-number { width: 3rem; height: 3rem; }
+    }
+    @media (min-width: 1024px) {
+      .extra-large-text { font-size: 1.375rem; }
+      .large-button { min-height: 4.5rem; font-size: 1.2rem; padding: 1.25rem; }
+      .step-number { width: 3.5rem; height: 3.5rem; }
+      .senior-mode h1 { font-size: 3.2rem !important; }
+      .senior-mode h2 { font-size: 2.6rem !important; }
+      .senior-mode h3 { font-size: 2.2rem !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="warm-bg min-h-screen">
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Fixed Buttons -->
+<div class="fixed-buttons">
+  <button id="toggle-senior-mode" 
+          class="large-button bg-indigo-600 hover:bg-indigo-700 text-white rounded-full shadow-lg transition-all duration-300" 
+          title="Toggle Senior Mode">
+    <i class="fas fa-universal-access text-xl"></i>
+  </button>
+  <button id="global-voice-btn" 
+          class="voice-button text-black rounded-full shadow-lg" 
+          title="Listen to All Instructions"
+          aria-label="Listen to All Instructions">
+    <i class="fas fa-volume-up text-xl"></i>
+  </button>
+</div>
+
+<!-- Header -->
+<header class="hero-bg text-white shadow-lg">
+  <div class="container mx-auto">
+    <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div class="flex items-center space-x-4">
+        <a href="index.html" class="hover:underline transition duration-300">
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold" data-en="Tech Sathi" data-hi="टेक साथी" data-mr="टेक साथी">Tech Sathi</h1>
+          <p class="text-blue-100 extra-large-text text-sm sm:text-base" data-en="Easy Tech for Everyone" data-hi="सबके लिए आसान तकनीक" data-mr="सर्वांसाठी सोपे तंत्रज्ञान">
+            Easy Tech for Everyone
+          </p>
+        </a>
+        <button onclick="history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300" title="Go Back">
+          <i class="fas fa-arrow-left text-xl"></i>
+        </button>
+      </div>
+      <div>
+        <p class="text-blue-100 extra-large-text text-center sm:text-right text-sm sm:text-base" data-en="Learn with simple step-by-step guides" data-hi="आसान चरण-दर-चरण गाइड के साथ सीखें" data-mr="सोप्या टप्प्याटप्प्याने मार्गदर्शकांसह शिका">
+          Learn with simple step-by-step guides
+        </p>
+      </div>
+    </div>
+    <div class="text-center fade-in-up mt-6">
+      <h2 class="text-xl md:text-2xl lg:text-3xl font-bold mb-2"
+          data-en="How to Use Google App for Reminders"
+          data-hi="Google ऐप का उपयोग करके रिमाइंडर कैसे सेट करें"
+          data-mr="Google अ‍ॅप वापरून स्मरणपत्र कसे सेट करावे">
+        How to Use Google App for Reminders
+      </h2>
+      <p class="text-blue-100 extra-large-text"
+         data-en="Never forget important tasks with simple reminders"
+         data-hi="सरल रिमाइंडर के साथ महत्वपूर्ण कार्यों को कभी न भूलें"
+         data-mr="सोप्या स्मरणपत्रांसह महत्वाची कामे कधीही विसरू नका">
+        Never forget important tasks with simple reminders
+      </p>
+    </div>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="container mx-auto flex-grow mb-12">
+  <!-- Intro Section -->
+  <section class="mb-8">
+    <div class="step-card rounded-2xl shadow-lg animate-in">
+      <div class="text-center">
+        <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-bell text-2xl text-white"></i>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4"
+            data-en="Set Up Your Personal Assistant"
+            data-hi="अपना व्यक्तिगत सहायक स्थापित करें"
+            data-mr="आपला वैयक्तिक सहाय्यक सेट करा">
+          Set Up Your Personal Assistant
+        </h2>
+        <p class="extra-large-text max-w-4xl mx-auto text-gray-600 mb-6"
+           data-en="Google Reminders help you stay organized and never miss important tasks. Set up time-based or location-based reminders with just a few taps!"
+           data-hi="Google रिमाइंडर आपको व्यवस्थित रहने और महत्वपूर्ण कार्यों को न भूलने में मदद करते हैं। कुछ ही टैप के साथ समय-आधारित या स्थान-आधारित रिमाइंडर सेट करें!"
+           data-mr="Google स्मरणपत्र तुम्हाला व्यवस्थित राहण्यास आणि महत्वाची कामे कधीही चुकवू न देण्यास मदत करतात. फक्त काही टॅपसह वेळ-आधारित किंवा स्थान-आधारित स्मरणपत्र सेट करा!">
+          Google Reminders help you stay organized and never miss important tasks. Set up time-based or location-based reminders with just a few taps!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section>
+    <h2 class="text-xl md:text-2xl font-bold mb-6 text-center text-gray-900"
+        data-en="Easy Steps to Create Google Reminders"
+        data-hi="Google रिमाइंडर बनाने के आसान चरण"
+        data-mr="Google स्मरणपत्र तयार करण्याच्या सोप्या पायऱ्या">
+      Easy Steps to Create Google Reminders
+    </h2>
+    <div class="space-y-6">
+      <!-- Step 1 -->
+      <div class="step-card rounded-2xl shadow-lg" style="animation-delay: 0.1s;">
+        <div class="step-container step-clearfix">
+          <div class="flex items-start mb-3">
+            <div class="step-number bg-blue-500 text-white font-bold text-lg mr-3">1</div>
+            <div class="flex-1">
+              <h3 class="font-semibold text-gray-900 inline" 
+                  data-en='Open Google. Tap the Google app icon, which resembles a red, yellow, green, and blue "G" on a white background.' 
+                  data-hi='Google खोलें। Google ऐप आइकन टैप करें, जो सफेद पृष्ठभूमि पर एक लाल, पीला, हरा और नीला "जी" है।' 
+                  data-mr='Google उघडा. Google अ‍ॅप आयकॉन टॅप करा, ज्याची आकृती स्वेत पार्श्वभूमीवर लाल, पिवळा, हिरवा आणि निळा "G" असते.'>
+                Open Google. Tap the Google app icon, which resembles a red, yellow, green, and blue "G" on a white background.
+              </h3>
+              <button class="voice-button align-middle ml-2" aria-label="Read step">
+                <i class="fas fa-play"></i>
+              </button>
+            </div>
+          </div>
+          <img src="images/everyday_tools/calender/cal1.jpg" alt="Step 1: Open Google App" class="step-image" />
+          <p class="mt-2 block" 
+             data-en="The Google app comes pre-installed on most Androids." 
+             data-hi="अधिकांश एंड्रॉइड पर Google ऐप पहले से इंस्टॉल होता है।" 
+             data-mr="अधिकांश Android वर Google अ‍ॅप आधीपासून इंस्टॉल केलेला असतो.">
+            The Google app comes pre-installed on most Androids.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-card rounded-2xl shadow-lg" style="animation-delay: 0.2s;">
+        <div class="step-container step-clearfix">
+          <div class="flex items-start mb-3">
+            <div class="step-number bg-green-500 text-white font-bold text-lg mr-3">2</div>
+            <div class="flex-1">
+              <h3 class="font-semibold text-gray-900 inline" 
+                  data-en='Tap ☰. It"s in the bottom-right corner of the screen. Doing so brings up the Settings menu.' 
+                  data-hi='☰ टैप करें। यह स्क्रीन के नीचे दाएं कोने में है। ऐसा करने से सेटिंग्स मेनू खुल जाता है।' 
+                  data-mr='☰ टॅप करा. हे स्क्रीनच्या तळाशी उजव्या कोपर्‍यात आहे. हे करण्याने सेटिंग्ज मेनू उघडते.'>
+                Tap ☰. It's in the bottom-right corner of the screen. Doing so brings up the Settings menu.
+              </h3>
+              <button class="voice-button align-middle ml-2" aria-label="Read step">
+                <i class="fas fa-play"></i>
+              </button>
+            </div>
+          </div>
+          <img src="images/everyday_tools/calender/cal2.jpg" alt="Step 2: Tap Menu" class="step-image" />
+          <p class="mt-2 block" 
+             data-en="Look for the hamburger menu icon (three horizontal lines) in the bottom-right corner of the Google app." 
+             data-hi="Google ऐप के नीचे दाएं कोने में हैम्बर्गर मेनू आइकन (तीन क्षैतिज रेखाएं) ढूंढें।" 
+             data-mr="Google अ‍ॅपच्या तळाशी उजव्या कोपर्‍यात हॅमबर्गर मेनू आयकॉन (तीन आडव्या ओळी) शोधा.">
+            Look for the hamburger menu icon (three horizontal lines) in the bottom-right corner of the Google app.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-card rounded-2xl shadow-lg" style="animation-delay: 0.3s;">
+        <div class="step-container step-clearfix">
+          <div class="flex items-start mb-3">
+            <div class="step-number bg-purple-500 text-white font-bold text-lg mr-3">3</div>
+            <div class="flex-1">
+              <h3 class="font-semibold text-gray-900 inline" 
+                  data-en="Tap Reminders. This option is near the top of the menu." 
+                  data-hi="रिमाइंडर टैप करें। यह विकल्प मेनू के शीर्ष के पास है।" 
+                  data-mr="स्मरणपत्र टॅप करा. हा पर्याय मेनूच्या शीर्षाजवळ आहे.">
+                Tap Reminders. This option is near the top of the menu.
+              </h3>
+              <button class="voice-button align-middle ml-2" aria-label="Read step">
+                <i class="fas fa-play"></i>
+              </button>
+            </div>
+          </div>
+          <img src="images/everyday_tools/calender/cal3.jpg" alt="Step 3: Tap Reminders" class="step-image" />
+          <p class="mt-2 block" 
+             data-en="In the menu that opens, scroll down slightly and tap on the 'Reminders' option." 
+             data-hi="खुलने वाले मेनू में, थोड़ा नीचे स्क्रॉल करें और 'रिमाइंडर' विकल्प पर टैप करें।" 
+             data-mr="उघडणार्‍या मेनूमध्ये, किंचित खाली स्क्रोल करा आणि 'स्मरणपत्र' पर्यायावर टॅप करा.">
+            In the menu that opens, scroll down slightly and tap on the 'Reminders' option.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step-card rounded-2xl shadow-lg" style="animation-delay: 0.4s;">
+        <div class="step-container step-clearfix">
+          <div class="flex items-start mb-3">
+            <div class="step-number bg-red-500 text-white font-bold text-lg mr-3">4</div>
+            <div class="flex-1">
+              <h3 class="font-semibold text-gray-900 inline" 
+                  data-en='Tap ＋. It"s in the bottom-right corner of the screen. A new reminder template will appear in the middle of the screen.' 
+                  data-hi='＋ पर टैप करें। यह स्क्रीन के नीचे दाएं कोने में है। स्क्रीन के बीच में एक नया रिमाइंडर टेम्पलेट दिखाई देगा।' 
+                  data-mr='＋ टॅप करा. हे स्क्रीनच्या तळाशी उजव्या कोपर्‍यात आहे. स्क्रीनमध्ये एक नवीन स्मरणपत्र टेम्पलेट दिसेल.'>
+                Tap ＋. It's in the bottom-right corner of the screen. A new reminder template will appear in the middle of the screen.
+              </h3>
+              <button class="voice-button align-middle ml-2" aria-label="Read step">
+                <i class="fas fa-play"></i>
+              </button>
+            </div>
+          </div>
+          <img src="images/everyday_tools/calender/cal4.jpg" alt="Step 4: Tap Add Reminder" class="step-image" />
+          <p class="mt-2 block" 
+             data-en="Find and tap the plus (+) icon, usually located in the bottom-right corner of the Reminders screen." 
+             data-hi="प्लस (+) आइकन ढूंढें और टैप करें, जो आमतौर पर रिमाइंडर्स स्क्रीन के नीचे दाएं कोने में स्थित होता है।" 
+             data-mr="प्लस (+) आयकॉन शोधा आणि टॅप करा, जो सहसा स्मरणपत्र स्क्रीनच्या तळाशी उजव्या कोपर्‍यात असतो.">
+            Find and tap the plus (+) icon, usually located in the bottom-right corner of the Reminders screen.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="step-card rounded-2xl shadow-lg" style="animation-delay: 0.5s;">
+        <div class="step-container step-clearfix">
+          <div class="flex items-start mb-3">
+            <div class="step-number bg-yellow-500 text-white font-bold text-lg mr-3">5</div>
+            <div class="flex-1">
+              <h3 class="font-semibold text-gray-900 inline" 
+                  data-en="Add a title. Tap the \Title\ text box, then type in whatever you want to use for your reminder's title." 
+                  data-hi="एक शीर्षक जोड़ें। \शीर्षक\ टेक्स्ट बॉक्स पर टैप करें, फिर अपने रिमाइंडर के शीर्षक के लिए जो कुछ भी चाहते हैं वह टाइप करें।" 
+                  data-mr="एक शीर्षक जोडा. \शीर्षक\ मजकूर बॉक्स टॅप करा, नंतर तुमच्या स्मरणपत्रासाठी जे काही हवे ते टाइप करा.">
+                Add a title. Tap the "Title" text box, then type in whatever you want to use for your reminder's title.
+              </h3>
+              <button class="voice-button align-middle ml-2" aria-label="Read step">
+                <i class="fas fa-play"></i>
+              </button>
+            </div>
+          </div>
+          <img src="images/everyday_tools/calender/cal5.jpg" alt="Step 5: Enter Title" class="step-image" />
+          <p class="mt-2 block" 
+             data-en="Give your reminder a clear and descriptive title (e.g., 'Buy groceries')." 
+             data-hi="अपने रिमाइंडर को एक स्पष्ट और वर्णनात्मक शीर्षक दें (जैसे, 'किराना सामान खरीदें')।" 
+             data-mr="तुमच्या स्मरणपत्राला एक स्पष्ट आणि वर्णनात्मक शीर्षक द्या (उदा., 'किराणा वस्तू विकत घ्या').">
+            Give your reminder a clear and descriptive title (e.g., 'Buy groceries').
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 6 -->
+      <div class="step-card rounded-2xl shadow-lg" style="animation-delay: 0.6s;">
+        <div class="step-container step-clearfix">
+          <div class="flex items-start mb-3">
+            <div class="step-number bg-indigo-500 text-white font-bold text-lg mr-3">6</div>
+            <div class="flex-1">
+              <h3 class="font-semibold text-gray-900 inline" 
+                  data-en='Tap the "Time" checkbox. It"s below the "Title" section.' 
+                  data-hi='\"समय\" चेकबॉक्स पर टैप करें। यह \"शीर्षक\" अनुभाग के नीचे है।' 
+                  data-mr='\"वेळ\" चेकबॉक्स टॅप करा. हे \"शीर्षक\" विभागाखाली आहे.'>
+                Tap the "Time" checkbox. It's below the "Title" section.
+              </h3>
+              <button class="voice-button align-middle ml-2" aria-label="Read step">
+                <i class="fas fa-play"></i>
+              </button>
+            </div>
+          </div>
+          <img src="images/everyday_tools/calender/cal6.jpg" alt="Step 6: Tap Time Checkbox" class="step-image" />
+          <p class="mt-2 block" 
+             data-en='You can instead select "Place" for your reminder, but doing so will result in a reminder once you arrive at a destination rather than once it\'s a specific time of day.' 
+             data-hi='आप अपने रिमाइंडर के लिए \"स्थान\" का चयन कर सकते हैं, लेकिन ऐसा करने से एक विशिष्ट समय के बजाय गंतव्य स्थान पर पहुंचने पर रिमाइंडर मिलेगा।' 
+             data-mr='तुम्ही तुमच्या स्मरणपत्रासाठी \"स्थान\" निवडू शकता, परंतु असे करण्याने एका निश्चित वेळी नव्हे तर तुम्ही एखाद्या ठिकाणी पोहोचल्यानंतर स्मरणपत्र मिळेल.'>
+            You can instead select "Place" for your reminder, but doing so will result in a reminder once you arrive at a destination rather than once it's a specific time of day.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 7 -->
+      <div class="step-card rounded-2xl shadow-lg" style="animation-delay: 0.7s;">
+        <div class="step-container step-clearfix">
+          <div class="flex items-start mb-3">
+            <div class="step-number bg-pink-500 text-white font-bold text-lg mr-3">7</div>
+            <div class="flex-1">
+              <h3 class="font-semibold text-gray-900 inline" 
+                  data-en="Set the reminder's details. You can change the following details of your reminder toward the bottom of the menu:" 
+                  data-hi="रिमाइंडर का विवरण सेट करें। आप मेनू के नीचे की ओर अपने रिमाइंडर के निम्नलिखित विवरण बदल सकते हैं:" 
+                  data-mr="स्मरणपत्राची तपशील सेट करा. तुम्ही मेनूच्या तळाशी तुमच्या स्मरणपत्राच्या खालील तपशील बदलू शकता:">
+                Set the reminder's details. You can change the following details of your reminder toward the bottom of the menu:
+              </h3>
+              <button class="voice-button align-middle ml-2" aria-label="Read step">
+                <i class="fas fa-play"></i>
+              </button>
+            </div>
+          </div>
+          <img src="images/everyday_tools/calender/cal7.jpg" alt="Step 7: Set Reminder Details" class="step-image" />
+          <ul class="list-disc list-inside text-sm sm:text-base mt-2 space-y-1 pl-5">
+            <li><strong data-en="Date" data-hi="तारीख़" data-mr="तारीख">Date</strong> — <span data-en="Tap Date, then either select a date in the drop-down menu or tap Set date... to select a calendar day." data-hi="तारीख़ पर टैप करें, फिर ड्रॉप-डाउन मेनू में कोई तारीख़ चुनें या कैलेंडर दिन चुनने के लिए तारीख़ सेट करें... पर टैप करें।" data-mr="तारीख टॅप करा, नंतर ड्रॉप-डाउन मेनूमध्ये तारीख निवडा किंवा कॅलेंडर दिवस निवडण्यासाठी तारीख सेट करा... टॅप करा.">Tap Date, then either select a date in the drop-down menu or tap Set date... to select a calendar day.</span></li>
+            <li><strong data-en="Time" data-hi="समय" data-mr="वेळ">Time</strong> — <span data-en="Tap Time, then either select a time in the drop-down menu or tap Set time... to select a specific time on the clock." data-hi="समय पर टैप करें, फिर ड्रॉप-डाउन मेनू में कोई समय चुनें या घड़ी पर एक विशिष्ट समय चुनने के लिए समय सेट करें... पर टैप करें।" data-mr="वेळ टॅप करा, नंतर ड्रॉप-डाउन मेनूमध्ये वेळ निवडा किंवा घड्याळावर एक निश्चित वेळ निवडण्यासाठी वेळ सेट करा... टॅप करा.">Tap Time, then either select a time in the drop-down menu or tap Set time... to select a specific time on the clock.</span></li>
+            <li><strong data-en="Repeat" data-hi="दोहराएं" data-mr="पुन्हा करा">Repeat</strong> — <span data-en="If you want your reminder to repeat, tap Repeat, then tap the grey REPEAT WEEKLY switch and tap each day on which you want the reminder to repeat." data-hi="अगर आप चाहते हैं कि आपका रिमाइंडर दोहराए, तो दोहराएं पर टैप करें, फिर ग्रे दोहराएं साप्ताहिक स्विच पर टैप करें और उस दिन पर टैप करें जिस दिन आप चाहते हैं कि रिमाइंडर दोहराए।" data-mr="जर तुम्हाला तुमचा स्मरणपत्र पुन्हा पुन्हा हवा असेल, तर पुन्हा करा टॅप करा, नंतर ग्रे REPEAT WEEKLY स्विच टॅप करा आणि ज्या दिवशी तुम्हाला स्मरणपत्र पुन्हा हवा आहे तो दिवस टॅप करा.">If you want your reminder to repeat, tap Repeat, then tap the grey REPEAT WEEKLY switch and tap each day on which you want the reminder to repeat.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Step 8 -->
+      <div class="step-card rounded-2xl shadow-lg" style="animation-delay: 0.8s;">
+        <div class="step-container step-clearfix">
+          <div class="flex items-start mb-3">
+            <div class="step-number bg-teal-500 text-white font-bold text-lg mr-3">8</div>
+            <div class="flex-1">
+              <h3 class="font-semibold text-gray-900 inline" 
+                  data-en='Tap Done. It"s a checkmark icon at the bottom of the reminder. This will save your reminder; once the reminder is activated, you"ll receive a Google notification.' 
+                  data-hi='हो गया पर टैप करें। यह रिमाइंडर के नीचे एक चेकमार्क आइकन है। यह आपके रिमाइंडर को सहेज लेगा; एक बार जब रिमाइंडर सक्रिय हो जाएगा, तो आपको एक Google सूचना मिलेगी।' 
+                  data-mr='झाले टॅप करा. हा स्मरणपत्राच्या तळाशी एक बाळग आयकॉन आहे. हे तुमचा स्मरणपत्र जतन करेल; एकदा स्मरणपत्र सक्रिय झाल्यानंतर, तुम्हाला Google सूचना मिळेल.'>
+                Tap Done. It's a checkmark icon at the bottom of the reminder. This will save your reminder; once the reminder is activated, you'll receive a Google notification.
+              </h3>
+              <button class="voice-button align-middle ml-2" aria-label="Read step">
+                <i class="fas fa-play"></i>
+              </button>
+            </div>
+          </div>
+          <img src="images/everyday_tools/calender/cal8.jpg" alt="Step 8: Tap Done" class="step-image" />
+          <p class="mt-2 block" 
+             data-en="Your reminder will use your Android's default notification sound when it activates." 
+             data-hi="आपका रिमाइंडर सक्रिय होने पर आपके एंड्रॉइड की डिफ़ॉल्ट सूचना ध्वनि का उपयोग करेगा।" 
+             data-mr="तुमचा स्मरणपत्र सक्रिय झाल्यानंतर तुमच्या Android चा डीफॉल्ट सूचना आवाज वापरेल.">
+            Your reminder will use your Android's default notification sound when it activates.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-gray-800 text-white py-8">
+  <div class="container mx-auto px-6 text-center">
+    <p class="extra-large-text"
+       data-en="© 2024 Tech Sathi. Made with ❤ for our beloved seniors."
+       data-hi="© 2024 टेक साथी। हमारे प्रिय बुजुर्गों के लिए ❤ के साथ बनाया गया।"
+       data-mr="© 2024 टेक साथी. आमच्या प्रिय ज्येष्ठांसाठी ❤ सह बनवले.">
+      © 2024 Tech Sathi. Made with ❤ for our beloved seniors.
+    </p>
+  </div>
+</footer>
+
+<script>
+  // === LANGUAGE ===
+  const lang = localStorage.getItem("selectedLanguage") || "en";
+  document.querySelectorAll("[data-en], [data-hi], [data-mr]").forEach(el => {
+    const text = el.getAttribute(`data-${lang}`);
+    if (text) {
+      if (el.tagName === 'TITLE') el.textContent = text;
+      else if (el.hasAttribute('title')) el.title = text;
+      else if (el.hasAttribute('alt')) el.alt = text;
+      else if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', text);
+      else el.textContent = text;
+    }
+  });
+
+  // === SENIOR MODE ===
+  const seniorModeToggle = document.getElementById('toggle-senior-mode');
+  const body = document.body;
+  const isSeniorMode = localStorage.getItem('seniorMode') === 'true';
+  if (isSeniorMode) {
+    body.classList.add('senior-mode');
+    seniorModeToggle.classList.replace('bg-indigo-600', 'bg-yellow-500');
+  }
+
+  function updateSeniorModeTitle(isOn) {
+    const titles = {
+      'en': isOn ? 'Senior Mode ON' : 'Toggle Senior Mode',
+      'hi': isOn ? 'वरिष्ठ मोड चालू' : 'वरिष्ठ मोड टॉगल करें',
+      'mr': isOn ? 'ज्येष्ठ मोड चालू' : 'ज्येष्ठ मोड टॉगल करा'
+    };
+    seniorModeToggle.title = titles[lang] || titles.en;
+  }
+
+  seniorModeToggle.addEventListener('click', () => {
+    if (body.classList.contains('senior-mode')) {
+      body.classList.remove('senior-mode');
+      seniorModeToggle.classList.replace('bg-yellow-500', 'bg-indigo-600');
+      localStorage.setItem('seniorMode', 'false');
+    } else {
+      body.classList.add('senior-mode');
+      seniorModeToggle.classList.replace('bg-indigo-600', 'bg-yellow-500');
+      localStorage.setItem('seniorMode', 'true');
+    }
+    updateSeniorModeTitle(body.classList.contains('senior-mode'));
+  });
+  updateSeniorModeTitle(isSeniorMode);
+
+  // === ANIMATIONS ===
+  function animateOnScroll() {
+    document.querySelectorAll('.step-card:not(.animate-in)').forEach(card => {
+      const top = card.getBoundingClientRect().top;
+      if (top < window.innerHeight * 0.85) card.classList.add('animate-in');
+    });
+  }
+  window.addEventListener('scroll', animateOnScroll);
+  window.addEventListener('load', animateOnScroll);
+
+  // === PROGRESS BAR ===
+  function updateProgressBar() {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const p = Math.min((window.scrollY / h) * 100, 100);
+    document.getElementById('progressBar').style.width = p + '%';
+  }
+  window.addEventListener('scroll', updateProgressBar);
+
+  // === VOICE ===
+  let currentUtterance = null, currentButton = null;
+  function stopCurrentSpeech() {
+    if (currentUtterance) speechSynthesis.cancel();
+    if (currentButton) {
+      currentButton.innerHTML = '<i class="fas fa-play"></i>';
+      currentButton.classList.remove('playing');
+    }
+    currentUtterance = null; currentButton = null;
+  }
+  function readText(text, btn) {
+    stopCurrentSpeech();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = 0.9;
+    u.onend = u.onerror = () => {
+      if (currentUtterance === u) {
+        btn.innerHTML = '<i class="fas fa-play"></i>';
+        btn.classList.remove('playing');
+        currentUtterance = null; currentButton = null;
+      }
+    };
+    speechSynthesis.speak(u);
+    currentUtterance = u; currentButton = btn;
+    btn.innerHTML = '<i class="fas fa-stop"></i>';
+    btn.classList.add('playing');
+  }
+
+  // Step buttons
+  document.querySelectorAll('.voice-button:not(#global-voice-btn)').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const container = this.closest('.step-container');
+      if (!container) return;
+      let txt = '';
+      for (let n of container.childNodes) {
+        if (n.nodeType === Node.ELEMENT_NODE && n.classList.contains('voice-button')) continue;
+        if (n.nodeType === Node.TEXT_NODE || n.nodeType === Node.ELEMENT_NODE) txt += n.textContent + ' ';
+      }
+      txt = txt.trim();
+      if (currentButton === this && speechSynthesis.speaking) stopCurrentSpeech();
+      else if (txt) readText(txt, this);
+    });
+  });
+
+  // Global button
+  const allInstructions = {
+    'en': 'How to Use Google App for Reminders Tutorial. Google Reminders help you stay organized and never miss important tasks. Step 1: Open Google. Tap the Google app icon. Step 2: Tap the hamburger menu. Step 3: Tap Reminders. Step 4: Tap the plus icon to add a new reminder. Step 5: Add a title for your reminder. Step 6: Tap the Time checkbox. Step 7: Set the reminder details like date, time, and repeat options. Step 8: Tap Done to save your reminder.',
+    'hi': 'Google ऐप का उपयोग करके रिमाइंडर कैसे सेट करें ट्यूटोरियल। Google रिमाइंडर आपको व्यवस्थित रहने और महत्वपूर्ण कार्यों को न भूलने में मदद करते हैं। चरण 1: Google खोलें। Google ऐप आइकन टैप करें। चरण 2: हैम्बर्गर मेनू टैप करें। चरण 3: रिमाइंडर टैप करें। चरण 4: नया रिमाइंडर जोड़ने के लिए प्लस आइकन टैप करें। चरण 5: अपने रिमाइंडर के लिए एक शीर्षक जोड़ें। चरण 6: समय चेकबॉक्स टैप करें। चरण 7: तारीख, समय और दोहराने के विकल्प जैसे रिमाइंडर विवरण सेट करें। चरण 8: अपना रिमाइंडर सहेजने के लिए हो गया टैप करें।',
+    'mr': 'Google अ‍ॅप वापरून स्मरणपत्र कसे सेट करावे ट्यूटोरियल। Google स्मरणपत्र तुम्हाला व्यवस्थित राहण्यास आणि महत्वाची कामे कधीही चुकवू न देण्यास मदत करतात। पायरी 1: Google उघडा। Google अ‍ॅप आयकॉन टॅप करा। पायरी 2: हॅमबर्गर मेनू टॅप करा। पायरी 3: स्मरणपत्र टॅप करा। पायरी 4: नवीन स्मरणपत्र जोडण्यासाठी प्लस आयकॉन टॅप करा। पायरी 5: तुमच्या स्मरणपत्रासाठी शीर्षक जोडा। पायरी 6: वेळ चेकबॉक्स टॅप करा। पायरी 7: तारीख, वेळ आणि पुनरावृत्ती पर्याय यासारख्या स्मरणपत्र तपशील सेट करा। पायरी 8: तुमचा स्मरणपत्र जतन करण्यासाठी झाले टॅप करा।'
+  };
+
+  document.getElementById('global-voice-btn').addEventListener('click', () => {
+    const txt = allInstructions[lang] || allInstructions.en;
+    if (currentButton === document.getElementById('global-voice-btn') && speechSynthesis.speaking) {
+      stopCurrentSpeech();
+    } else {
+      readText(txt, document.getElementById('global-voice-btn'));
+    }
+  });
+
+  window.addEventListener('beforeunload', stopCurrentSpeech);
+</script>
+</body>
+</html>

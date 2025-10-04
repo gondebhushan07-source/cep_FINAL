@@ -213,8 +213,8 @@
               <i class="fas fa-heart text-xl text-white"></i>
             </div>
             <div>
-              <h1 class="text-2xl" style="color: #de3163; font-family: 'Pacifico', cursive;">Tech Sathi</h1>
-              <p class="text-sm" style="color: #1D3557;">Easy Tech for Everyone</p>
+              <h1 class="text-2xl" style="color: #de3163; font-family: 'Pacifico', cursive;" data-en="Tech Sathi" data-hi="टेक साथी" data-mr="टेक साथी">Tech Sathi</h1>
+              <p class="text-sm" style="color: #1D3557;" data-en="Easy Tech for Everyone" data-hi="सबके लिए आसान तकनीक" data-mr="सर्वांसाठी सोपे तंत्रज्ञान">Easy Tech for Everyone</p>
             </div>
           </div>
         </div>
@@ -224,8 +224,8 @@
             <i class="fas fa-arrow-left text-xl"></i>
           </button>
           <div>
-            <h2 class="text-3xl font-bold" style="color: #1e3a8a;">How to Translate Websites in Chrome</h2>
-            <p class="extra-large-text" style="color: #1D3557;">Translate entire pages quickly on your computer</p>
+            <h2 class="text-3xl font-bold" style="color: #1e3a8a;" data-en="How to Translate Websites in Chrome" data-hi="क्रोम में वेबसाइटों का अनुवाद कैसे करें" data-mr="क्रोममध्ये वेबसाइट्सचे भाषांतर कसे करावे">How to Translate Websites in Chrome</h2>
+            <p class="extra-large-text" style="color: #1D3557;" data-en="Translate entire pages quickly on your computer" data-hi="अपने कंप्यूटर पर पूरे पेज का जल्दी अनुवाद करें" data-mr="तुमच्या कॉम्प्युटरवर संपूर्ण पृष्ठांचे जलद भाषांतर करा">Translate entire pages quickly on your computer</p>
           </div>
         </div>
       </div>
@@ -486,6 +486,22 @@
             }
         }
 
+        // Language retrieval and application
+        function applyLanguage() {
+            const savedLanguage = localStorage.getItem('techSathiLanguage') || 'en';
+            document.querySelectorAll('[data-en]').forEach(el => {
+                const text = el.getAttribute(`data-${savedLanguage}`);
+                if (text) {
+                    el.textContent = text;
+                }
+            });
+        }
+        
+        // Apply language on page load
+        document.addEventListener('DOMContentLoaded', applyLanguage);
+        window.addEventListener('load', applyLanguage);
+        applyLanguage();
+        
         document.getElementById('toggle-senior-mode').addEventListener('click', () => {
             document.body.classList.toggle('senior-mode');
         });

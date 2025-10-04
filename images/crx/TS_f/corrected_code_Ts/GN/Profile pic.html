@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile Picture Change Tutorial</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+  body {
+  font-family: sans-serif;
+  background: #f2f5ff;
+  color: #333;
+  padding: 20px;
+}
+
+header {
+  background-color: #4c6ef5;
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+#site-title {
+  font-size: 24px;
+}
+
+input, select {
+  padding: 8px;
+  margin: 8px 4px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.step {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 20px 0;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+}
+
+.step img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.speak {
+  background-color: #e0e7ff;
+  border: none;
+  padding: 5px 10px;
+  margin-left: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+#site-title {
+  margin: 0;
+  font-size: 2rem;
+  color: #ffffff;
+}
+  </style>
+</head>
+<body>
+  <header>
+     <h1 class="text-2xl font-bold" data-en="Digital Guide" data-hi="डिजिटल गाइड" data-mr="डिजिटल मार्गदर्शक">Tech Sathi</h1>
+    <!-- <h1 id="site-title">How to Send Money via UPI</h1> -->
+    <p>Payments & Banking</p>
+     <nav>
+      <a href="index.html" style="text-decoration:none; color:#ffffff; font-weight:bold;">← Back to Home</a>
+    </nav>
+    <select id="lang-select">
+      <option value="en">English</option>
+      <option value="hi">हिंदी</option>
+      <option value="mr">मराठी</option>
+    </select>
+    <input type="text" id="search" placeholder="Search steps..." />
+  </header>
+
+  <main id="content"></main>
+
+  <script>
+    const tutorials = [
+      {
+        id: 'upi',
+       title: {
+        en: 'How to Change Profile Picture on Social Media',
+        hi: 'सोशल मीडिया पर प्रोफ़ाइल चित्र कैसे बदलें',
+        mr: 'सोशल मीडियावर प्रोफाइल फोटो कसा बदलायचा'
+        },
+        steps: [
+          { en: 'Open the social media app.', hi: 'सोशल मीडिया ऐप खोलें।', mr: 'सोशल मीडिया अ‍ॅप उघडा.', img: 'pic1.png' },
+          { en: 'Go to your profile section.', hi: 'अपनी प्रोफ़ाइल सेक्शन पर जाएं।', mr: 'तुमच्या प्रोफाइल विभागात जा.', img: 'pic2.png' },
+          { en: 'Tap on the profile picture or edit icon.', hi: 'प्रोफ़ाइल चित्र या संपादन आइकन पर टैप करें।', mr: 'प्रोफाइल फोटो किंवा एडिट आयकॉनवर टॅप करा.', img: 'pic3.png' },
+          { en: 'Choose a new photo from gallery or take a new one.', hi: 'गैलरी से नया फ़ोटो चुनें या नया खींचें।', mr: 'गॅलरीमधून नवा फोटो निवडा किंवा नवा काढा.', img: 'pic4.png' },
+          { en: 'Save changes to update your profile picture.', hi: 'परिवर्तन सहेजें और प्रोफ़ाइल चित्र अपडेट करें।', mr: 'बदल जतन करा आणि प्रोफाइल फोटो अपडेट करा.', img: 'pic5.png' }
+        ]
+
+      }
+    ];
+
+    let lang = 'en';
+    const contentDiv = document.getElementById('content');
+    const searchInput = document.getElementById('search');
+    const langSelect = document.getElementById('lang-select');
+
+    langSelect.addEventListener('change', () => {
+      lang = langSelect.value;
+      render();
+    });
+
+    searchInput.addEventListener('input', () => render());
+
+    function render() {
+      const q = searchInput.value.toLowerCase();
+      contentDiv.innerHTML = '';
+      tutorials.forEach(t => {
+        const sec = document.createElement('section');
+        sec.className = 'step';
+        const h2 = document.createElement('h2');
+        h2.textContent = t.title[lang];
+        sec.appendChild(h2);
+
+        t.steps.forEach((s, i) => {
+          const p = document.createElement('p');
+          p.textContent = `${i + 1}. ${s[lang]} `;
+          const btn = document.createElement('button');
+          btn.className = 'speak';
+          btn.textContent = lang === 'en' ? '🔊' : '🔈';
+          btn.addEventListener('click', () => speak(s[lang], lang));
+          p.appendChild(btn);
+          sec.appendChild(p);
+
+          const img = document.createElement('img');
+          img.src = s.img;
+          img.alt = s[lang];
+          img.className = 'step-image';
+          sec.appendChild(img);
+        });
+
+        contentDiv.appendChild(sec);
+      });
+    }
+
+    let voices = [];
+    window.speechSynthesis.onvoiceschanged = () => {
+      voices = speechSynthesis.getVoices();
+    };
+
+    function speak(text, lang) {
+      const utter = new SpeechSynthesisUtterance(text);
+      const voiceLang = lang === 'hi' ? 'hi-IN' : lang === 'mr' ? 'mr-IN' : 'en-US';
+      const matchedVoice = voices.find(v => v.lang === voiceLang);
+
+      if (lang === 'mr' && !matchedVoice) {
+        const fallback = voices.find(v => v.lang.includes('hi') || v.name.toLowerCase().includes('india'));
+        if (fallback) utter.voice = fallback;
+      } else if (matchedVoice) {
+        utter.voice = matchedVoice;
+      }
+
+      utter.lang = voiceLang;
+      speechSynthesis.speak(utter);
+    }
+
+    render();
+  </script>
+</body>
+</html>

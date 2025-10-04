@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en"> <!-- This will be updated by JS -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senior Helper - Profile Picture Tutorial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+       * {
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        /* ✅ ENHANCED SENIOR MODE - Bright, Large, High Contrast */
+        .senior-mode {
+            font-size: 1.6rem !important; /* Larger base size */
+            line-height: 1.7 !important;
+            /* Set the background for senior mode to the same light color */
+            background: #fefefe !important;
+            color: #111 !important;
+        }
+
+        .senior-mode h1 { font-size: 3.2rem !important; }
+        .senior-mode h2 { font-size: 2.6rem !important; }
+        .senior-mode h3 { font-size: 2.2rem !important; }
+        .senior-mode button {
+            font-size: 1.8rem !important;
+            padding: 1.5rem 3rem !important;
+            min-height: 5rem !important;
+        }
+        .senior-mode .nav-item { font-size: 1.8rem !important; }
+        .senior-mode .extra-large-text { font-size: 1.6rem !important; }
+
+        /* Senior Mode Card Styles */
+        .senior-mode .dark-card {
+            background: white !important;
+            border: 2px solid #e5e7eb !important;
+            color: #111 !important;
+            transform: scale(1.05) !important; /* Slightly less scale for tutorial cards */
+        }
+
+        .senior-mode .dark-card h3,
+        .senior-mode .dark-card p {
+            color: #111 !important;
+        }
+
+        .senior-mode input,
+        .senior-mode textarea {
+            background: white !important;
+            color: #111 !important;
+            border-color: #9ca3af !important;
+            font-size: 1.6rem !important;
+            padding: 1.2rem !important;
+        }
+
+        .senior-mode footer {
+            background: #f9fafb !important;
+            color: #111 !important;
+        }
+
+        .senior-mode .fa {
+            color: #111 !important;
+        }
+
+        .senior-mode header {
+            background: linear-gradient(90deg, #2563eb, #1d4ed8) !important;
+        }
+
+        /* Buttons */
+        .large-button {
+            min-height: 4rem;
+            min-width: 8rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* ✅ SENIOR MODE TOGGLE BUTTON */
+        #senior-mode-toggle {
+            min-height: 3.5rem;
+            min-width: 3.5rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border-radius: 50%;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 50; /* Ensure it's above other content */
+        }
+
+        #senior-mode-toggle i {
+            transition: transform 0.3s ease;
+        }
+
+        #senior-mode-toggle:hover i {
+            transform: rotate(15deg);
+        }
+
+        /* Text */
+        .extra-large-text {
+            font-size: 1.125rem;
+            line-height: 1.75;
+        }
+
+        /* ✅ FMHY.NET STYLE: Dark, Minimal Cards */
+        .dark-card {
+            background: #1f2937; /* gray-800 */
+            border: 1px solid #374151; /* gray-700 */
+            transition: all 0.3s ease;
+            position: relative; /* Needed for the ::before pseudo-element */
+            isolation: isolate; /* Ensures z-index stacking context is correct */
+            color: #e5e7eb; /* Light text for dark cards */
+        }
+        /* --- Extracted Colorful Hover Effect --- */
+        /* 1. Primary Glow Effect using box-shadow */
+        .dark-card:hover {
+            background: #374151; /* gray-700 */
+            transform: translateY(-4px) scale(1.03);
+            /* --- INTEGRATED COLORFUL GLOW --- */
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.6), /* Blue glow */
+                        0 0 50px rgba(59, 130, 246, 0.3), /* Larger, softer blue glow */
+                        0 20px 40px rgba(0, 0, 0, 0.2);  /* Subtle dark shadow for depth */
+
+
+            /* --- Optional: Animated Gradient Border Effect (might need tweaking) --- */
+            /* This part uses a pseudo-element for an animated border */
+            /* border-radius: inherit; is important if the card has rounded corners */
+        }
+        /* Optional: Animated Gradient Border Effect */
+        .dark-card:hover::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            /* Multi-color gradient background */
+            background: linear-gradient(45deg, #3b82f6, #8b5cf6, #06b6d4, #3b82f6);
+            border-radius: inherit; /* Inherits the border-radius from .dark-card */
+            z-index: -1; /* Place it behind the card content */
+            opacity: 0;
+            /* Animation to make it fade in/out */
+            animation: glow-border 2s linear infinite;
+            filter: blur(8px); /* Blur it to create a soft glow */
+        }
+        @keyframes glow-border {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+        /* --- End of Extracted Colorful Hover Effect --- */
+
+
+        /* Header */
+        .header-bg {
+            background: #111827; /* gray-900 */
+        }
+
+        /* Footer */
+        .footer-bg {
+            background: #111827; /* gray-900 */
+        }
+
+        /* ✅ GALAXY ORB CURSOR - CSS */
+        .galaxy-orb {
+          position: fixed;
+          width: 80px;
+          height: 80px;
+          border-radius: 50%;
+          pointer-events: none;
+          z-index: 9999;
+          background: radial-gradient(
+            circle at 40% 40%,
+            rgba(100, 200, 255, 0.5),
+            rgba(150, 100, 255, 0.4) 40%,
+            rgba(255, 100, 200, 0.3) 70%,
+            transparent 90%
+          );
+          filter: blur(8px);
+          animation: pulse 4s ease-in-out infinite;
+          opacity: 0.8;
+        }
+        @keyframes pulse {
+          0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.7; }
+          50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.9; }
+        }
+        .floating-orb {
+          position: absolute;
+          animation: float 15s ease-in-out infinite;
+          opacity: 0.6;
+        }
+        @keyframes float {
+          0%, 100% { transform: translate(0, 0) rotate(0deg); }
+          25% { transform: translate(50px, -30px) rotate(90deg); }
+          50% { transform: translate(0, -60px) rotate(180deg); }
+          75% { transform: translate(-50px, -30px) rotate(270deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          * { animation: none !important; }
+        }
+
+        /* Adjust fixed buttons */
+        #senior-mode-toggle {
+            top: 1rem;
+            right: 1rem;
+        }
+
+        #voice-assistant-toggle {
+            top: 5rem;
+            right: 1rem;
+        }
+
+        /* Optional: vertically center icons inside buttons */
+        #toggle-senior-mode i,
+        #voice-assistant-btn i {
+            line-height: 1;
+        }
+
+        /* Gentle pulse animation */
+        .pulse-gentle {
+            animation: pulse-gentle 2s infinite;
+        }
+        @keyframes pulse-gentle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Tutorial Steps */
+        .step-card {
+            border-left: 4px solid #3b82f6;
+            transition: all 0.3s ease;
+        }
+        .step-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .step-image {
+            max-width: 400px;
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        /* Voice button styling */
+        .voice-btn {
+            background: linear-gradient(45deg, #10b981, #059669);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 1.25rem;
+            margin-left: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .voice-btn:hover {
+            background: linear-gradient(45deg, #059669, #047857);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Search styling */
+        .search-container {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        /* Placeholder for missing images */
+        .image-placeholder {
+            background: linear-gradient(45deg, #e5e7eb, #f3f4f6);
+            border: 2px dashed #9ca3af;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 200px;
+            max-width: 400px;
+            width: 100%;
+            border-radius: 12px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<!-- ✅ Changed body background to very light cream/off-white and text to dark gray -->
+<body class="bg-gray-900 text-gray-200 min-h-screen">
+
+<!-- ✅ GALAXY ORB CURSOR - HTML ELEMENT -->
+<div id="following-orb" class="galaxy-orb"></div>
+
+<!-- Senior Mode Toggle -->
+<div id="senior-mode-toggle" class="fixed top-4 right-4 z-50">
+    <button id="toggle-senior-mode" class="large-button bg-indigo-600 hover:bg-indigo-700 text-white rounded-full p-4 shadow-lg transition-all duration-300" title="Toggle Senior Mode">
+        <i class="fas fa-universal-access text-2xl"></i>
+    </button>
+</div>
+
+<!-- Header -->
+<!-- ✅ Updated header layout to justify-start and adjusted inner elements -->
+<header class="bg-gradient-to-r from-blue-400 to-blue-600 text-white shadow-lg">
+    <div class="container px-6 py-8">
+        <div class="flex flex-col md:flex-row justify-start items-start md:items-center gap-6">
+
+            <!-- ✅ Added: Clickable Tech Sathi Title -->
+            <div class="text-left md:text-center">
+                <a href="index.html" class="block hover:underline transition duration-300">
+                    <h1 class="text-3xl md:text-4xl font-bold" data-en="Tech Sathi" data-hi="टेक साथी" data-mr="टेक साथी">Tech Sathi</h1>
+                    <p class="text-blue-100 extra-large-text" data-en="Easy Tech for Everyone" data-hi="सबके लिए आसान तकनीक" data-mr="सर्वांसाठी सोपे तंत्रज्ञान">Easy Tech for Everyone</p>
+                </a>
+            </div>
+
+            <div class="flex items-center space-x-4 ml-0"> <!-- ml-0 ensures it hugs the left content -->
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg">
+                    <i class="fas fa-user-circle text-3xl text-blue-600"></i>
+                </div>
+                <div>
+                    <!-- Removed mt-4 md:mt-0 to keep it aligned left with the button -->
+                    <h1 class="text-3xl font-bold" id="main-title">
+                        <span data-en="Profile Picture Tutorial" data-hi="प्रोफ़ाइल फ़ोटो ट्यूटोरियल" data-mr="प्रोफाइल फोटो ट्यूटोरियल">Profile Picture Tutorial</span>
+                    </h1>
+                    <p class="text-blue-100 extra-large-text" data-en="Learn to change your social media profile picture" data-hi="सोशल मीडिया प्रोफ़ाइल फ़ोटो बदलना सीखें" data-mr="सोशल मीडिया प्रोफाइल फोटो बदलायला शिका">Learn to change your social media profile picture</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex flex-wrap gap-4">
+                <a href="index.html" class="nav-item large-button bg-red-500 hover:bg-red-600 px-6 py-3 rounded-lg transition-all duration-300 shadow-md">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    <span data-en="Back to Home" data-hi="होम पर वापस" data-mr="होम वर परत">Back to Home</span>
+                </a>
+            </nav>
+
+            <!-- Language Selector REMOVED -->
+            <!--
+            <div class="relative" id="lang-dropdown-container">
+                <button id="lang-dropdown-btn" class="large-button flex items-center px-4 py-2 bg-blue-700 rounded-lg hover:bg-blue-800 shadow-lg">
+                    <i class="fas fa-globe mr-2"></i>
+                    <span id="current-language">English</span>
+                    <i class="fas fa-chevron-down ml-2"></i>
+                </button>
+                <div id="lang-dropdown" class="absolute right-0 mt-2 w-52 bg-white rounded-lg shadow-xl z-10 hidden">
+                    <div class="py-2">
+                        <a href="#" class="block px-4 py-3 text-lg text-gray-800 hover:bg-blue-100 language-option" data-lang="en">English</a>
+                        <a href="#" class="block px-4 py-3 text-lg text-gray-800 hover:bg-blue-100 language-option" data-lang="hi">Hindi (हिंदी)</a>
+                        <a href="#" class="block px-4 py-3 text-lg text-gray-800 hover:bg-blue-100 language-option" data-lang="mr">Marathi (मराठी)</a>
+                    </div>
+                </div>
+            </div>
+            -->
+        </div>
+
+        <!-- Controls Section -->
+        <div class="mt-8 text-center">
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+                <!-- Search Box -->
+                <div class="search-container flex items-center">
+                    <i class="fas fa-search text-gray-500 mr-3"></i>
+                    <input id="search" type="text" placeholder="Search steps..." class="bg-transparent border-none outline-none text-gray-700 extra-large-text w-64">
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="container mx-auto px-6 py-12">
+    <div id="content" class="max-w-4xl mx-auto">
+        <!-- Content will be populated by JavaScript -->
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer-bg text-gray-400 py-12">
+    <div class="container mx-auto px-6">
+        <div class="text-center">
+            <p class="extra-large-text" data-en="© 2024 Senior Helper. Made with ❤ for our beloved seniors." data-hi="© 2024 सीनियर हेल्पर। हमारे प्यारे बुजुर्गों के लिए ❤ से बनाया गया।" data-mr="© 2024 सिनिअर हेल्पर। आमच्या प्रिय वयोवृद्धांसाठी ❤ ने बनवले.">© 2024 Senior Helper. Made with ❤ for our beloved seniors.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const tutorials = [
+        {
+            id: 'profile-pic',
+            title: {
+                en: 'How to Change Profile Picture on Social Media',
+                hi: 'सोशल मीडिया पर प्रोफ़ाइल चित्र कैसे बदलें',
+                mr: 'सोशल मीडियावर प्रोफाइल फोटो कसा बदलायचा'
+            },
+            steps: [
+                {
+                    en: 'Open the social media app on your phone.',
+                    hi: 'अपने फोन पर सोशल मीडिया ऐप खोलें।',
+                    mr: 'तुमच्या फोनवर सोशल मीडिया अ‍ॅप उघडा.',
+                    img: 'images/profile/pic1.png'
+                },
+                {
+                    en: 'Go to your profile section by tapping on your profile icon.',
+                    hi: 'प्रोफ़ाइल आइकन पर टैप करके अपने प्रोफ़ाइल सेक्शन में जाएं।',
+                    mr: 'प्रोफाइल आयकॉनवर टॅप करून तुमच्या प्रोफाइल विभागात जा.',
+                    img: 'images/profile/pic2.png'
+                },
+                {
+                    en: 'Tap on your current profile picture or the edit icon next to it.',
+                    hi: 'अपनी वर्तमान प्रोफ़ाइल तस्वीर या उसके बगल के संपादन आइकन पर टैप करें।',
+                    mr: 'तुमच्या सध्याच्या प्रोफाइल फोटोवर किंवा त्याच्या शेजारच्या एडिट आयकॉनवर टॅप करा.',
+                    img: 'images/profile/pic3.png'
+                },
+                {
+                    en: 'Choose "Select from Gallery" to pick an existing photo or "Take Photo" for a new one.',
+                    hi: 'मौजूदा फ़ोटो चुनने के लिए "गैलरी से चुनें" या नया फ़ोटो लेने के लिए "फ़ोटो लें" चुनें।',
+                    mr: 'विद्यमान फोटो निवडण्यासाठी "गॅलरीमधून निवडा" किंवा नवा फोटो घेण्यासाठी "फोटो घ्या" निवडा.',
+                    img: 'images/profile/pic4.png'
+                },
+                {
+                    en: 'Crop and adjust your photo as needed, then tap "Save" to update your profile picture.',
+                    hi: 'आवश्यकतानुसार अपनी तस्वीर को क्रॉप और एडजस्ट करें, फिर प्रोफ़ाइल तस्वीर अपडेट करने के लिए "सेव" पर टैप करें।',
+                    mr: 'आवश्यकतेनुसार तुमचा फोटो क्रॉप आणि अ‍ॅडजस्ट करा, मग प्रोफाइल फोटो अपडेट करण्यासाठी "सेव्ह" वर टॅप करा.',
+                    img: 'images/profile/pic5.png'
+                }
+            ]
+        }
+    ];
+
+    // Initialize variables
+    let lang = 'en';
+    const body = document.body;
+    const contentDiv = document.getElementById('content');
+    const searchInput = document.getElementById('search');
+    const seniorModeBtn = document.getElementById('toggle-senior-mode');
+    const voiceAssistantBtn = document.getElementById('voice-assistant-toggle');
+
+    // ✅ GALAXY ORB CURSOR ANIMATION - JS INTEGRATION
+    const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    const followingOrb = document.getElementById('following-orb');
+
+    if (isTouch) {
+      document.body.style.cursor = 'default';
+      followingOrb.remove();
+
+      // Create 3 floating ambient orbs
+      for (let i = 0; i < 3; i++) {
+        const orb = document.createElement('div');
+        orb.className = 'galaxy-orb floating-orb';
+        orb.style.width = (60 + Math.random() * 40) + 'px';
+        orb.style.height = orb.style.width;
+        orb.style.left = (10 + Math.random() * 80) + '%';
+        orb.style.top = (20 + Math.random() * 60) + '%';
+        orb.style.animationDuration = (10 + Math.random() * 10) + 's';
+        orb.style.animationDelay = (Math.random() * 5) + 's';
+        document.body.appendChild(orb);
+      }
+    } else {
+      document.addEventListener('mousemove', e => {
+        followingOrb.style.left = e.clientX + 'px';
+        followingOrb.style.top = e.clientY + 'px';
+      });
+    }
+
+    // ✅ LANGUAGE HANDLING - Read ONLY from localStorage (assumed set by index.html)
+    // Restore language on every page based on the selection made in index.html
+    const savedLang = localStorage.getItem("selectedLanguage") || "en";
+    lang = savedLang; // Update the global lang variable
+    document.documentElement.lang = savedLang; // Set the lang attribute of this page
+    updateLanguageElements();
+
+    function updateLanguageElements() {
+        document.querySelectorAll('[data-' + lang + ']').forEach(element => {
+            element.textContent = element.dataset[lang];
+        });
+    }
+
+    // Senior Mode Toggle
+    seniorModeBtn.addEventListener('click', () => {
+        body.classList.toggle('senior-mode');
+        // Save state to localStorage
+        if (body.classList.contains('senior-mode')) {
+            localStorage.setItem('seniorMode', 'true');
+            seniorModeBtn.classList.replace('bg-indigo-600', 'bg-yellow-500');
+            seniorModeBtn.title = "Senior Mode ON";
+        } else {
+            localStorage.setItem('seniorMode', 'false');
+            seniorModeBtn.classList.replace('bg-yellow-500', 'bg-indigo-600');
+            seniorModeBtn.title = "Toggle Senior Mode";
+        }
+    });
+
+    // Check for saved senior mode preference on load
+    const isSeniorMode = localStorage.getItem('seniorMode') === 'true';
+    if (isSeniorMode) {
+        body.classList.add('senior-mode');
+        seniorModeBtn.classList.replace('bg-indigo-600', 'bg-yellow-500');
+        seniorModeBtn.title = "Senior Mode ON";
+    }
+
+    // Search functionality
+    searchInput.addEventListener('input', () => render());
+
+    function render() {
+        const q = searchInput.value.toLowerCase();
+        contentDiv.innerHTML = '';
+
+        tutorials.forEach(tutorial => {
+            const section = document.createElement('div');
+            section.className = 'dark-card p-8 rounded-2xl shadow-lg mb-8'; // Updated card class
+
+            const titleElement = document.createElement('h2');
+            titleElement.className = 'text-3xl font-bold mb-8 text-white text-center'; // Updated text color
+            titleElement.textContent = tutorial.title[lang];
+            section.appendChild(titleElement);
+
+            tutorial.steps.forEach((step, index) => {
+                if (q && !step[lang].toLowerCase().includes(q)) return;
+
+                const stepDiv = document.createElement('div');
+                stepDiv.className = 'step-card dark-card p-6 rounded-xl mb-6 shadow-md'; // Updated card class
+
+                const stepHeader = document.createElement('div');
+                stepHeader.className = 'flex items-center justify-between mb-4';
+
+                const stepNumber = document.createElement('div');
+                stepNumber.className = 'w-10 h-10 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold text-lg';
+                stepNumber.textContent = index + 1;
+
+                const voiceButton = document.createElement('button');
+                voiceButton.className = 'voice-btn';
+                voiceButton.innerHTML = '<i class="fas fa-volume-up"></i>';
+                voiceButton.title = lang === 'en' ? 'Listen to step' : lang === 'hi' ? 'सुनें' : 'ऐका';
+                voiceButton.addEventListener('click', () => speak(step[lang], lang));
+
+                stepHeader.appendChild(stepNumber);
+                stepHeader.appendChild(voiceButton);
+
+                const stepText = document.createElement('p');
+                stepText.className = 'extra-large-text text-gray-300 mb-4 leading-relaxed'; // Updated text color
+                stepText.textContent = step[lang];
+
+                // Try to load image, fallback to placeholder if it fails
+                const stepImage = document.createElement('img');
+                stepImage.src = step.img;
+                stepImage.alt = `Step ${index + 1} Image`;
+                stepImage.className = 'step-image mx-auto mt-4';
+
+                // Create placeholder div for when image fails to load
+                const imagePlaceholder = document.createElement('div');
+                imagePlaceholder.className = 'image-placeholder mt-4';
+                imagePlaceholder.innerHTML = `
+                    <div class="text-center">
+                        <i class="fas fa-image text-4xl text-gray-400 mb-2"></i>
+                        <p class="text-gray-500">Step ${index + 1} Image</p>
+                        <p class="text-sm text-gray-400">(${step.img})</p>
+                    </div>
+                `;
+
+                // Handle image load error
+                stepImage.onerror = function() {
+                    stepImage.style.display = 'none';
+                    imagePlaceholder.style.display = 'flex';
+                };
+
+                // Handle successful image load
+                stepImage.onload = function() {
+                    stepImage.style.display = 'block';
+                    imagePlaceholder.style.display = 'none';
+                };
+
+                // Initially hide placeholder
+                imagePlaceholder.style.display = 'none';
+
+                stepDiv.appendChild(stepHeader);
+                stepDiv.appendChild(stepText);
+                stepDiv.appendChild(stepImage);
+                stepDiv.appendChild(imagePlaceholder);
+
+                section.appendChild(stepDiv);
+            });
+
+            contentDiv.appendChild(section);
+        });
+    }
+
+    // Speech synthesis
+    let voices = [];
+
+    // Load voices
+    function loadVoices() {
+        voices = speechSynthesis.getVoices();
+    }
+
+    // Load voices when they become available
+    if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    loadVoices();
+
+    function speak(text, lang) {
+        // Stop any ongoing speech
+        speechSynthesis.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        const voiceLang = lang === 'hi' ? 'hi-IN' : lang === 'mr' ? 'mr-IN' : 'en-US';
+
+        // Find matching voice
+        const matchedVoice = voices.find(v => v.lang === voiceLang || v.lang.startsWith(voiceLang.split('-')[0]));
+
+        if (lang === 'mr' && !matchedVoice) {
+            // Fallback for Marathi
+            const fallback = voices.find(v => v.lang.includes('hi') || v.name.toLowerCase().includes('india'));
+            if (fallback) utterance.voice = fallback;
+        } else if (matchedVoice) {
+            utterance.voice = matchedVoice;
+        }
+
+        utterance.lang = voiceLang;
+        utterance.rate = 0.8; // Slightly slower for seniors
+        utterance.pitch = 1.0;
+
+        speechSynthesis.speak(utterance);
+    }
+
+    // Voice Assistant placeholder
+    voiceAssistantBtn.addEventListener('click', function() {
+        const messages = {
+            en: 'Voice assistant feature coming soon!',
+            hi: 'वॉयस असिस्टेंट फीचर जल्द आ रहा है!',
+            mr: 'व्हॉइस असिस्टंट फीचर लवकरच येत आहे!'
+        };
+        alert(messages[lang]);
+    });
+
+    // Initialize the page
+    render();
+    updateLanguageElements();
+</script>
+</body>
+</html>

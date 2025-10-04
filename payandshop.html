@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stay Safe Online - Tech Sathi</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
-  <!-- Updated Google Fonts to Poppins for modern look -->
+  <title>Pay and Shop - Tech Sathi</title>
+  <script src="https://cdn.tailwindcss.com  "></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css  ">
+</head>
+<body class="warm-bg min-h-screen">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="  https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css  " rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js  "></script>
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
-  <!-- AOS (Animate On Scroll) Library -->
-  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
   
   <script>
     tailwind.config = {
@@ -56,50 +56,68 @@
       font-family: 'Poppins', Arial, sans-serif;
     }
 
-    /* Hero Section Background */
+    /* Galaxy Orb */
+    .galaxy-orb {
+      position: fixed;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      background: radial-gradient(
+        circle at 40% 40%,
+        rgba(100, 200, 255, 0.5),
+        rgba(150, 100, 255, 0.4) 40%,
+        rgba(255, 100, 200, 0.3) 70%,
+        transparent 90%
+      );
+      filter: blur(6px);
+      animation: pulse-orb 4s ease-in-out infinite;
+      opacity: 0.4;
+    }
+    @keyframes pulse-orb {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.7; }
+      50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.9; }
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(50px, -30px) rotate(90deg); }
+      50% { transform: translate(0, -60px) rotate(180deg); }
+      75% { transform: translate(-50px, -30px) rotate(270deg); }
+    }
+
     .hero-bg {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: #A0D9E3;
       position: relative;
     }
 
-    .hero-bg::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(59, 130, 246, 0.1);
-      
+    .warm-bg {
+       background: white;
     }
 
-    /* Modern Navigation */
-    .nav-link {
-      position: relative;
+    .warm-card {
+      background: white;
+      border-radius: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
       transition: all 0.3s ease;
     }
 
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      bottom: -2px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: #fbbf24;
-      transition: width 0.3s ease;
+    .warm-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
     }
 
-    .nav-link:hover::after {
-      width: 100%;
-    }
-
-    .nav-link:hover {
-      color: #fbbf24 !important;
-      transform: translateY(-1px);
-    }
-
-    /* Senior Mode */
     .senior-mode {
       font-size: 1.25rem !important;
     }
@@ -107,37 +125,7 @@
     .senior-mode h2 { font-size: 2rem !important; }
     .senior-mode h3 { font-size: 1.75rem !important; }
     .senior-mode button { font-size: 1.5rem !important; padding: 1rem 2rem !important; }
-    .senior-mode .nav-item { font-size: 1.5rem !important; }
 
-    /* High Contrast */
-    .high-contrast {
-      filter: contrast(1.4) brightness(1.1);
-    }
-
-    /* Modern Button Styles */
-    .btn-primary {
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
-    }
-
-    .btn-accent {
-      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 15px rgba(251, 191, 36, 0.3);
-    }
-
-    .btn-accent:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(251, 191, 36, 0.4);
-    }
-
-    /* Gentle pulse animation */
     .pulse-gentle {
       animation: pulse-gentle 2s infinite;
     }
@@ -146,80 +134,205 @@
       50% { transform: scale(1.05); }
     }
 
-    @keyframes glow-border {
-      0%, 100% { opacity: 0; }
-      50% { opacity: 1; }
+    .large-button {
+      min-height: 3.5rem;
+      min-width: 3.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.75rem;
+    }
+
+    .extra-large-text {
+      font-size: 1.125rem;
+      line-height: 1.75;
     }
   </style>
 
-  <script>
-    // LANGUAGE: Load from localStorage (set by index.html or any other page)
-    document.addEventListener('DOMContentLoaded', () => {
-      // Retrieve the selected language from localStorage
-      const savedLanguage = localStorage.getItem('techSathiLanguage') || 'en'; // Default to 'en' if not set
-      const langAttribute = `data-${savedLanguage}`;
-      const translatableElements = document.querySelectorAll(`[${langAttribute}]`);
-      translatableElements.forEach(element => {
-        const translatedText = element.getAttribute(langAttribute);
-        if (translatedText !== null) {
-          element.textContent = translatedText;
-        }
-      });
-    });
+  <!-- Galaxy Orb Element -->
+  <div id="following-orb" class="galaxy-orb"></div>
 
-    // Senior Mode Toggle
-    document.addEventListener('DOMContentLoaded', function() {
-      const toggleButton = document.getElementById('toggle-senior-mode');
-      let isSeniorMode = false;
-      if (!toggleButton) return;
-      toggleButton.addEventListener('click', function() {
-        isSeniorMode = !isSeniorMode;
-        if (isSeniorMode) {
-          document.body.classList.add('senior-mode', 'high-contrast');
-          toggleButton.innerHTML = '<i class="fas fa-eye text-2xl"></i>';
-          toggleButton.title = 'Normal View';
-        } else {
-          document.body.classList.remove('senior-mode', 'high-contrast');
-          toggleButton.innerHTML = '<i class="fas fa-universal-access text-2xl"></i>';
-          toggleButton.title = 'Senior Mode';
-        }
-      });
-    });
+  <!-- Senior Mode Toggle -->
+  <div id="senior-mode-toggle" class="fixed top-4 right-4 z-50">
+    <button id="toggle-senior-mode" class="large-button text-white rounded-full p-4 shadow-lg transition-all duration-300 pulse-gentle" style="background-color: #0aff99;" title="Toggle Senior Mode">
+      <i class="fas fa-universal-access text-2xl"></i>
+    </button>
+  </div>
 
-    // Search functionality (if search input exists)
-    document.addEventListener("DOMContentLoaded", () => {
-      const searchInput = document.getElementById("search-input");
-      const searchButton = document.getElementById("search-button");
-      if (searchInput && searchButton) {
-        function performSearch() {
-          const query = searchInput.value.trim().toLowerCase();
-          if (!query) {
-            alert("Please type something to search.");
-            return;
-          }
-          let found = false;
-          document.querySelectorAll(".tutorial-card").forEach(card => {
-            const text = card.innerText.toLowerCase();
-            if (text.includes(query)) {
-              card.scrollIntoView({ behavior: "smooth", block: "center" });
-              card.classList.add("ring-4", "ring-yellow-400");
-              setTimeout(() => card.classList.remove("ring-4", "ring-yellow-400"), 2000);
-              found = true;
-            }
-          });
-          if (!found) {
-            alert("No matching tutorials found. Try another keyword!");
-          }
-        }
-        searchButton.addEventListener("click", performSearch);
-        searchInput.addEventListener("keypress", (e) => {
-          if (e.key === "Enter") {
-            performSearch();
-          }
-        });
+  <!-- Header -->
+  <header class="hero-bg text-white shadow-lg relative z-10 overflow-hidden py-10" data-aos="fade-down">
+    <div class="container mx-auto px-6">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center space-x-3">
+          <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
+            <i class="fas fa-heart text-xl text-white"></i>
+          </div>
+          <div>
+            <h1 class="text-2xl" style="color: #de3163; font-family: 'Pacifico', cursive;" data-en="Tech Sathi" data-hi="टेक साथी" data-mr="टेक साथी">Tech Sathi</h1>
+            <p class="text-sm" style="color: #1D3557;" data-en="Easy Tech for Everyone" data-hi="सबके लिए आसान तकनीक" data-mr="सर्वांसाठी सोपे तंत्रज्ञान">Easy Tech for Everyone</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-4">
+        <button onclick="window.history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
+          <i class="fas fa-arrow-left text-xl"></i>
+        </button>
+        <div>
+          <h2 class="text-3xl font-bold" style="color: #1e3a8a;"
+              data-en="Pay and Shop"
+              data-hi="भुगतान करें और खरीदें"
+              data-mr="पे करा आणि खरेदी करा">Pay and Shop</h2>
+          <p class="extra-large-text" style="color: #1D3557;"
+             data-en="Learn how to make secure digital payments and shop online"
+             data-hi="सुरक्षित डिजिटल भुगतान करें और ऑनलाइन खरीदारी करना सीखें"
+             data-mr="सुरक्षित डिजिटल पेमेंट करा आणि ऑनलाइन खरेदी कशी करावी ते शिका">Learn how to make secure digital payments and shop online</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Tutorial Card 1 -->
+      <a href="qr-code-payment.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-qrcode text-2xl text-white"></i>
+          </div>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2 text-center"
+            data-en="Scan QR Code" data-hi="क्यूआर कोड स्कैन करें" data-mr="QR कोड स्कॅन करा">Scan QR Code</h3>
+        <p class="text-gray-600 text-center"
+           data-en="Scan QR to make quick payments"
+           data-hi="तेज़ भुगतान के लिए क्यूआर स्कैन करें"
+           data-mr="जलद पेमेंटसाठी QR स्कॅन करा">Scan QR to make quick payments</p>
+      </a>
+
+      <!-- Tutorial Card 2 -->
+      <a href="upi-id-payment.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-mobile-alt text-2xl text-white"></i>
+          </div>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2 text-center"
+            data-en="UPI Payments" data-hi="यूपीआई भुगतान" data-mr="UPI पेमेंट्स">UPI Payments</h3>
+        <p class="text-gray-600 text-center"
+           data-en="Send money using UPI ID or phone number"
+           data-hi="UPI ID या फोन नंबर से पैसे भेजें"
+           data-mr="UPI ID किंवा फोनवरून पैसे पाठवा">Send money using UPI ID or phone number</p>
+      </a>
+
+      <!-- Tutorial Card 3 -->
+      <a href="online-shopping.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-shopping-cart text-2xl text-white"></i>
+          </div>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2 text-center"
+            data-en="Online Shopping" data-hi="ऑनलाइन खरीदारी" data-mr="ऑनलाइन खरेदी">Online Shopping</h3>
+        <p class="text-gray-600 text-center"
+           data-en="Shop safely on e-commerce websites"
+           data-hi="ई-कॉमर्स वेबसाइट पर सुरक्षित रूप से खरीदें"
+           data-mr="ई-कॉमर्स साइटवर सुरक्षित खरेदी करा">Shop safely on e-commerce websites</p>
+      </a>
+
+    </div>
+  </main>
+
+  <!-- Spacer to push footer lower -->
+  <div class="py-16 md:py-24"></div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="container mx-auto px-6 text-center">
+      <p class="extra-large-text"
+         data-en="© 2024 Tech Sathi. Made with ❤️ for our beloved seniors."
+         data-hi="© 2024 टेक साथी। हमारे प्रिय बुजुर्गों के लिए ❤️ से बनाया गया।"
+         data-mr="© 2024 टेक साथी. आमच्या प्रिय ज्येष्ठांसाठी ❤️ सह बनवले.">
+        © 2024 Tech Sathi. Made with ❤️ for our beloved seniors.
+      </p>
+    </div>
+  </footer>
+
+<script>
+  // ========== GALAXY ORB CURSOR ==========
+  const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  const followingOrb = document.getElementById('following-orb');
+
+  if (isTouch) {
+    document.body.style.cursor = 'default';
+    if(followingOrb) followingOrb.remove();
+    for (let i = 0; i < 3; i++) {
+      const orb = document.createElement('div');
+      orb.className = 'galaxy-orb';
+      orb.style.cssText = `
+        position: fixed;
+        width: ${60 + Math.random() * 40}px;
+        height: ${60 + Math.random() * 40}px;
+        left: ${10 + Math.random() * 80}%;
+        top: ${20 + Math.random() * 60}%;
+        animation: float ${10 + Math.random() * 10}s ease-in-out infinite ${Math.random() * 5}s;
+        opacity: 0.6;
+      `;
+      document.body.appendChild(orb);
+    }
+  } else {
+    document.addEventListener('mousemove', e => {
+      if(followingOrb) {
+        followingOrb.style.left = e.clientX + 'px';
+        followingOrb.style.top = e.clientY + 'px';
       }
     });
-  </script>
+  }
+
+  // ========== LANGUAGE SWITCHING ==========
+  function applyLanguage() {
+    const preferredLang = localStorage.getItem('techSathiLanguage') || 'en';
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const text = el.getAttribute(`data-${preferredLang}`);
+      if (text) {
+        el.textContent = text;
+      }
+    });
+  }
+
+  applyLanguage();
+  document.addEventListener('DOMContentLoaded', applyLanguage);
+
+  // ========== SENIOR MODE TOGGLE ==========
+  const seniorModeToggle = document.getElementById('toggle-senior-mode');
+  const body = document.body;
+
+  const isSeniorMode = localStorage.getItem('seniorMode') === 'true';
+  if (isSeniorMode) {
+    body.classList.add('senior-mode');
+    seniorModeToggle.style.backgroundColor = '#facc15';
+  }
+
+  seniorModeToggle.addEventListener('click', () => {
+    const isCurrentlySeniorMode = body.classList.contains('senior-mode');
+    if (isCurrentlySeniorMode) {
+      body.classList.remove('senior-mode');
+      seniorModeToggle.style.backgroundColor = '#0aff99';
+      localStorage.setItem('seniorMode', 'false');
+    } else {
+      body.classList.add('senior-mode');
+      seniorModeToggle.style.backgroundColor = '#facc15';
+      localStorage.setItem('seniorMode', 'true');
+    }
+  });
+
+  // ========== AOS INIT ==========
+  AOS.init({
+    duration: 800,
+    once: true,
+    offset: 100
+  });
+</script>
 
 </body>
 </html>

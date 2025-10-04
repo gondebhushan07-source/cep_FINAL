@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Safe Online Shopping - Tech Sathi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', Arial, sans-serif; }
+    .extra-large-text { font-size: 1.125rem; line-height: 1.75; }
+    .large-button { min-height: 3.5rem; min-width: 3.5rem; font-size: 1rem; font-weight: 600; padding: 0.75rem; }
+    .voice-btn { background: linear-gradient(135deg, #10b981, #059669); transition: all 0.3s ease; min-height: 3rem; font-size: 0.875rem; padding: 0.75rem 1rem; color: white; border: none; cursor: pointer; border-radius: 9999px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    .warm-bg { background: white; }
+    .step-card { background: #ffffff; border: 1px solid #976db9; border-left: 4px solid #667eea; transition: all 0.5s ease; color: #111827; opacity: 0; transform: translateY(20px); margin-bottom: 1.5rem; border-radius: 1rem; padding: 1.5rem; }
+    .step-card.animate-in { opacity: 1; transform: translateY(0); }
+    .step-image { transition: all 0.3s ease; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); width: 100%; height: auto; }
+    .step-number { width: 2.5rem; height: 2.5rem; flex-shrink: 0; }
+    .fixed-buttons { position: fixed; top: 1rem; right: 1rem; z-index: 50; display: flex; flex-direction: column; gap: 0.75rem; }
+    .progress-bar { position: fixed; top: 0; left: 0; width: 0%; height: 4px; background: linear-gradient(90deg, #3b82f6, #8b5cf6); z-index: 1000; transition: width 0.3s ease; }
+    .step-content { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .step-text { flex: 1; order: 2; }
+    .step-image-container { flex: 1; order: 1; }
+    .senior-mode { font-size: 1.25rem !important; }
+    .senior-mode h1 { font-size: 2.5rem !important; }
+    .senior-mode h2 { font-size: 2rem !important; }
+    .senior-mode h3 { font-size: 1.75rem !important; }
+    .senior-mode p { font-size: 1.5rem !important; }
+    .senior-mode button { font-size: 1.125rem !important; min-height: 4rem !important; }
+    .voice-btn:hover { transform: scale(1.05); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); }
+    .voice-btn.speaking { background: linear-gradient(135deg, #ef4444, #dc2626); animation: pulse-voice 1s ease-in-out infinite; }
+    @keyframes pulse-voice { 50% { transform: scale(1.05); } }
+    .sparkle { position: fixed; font-size: 16px; color: #ffd700; pointer-events: none; z-index: 9998; animation: sparkle-anim 1s ease-out forwards; }
+    @keyframes sparkle-anim { 0% { opacity: 1; transform: scale(0) rotate(0deg);} 50% { opacity: 1; transform: scale(1) rotate(180deg);} 100% { opacity: 0; transform: scale(0) rotate(360deg);} }
+    .hero-bg { background: #A0D9E3; position: relative; }
+    @media (min-width: 768px) {
+      .extra-large-text { font-size: 1.25rem; }
+      .large-button { min-height: 4rem; min-width: 4rem; font-size: 1.1rem; }
+      .voice-btn { font-size: 1rem; padding: 0.875rem 1.25rem; }
+      .step-content { flex-direction: row; text-align: left; gap: 2rem; }
+      .step-text { flex: 1; padding-right: 1.5rem; }
+      .step-image-container { flex: 1; max-width: 50%; }
+      .step-number { width: 3rem; height: 3rem; }
+      .step-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4); }
+      .senior-mode h1 { font-size: 3rem !important; }
+    }
+    @media (min-width: 1024px) { .extra-large-text { font-size: 1.375rem; } .step-number { width: 3.5rem; height: 3.5rem; } .step-card:hover { transform: translateY(-6px) scale(1.01); box-shadow: 0 0 25px rgba(102, 126, 234, 0.6); } .senior-mode h1 { font-size: 3.5rem !important; } }
+  </style>
+</head>
+<body class="warm-bg min-h-screen">
+<div class="progress-bar" id="progressBar"></div>
+<div class="fixed-buttons">
+  <button id="toggle-senior-mode" class="large-button bg-purple-600 hover:bg-purple-700 text-white rounded-full shadow-lg transition-all duration-300" title="Toggle Senior Mode">
+    <i class="fas fa-universal-access text-xl"></i>
+  </button>
+</div>
+<header class="hero-bg text-white shadow-lg relative z-10 overflow-hidden">
+  <div class="container mx-auto px-6 py-6">
+    <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center space-x-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-violet-600 rounded-xl flex items-center justify-center shadow-lg">
+          <i class="fas fa-shopping-cart text-xl text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-2xl" style="color: #de3163; font-family: 'Pacifico', cursive;">Tech Sathi</h1>
+          <p class="text-sm" style="color: #1D3557;">Easy Tech for Everyone</p>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center space-x-4">
+      <button onclick="window.history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
+        <i class="fas fa-arrow-left text-xl"></i>
+      </button>
+      <div>
+        <h2 class="text-3xl font-bold" style="color: #1e3a8a;"
+            data-en="Safe Online Shopping"
+            data-hi="सुरक्षित ऑनलाइन खरीदारी"
+            data-mr="सुरक्षित ऑनलाइन खरेदी">Safe Online Shopping</h2>
+        <p class="extra-large-text" style="color: #1D3557;"
+           data-en="Buy confidently with these simple safety tips"
+           data-hi="इन सरल सुरक्षा टिप्स के साथ आत्मविश्वास से खरीदें"
+           data-mr="या सोप्या सुरक्षा टिप्ससह आत्मविश्वासाने खरेदी करा">Buy confidently with these simple safety tips</p>
+      </div>
+    </div>
+  </div>
+  <div class="absolute top-10 left-10 text-6xl" style="color: rgba(255, 107, 0, 0.3);">
+    <i class="fas fa-lock"></i>
+  </div>
+  <div class="absolute bottom-10 right-10 text-6xl" style="color: rgba(30, 58, 138, 0.3);">
+    <i class="fas fa-globe"></i>
+  </div>
+</header>
+<main class="px-4 py-8 md:px-6 md:py-12 max-w-6xl mx-auto">
+  <section class="mb-12 md:mb-16">
+    <h2 class="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-center text-gray-900"
+        data-en="Easy Steps for Safe Online Shopping"
+        data-hi="सुरक्षित ऑनलाइन खरीदारी के आसान कदम"
+        data-mr="सुरक्षित ऑनलाइन खरेदीसाठी सोपी पावले">Easy Steps for Safe Online Shopping</h2>
+    <div class="space-y-6 md:space-y-8">
+      <div class="step-card"><div class="step-content"><div class="step-text"><div class="flex items-center justify-center md:justify-start mb-4"><div class="step-number rounded-full bg-purple-600 flex items-center justify-center mr-4 shadow-lg"><span class="text-white font-bold text-lg md:text-xl">1</span></div><h3 class="text-lg md:text-xl font-bold text-gray-900" data-en="Choose Trusted Websites" data-hi="विश्वसनीय वेबसाइट चुनें" data-mr="विश्वासार्ह वेबसाइट निवडा">Choose Trusted Websites</h3></div><p class="extra-large-text text-gray-600 mb-4 md:mb-6" data-en="Shop from well-known sites and check for a lock icon (HTTPS) in the address bar." data-hi="जानी-मानी साइटों से खरीदें और एड्रेस बार में लॉक आइकन (HTTPS) देखें।" data-mr="प्रसिद्ध साइटवरून खरेदी करा आणि अ‍ॅड्रेस बारमध्ये लॉक चिन्ह (HTTPS) तपासा.">Shop from well-known sites and check for a lock icon (HTTPS) in the address bar.</p><button class="voice-btn inline-flex items-center" onclick="toggleSpeakStep(0, this)"><i class="fas fa-volume-up text-sm md:text-lg mr-2"></i><span>Listen to Step 1</span></button></div><div class="step-image-container"><img src="images/shopping1.jpg" alt="Trusted Websites" class="step-image"></div></div></div>
+      <div class="step-card"><div class="step-content"><div class="step-text"><div class="flex items-center justify-center md:justify-start mb-4"><div class="step-number rounded-full bg-purple-600 flex items-center justify-center mr-4 shadow-lg"><span class="text-white font-bold text-lg md:text-xl">2</span></div><h3 class="text-lg md:text-xl font-bold text-gray-900" data-en="Search the Product" data-hi="उत्पाद खोजें" data-mr="उत्पादन शोधा">Search the Product</h3></div><p class="extra-large-text text-gray-600 mb-4 md:mb-6" data-en="Use the website's search to find products and compare prices and reviews." data-hi="उत्पाद ढूंढने के लिए वेबसाइट के सर्च का उपयोग करें और कीमतों व समीक्षाओं की तुलना करें।" data-mr="वेबसाइटच्या शोधाचा वापर करून उत्पादने शोधा आणि किंमती व पुनरावलोकने तुलना करा.">Use the website's search to find products and compare prices and reviews.</p><button class="voice-btn inline-flex items-center" onclick="toggleSpeakStep(1, this)"><i class="fas fa-volume-up text-sm md:text-lg mr-2"></i><span>Listen to Step 2</span></button></div><div class="step-image-container"><img src="images/shopping2.png" alt="Search Products" class="step-image"></div></div></div>
+      <div class="step-card"><div class="step-content"><div class="step-text"><div class="flex items-center justify-center md:justify-start mb-4"><div class="step-number rounded-full bg-purple-600 flex items-center justify-center mr-4 shadow-lg"><span class="text-white font-bold text-lg md:text-xl">3</span></div><h3 class="text-lg md:text-xl font-bold text-gray-900" data-en="Check Ratings & Reviews" data-hi="रेटिंग और समीक्षा देखें" data-mr="रेटिंग आणि पुनरावलोकने तपासा">Check Ratings & Reviews</h3></div><p class="extra-large-text text-gray-600 mb-4 md:mb-6" data-en="Read reviews, ratings, and seller details to ensure quality and reliability." data-hi="गुणवत्ता और विश्वसनीयता सुनिश्चित करने के लिए समीक्षा, रेटिंग और विक्रेता विवरण पढ़ें।" data-mr="गुणवत्ता आणि विश्वासार्हता सुनिश्चित करण्यासाठी पुनरावलोकने, रेटिंग आणि विक्रेत्याचे तपशील वाचा.">Read reviews, ratings, and seller details to ensure quality and reliability.</p><button class="voice-btn inline-flex items-center" onclick="toggleSpeakStep(2, this)"><i class="fas fa-volume-up text-sm md:text-lg mr-2"></i><span>Listen to Step 3</span></button></div><div class="step-image-container"><img src="images/shopping3.png" alt="Reviews and Ratings" class="step-image"></div></div></div>
+      <div class="step-card"><div class="step-content"><div class="step-text"><div class="flex items-center justify-center md:justify-start mb-4"><div class="step-number rounded-full bg-purple-600 flex items-center justify-center mr-4 shadow-lg"><span class="text-white font-bold text-lg md:text-xl">4</span></div><h3 class="text-lg md:text-xl font-bold text-gray-900" data-en="Add to Cart & Checkout" data-hi="कार्ट में जोड़ें और चेकआउट करें" data-mr="कार्टमध्ये जोडा आणि चेकआऊट करा">Add to Cart & Checkout</h3></div><p class="extra-large-text text-gray-600 mb-4 md:mb-6" data-en="Add selected items to your cart and proceed to secure checkout." data-hi="चयनित आइटम्स को कार्ट में जोड़ें और सुरक्षित चेकआउट करें।" data-mr="निवडलेली आयटम्स कार्टमध्ये जोडा आणि सुरक्षित चेकआऊट करा.">Add selected items to your cart and proceed to secure checkout.</p><button class="voice-btn inline-flex items-center" onclick="toggleSpeakStep(3, this)"><i class="fas fa-volume-up text-sm md:text-lg mr-2"></i><span>Listen to Step 4</span></button></div><div class="step-image-container"><img src="images/shopping4.png" alt="Add to Cart" class="step-image"></div></div></div>
+      <div class="step-card"><div class="step-content"><div class="step-text"><div class="flex items-center justify-center md:justify-start mb-4"><div class="step-number rounded-full bg-purple-600 flex items-center justify-center mr-4 shadow-lg"><span class="text-white font-bold text-lg md:text-xl">5</span></div><h3 class="text-lg md:text-xl font-bold text-gray-900" data-en="Choose Safe Payment" data-hi="सुरक्षित भुगतान चुनें" data-mr="सुरक्षित पेमेंट निवडा">Choose Safe Payment</h3></div><p class="extra-large-text text-gray-600 mb-4 md:mb-6" data-en="Prefer UPI, cards, or Cash on Delivery; avoid saving card details on public/shared devices." data-hi="UPI, कार्ड या कैश ऑन डिलीवरी को प्राथमिकता दें; सार्वजनिक/साझा उपकरणों पर कार्ड विवरण सहेजने से बचें।" data-mr="UPI, कार्ड किंवा Cash on Delivery ला प्राधान्य द्या; सार्वजनिक/शेअर्ड डिव्हाइसवर कार्ड तपशील सेव्ह करणे टाळा.">Prefer UPI, cards, or Cash on Delivery; avoid saving card details on public/shared devices.</p><button class="voice-btn inline-flex items-center" onclick="toggleSpeakStep(4, this)"><i class="fas fa-volume-up text-sm md:text-lg mr-2"></i><span>Listen to Step 5</span></button></div><div class="step-image-container"><img src="images/shopping5.png" alt="Payment Options" class="step-image"></div></div></div>
+      <div class="step-card"><div class="step-content"><div class="step-text"><div class="flex items-center justify-center md:justify-start mb-4"><div class="step-number rounded-full bg-purple-600 flex items-center justify-center mr-4 shadow-lg"><span class="text-white font-bold text-lg md:text-xl">6</span></div><h3 class="text-lg md:text-xl font-bold text-gray-900" data-en="Track Order & Beware of Scams" data-hi="ऑर्डर ट्रैक करें और धोखाधड़ी से सावधान रहें" data-mr="ऑर्डर ट्रॅक करा आणि फसवणुकीपासून सावध रहा">Track Order & Beware of Scams</h3></div><p class="extra-large-text text-gray-600 mb-4 md:mb-6" data-en="Track your order in the app. Ignore calls asking for OTP or payment confirmations." data-hi="ऐप में अपनी ऑर्डर को ट्रैक करें। OTP या भुगतान पुष्टि मांगने वाली कॉल्स को नज़रअंदाज़ करें।" data-mr="अॅपमध्ये तुमचा ऑर्डर ट्रॅक करा. OTP किंवा पेमेंट पुष्टीकरण विचारणारे कॉल्स दुर्लक्ष करा.">Track your order in the app. Ignore calls asking for OTP or payment confirmations.</p><button class="voice-btn inline-flex items-center" onclick="toggleSpeakStep(5, this)"><i class="fas fa-volume-up text-sm md:text-lg mr-2"></i><span>Listen to Step 6</span></button></div><div class="step-image-container"><img src="images/shopping6.png" alt="Track Orders" class="step-image"></div></div></div>
+    </div>
+  </section>
+</main>
+<footer class="bg-gray-800 text-white py-8 md:py-12">
+  <div class="container mx-auto px-6 text-center">
+    <p class="extra-large-text">© 2024 Tech Sathi. Made with ❤ for our beloved seniors.</p>
+  </div>
+</footer>
+<script>
+  // Language switching for elements with data-en/data-hi/data-mr
+  function applyLanguage() {
+    const preferredLang = localStorage.getItem('techSathiLanguage') || 'en';
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const text = el.getAttribute(`data-${preferredLang}`);
+      if (text) el.textContent = text;
+    });
+  }
+  document.addEventListener('DOMContentLoaded', applyLanguage);
+
+  let appState = { seniorMode: false };
+  document.getElementById('toggle-senior-mode').addEventListener('click', () => { document.body.classList.toggle('senior-mode'); appState.seniorMode = !appState.seniorMode; });
+  function createSparkle(x, y) { const s = document.createElement('div'); s.innerHTML = '✨'; s.className = 'sparkle'; s.style.left = x + 'px'; s.style.top = y + 'px'; document.body.appendChild(s); setTimeout(() => s.remove(), 1000); }
+  let lastSparkle = 0; document.addEventListener('mousemove', (e) => { const now = Date.now(); if (now - lastSparkle > 150 && Math.random() < 0.08) { createSparkle(e.clientX, e.clientY); lastSparkle = now; } });
+  function animateOnScroll() { document.querySelectorAll('.step-card:not(.animate-in)').forEach(card => { if (card.getBoundingClientRect().top < window.innerHeight * 0.85) { card.classList.add('animate-in'); } }); }
+  window.addEventListener('scroll', () => { animateOnScroll(); const p = Math.min((window.pageYOffset / (document.documentElement.scrollHeight - window.innerHeight)) * 100, 100); document.getElementById('progressBar').style.width = p + '%'; });
+  window.addEventListener('load', animateOnScroll); animateOnScroll();
+  const synth = window.speechSynthesis; let voices = []; function loadVoices(){ voices = synth.getVoices(); } loadVoices(); if (synth.onvoiceschanged !== undefined) { synth.onvoiceschanged = loadVoices; }
+  const stepTexts = [
+    "Step 1: Choose Trusted Websites. Shop from well-known sites and check for a lock icon (HTTPS) in the address bar.",
+    "Step 2: Search the Product. Use the website's search to find products and compare prices and reviews.",
+    "Step 3: Check Ratings and Reviews. Read reviews, ratings, and seller details to ensure quality and reliability.",
+    "Step 4: Add to Cart and Checkout. Add selected items to your cart and proceed to secure checkout.",
+    "Step 5: Choose Safe Payment. Prefer UPI, cards, or Cash on Delivery; avoid saving card details on public/shared devices.",
+    "Step 6: Track Order and Beware of Scams. Track your order in the app. Ignore calls asking for OTP or payment confirmations."
+  ];
+  function toggleSpeakStep(num, btn) { if (synth.speaking) { synth.cancel(); btn.querySelector('i').className = 'fas fa-volume-up text-sm md:text-lg mr-2'; btn.classList.remove('speaking'); } else { const u = new SpeechSynthesisUtterance(stepTexts[num]); u.voice = voices.find(v => v.lang.includes('en')) || voices[0]; u.rate = 0.85; synth.speak(u); btn.querySelector('i').className = 'fas fa-pause text-sm md:text-lg mr-2'; btn.classList.add('speaking'); setTimeout(() => { btn.querySelector('i').className = 'fas fa-volume-up text-sm md:text-lg mr-2'; btn.classList.remove('speaking'); }, 12000); } }
+</script>
+</body>
+</html>

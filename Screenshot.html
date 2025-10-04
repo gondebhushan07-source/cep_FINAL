@@ -596,9 +596,20 @@ function toggleSpeakStep(stepNumber, button) {
     });
   }
 
-  window.addEventListener('DOMContentLoaded', () => {
-    updateLanguage(currentLanguage);
-  });
+  // Language retrieval and application
+  function applyLanguage() {
+    const savedLanguage = localStorage.getItem('techSathiLanguage') || 'en';
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const text = el.getAttribute(`data-${savedLanguage}`);
+      if (text) {
+        el.textContent = text;
+      }
+    });
+  }
+  
+  document.addEventListener('DOMContentLoaded', applyLanguage);
+  window.addEventListener('load', applyLanguage);
+  applyLanguage();
 
   const seniorModeToggle = document.getElementById('toggle-senior-mode');
   const body = document.body;

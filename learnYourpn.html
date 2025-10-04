@@ -268,15 +268,21 @@
     }
   });
 
-  // LANGUAGE: Load from localStorage (set by index.html)
-  document.addEventListener('DOMContentLoaded', () => {
-    const lang = localStorage.getItem('techSathiLanguage') || 'en';
-        
-    // Apply language to all translatable elements
-    document.querySelectorAll(`[data-${lang}]`).forEach(el => {
-      el.textContent = el.getAttribute(`data-${lang}`);
+  // Language retrieval and application
+  function applyLanguage() {
+    const savedLanguage = localStorage.getItem('techSathiLanguage') || 'en';
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const text = el.getAttribute(`data-${savedLanguage}`);
+      if (text) {
+        el.textContent = text;
+      }
     });
-  });
+  }
+  
+  // Apply language on page load
+  document.addEventListener('DOMContentLoaded', applyLanguage);
+  window.addEventListener('load', applyLanguage);
+  applyLanguage();
 </script>
 
 </body>

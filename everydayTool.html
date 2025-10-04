@@ -593,28 +593,20 @@
     }
   }
 
-  // LANGUAGE: Load from localStorage (set by index.html or any other page)
-  document.addEventListener('DOMContentLoaded', () => {
-    // Retrieve the selected language from localStorage
-    const savedLanguage = localStorage.getItem('techSathiLanguage') || 'en'; // Default to 'en' if not set
-
-    // Define your translation keys (must match the data-* attributes in your HTML)
-    const langAttribute = `data-${savedLanguage}`;
-
-    // Find all elements that have the corresponding language attribute (e.g., data-en, data-hi, data-mr)
-    const translatableElements = document.querySelectorAll(`[${langAttribute}]`);
-
-    // Update the text content of those elements
-    translatableElements.forEach(element => {
-      // Get the translated text from the data attribute
-      const translatedText = element.getAttribute(langAttribute);
-      
-      // Only update if a translation exists for that element
-      if (translatedText !== null) {
-        element.textContent = translatedText;
+  // Language retrieval and application
+  function applyLanguage() {
+    const savedLanguage = localStorage.getItem('techSathiLanguage') || 'en';
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const text = el.getAttribute(`data-${savedLanguage}`);
+      if (text) {
+        el.textContent = text;
       }
     });
-  });
+  }
+  
+  document.addEventListener('DOMContentLoaded', applyLanguage);
+  window.addEventListener('load', applyLanguage);
+  applyLanguage();
 
 
 

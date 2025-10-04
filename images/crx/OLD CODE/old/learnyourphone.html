@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en"> <!-- This will be updated by JS -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone Basics - Senior Helper</title>
+    <!-- ✅ Fixed: Removed extra spaces in CDN URLs -->
+    <script src="https://cdn.tailwindcss.com    "></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css    ">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+       * {
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        /* ✅ ENHANCED SENIOR MODE - Bright, Large, High Contrast */
+        .senior-mode {
+            font-size: 1.6rem !important; /* Larger base size */
+            line-height: 1.7 !important;
+            /* Set the background for senior mode to the same light color */
+            background: #fefefe !important;
+            color: #111 !important;
+        }
+
+        .senior-mode h1 { font-size: 3.2rem !important; }
+        .senior-mode h2 { font-size: 2.6rem !important; }
+        .senior-mode h3 { font-size: 2.2rem !important; }
+        .senior-mode button {
+            font-size: 1.8rem !important;
+            padding: 1.5rem 3rem !important;
+            min-height: 5rem !important;
+        }
+        .senior-mode .nav-item { font-size: 1.8rem !important; }
+        .senior-mode .extra-large-text { font-size: 1.6rem !important; }
+
+        /* Senior Mode Card Styles */
+        .senior-mode .dark-card {
+            background: white !important;
+            border: 2px solid #e5e7eb !important;
+            color: #111 !important;
+            transform: scale(1.05) !important; /* Slightly less scale for tutorial cards */
+        }
+
+        .senior-mode .dark-card h3,
+        .senior-mode .dark-card p {
+            color: #111 !important;
+        }
+
+        .senior-mode input,
+        .senior-mode textarea {
+            background: white !important;
+            color: #111 !important;
+            border-color: #9ca3af !important;
+            font-size: 1.6rem !important;
+            padding: 1.2rem !important;
+        }
+
+        .senior-mode footer {
+            background: #f9fafb !important;
+            color: #111 !important;
+        }
+
+        .senior-mode .fa {
+            color: #111 !important;
+        }
+
+        .senior-mode header {
+            background: linear-gradient(90deg, #2563eb, #1d4ed8) !important;
+        }
+
+        /* Buttons */
+        .large-button {
+            min-height: 4rem;
+            min-width: 8rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* ✅ SENIOR MODE TOGGLE BUTTON */
+        #senior-mode-toggle {
+            min-height: 3.5rem;
+            min-width: 3.5rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border-radius: 50%;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 50; /* Ensure it's above other content */
+        }
+
+        #senior-mode-toggle i {
+            transition: transform 0.3s ease;
+        }
+
+        #senior-mode-toggle:hover i {
+            transform: rotate(15deg);
+        }
+
+        /* Text */
+        .extra-large-text {
+            font-size: 1.125rem;
+            line-height: 1.75;
+        }
+
+        /* ✅ FMHY.NET STYLE: Light, Minimal Cards (Updated from .dark-card) */
+        .dark-card { /* Renamed from .warm-card, but now styled as light */
+          background: #fefefe; /* A very light off-white color */
+          border: 1px solid #d1d5db; /* Use a light gray border (e.g., Tailwind's gray-300) */
+          transition: all 0.3s ease;
+          position: relative; /* Needed for the ::before pseudo-element */
+          isolation: isolate; /* Ensures z-index stacking context is correct */
+          color: #111827; /* Dark text for contrast on the light background */
+        }
+        /* --- Updated Colorful Hover Effect for Light Cards --- */
+        .dark-card:hover { /* Updated selector */
+          background: #f3f4f6; /* Slightly darker off-white on hover (e.g., Tailwind's gray-100) */
+          transform: translateY(-4px) scale(1.03);
+          /* --- Keep the colorful glow effect, but maybe adjust intensity if needed --- */
+          box-shadow: 0 0 25px rgba(59, 130, 246, 0.6), /* Blue glow */
+                      0 0 50px rgba(59, 130, 246, 0.3), /* Larger, softer blue glow */
+                      0 20px 40px rgba(0, 0, 0, 0.2);  /* Subtle dark shadow for depth */
+
+
+          /* --- Optional: Animated Gradient Border Effect (might need tweaking) --- */
+          /* This part uses a pseudo-element for an animated border */
+          /* border-radius: inherit; is important if the card has rounded corners */
+        }
+        /* Optional: Animated Gradient Border Effect - Might need color adjustment */
+        .dark-card:hover::before { /* Updated selector */
+          content: '';
+          position: absolute;
+          top: -2px;
+          left: -2px;
+          right: -2px;
+          bottom: -2px;
+          /* Multi-color gradient background - Kept as is, adjust if needed */
+          background: linear-gradient(45deg, #3b82f6, #8b5cf6, #06b6d4, #3b82f6);
+          border-radius: inherit; /* Inherits the border-radius from .dark-card */
+          z-index: -1; /* Place it behind the card content */
+          opacity: 0;
+          /* Animation to make it fade in/out */
+          animation: glow-border 2s linear infinite;
+          filter: blur(8px); /* Blur it to create a soft glow */
+        }
+        @keyframes glow-border {
+          0%, 100% { opacity: 0; }
+          50% { opacity: 1; }
+        }
+        /* --- End of Updated Hover Effect --- */
+
+
+        /* Header */
+        .header-bg {
+            background: #111827; /* gray-900 */
+        }
+
+        /* Footer */
+        .footer-bg {
+            background: #111827; /* gray-900 */
+        }
+
+        /* ✅ GALAXY ORB CURSOR - CSS */
+        .galaxy-orb {
+          position: fixed;
+          width: 80px;
+          height: 80px;
+          border-radius: 50%;
+          pointer-events: none;
+          z-index: 9999;
+          background: radial-gradient(
+            circle at 40% 40%,
+            rgba(100, 200, 255, 0.5),
+            rgba(150, 100, 255, 0.4) 40%,
+            rgba(255, 100, 200, 0.3) 70%,
+            transparent 90%
+          );
+          filter: blur(8px);
+          animation: pulse 4s ease-in-out infinite;
+          opacity: 0.8;
+        }
+        @keyframes pulse {
+          0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.7; }
+          50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.9; }
+        }
+        .floating-orb {
+          position: absolute;
+          animation: float 15s ease-in-out infinite;
+          opacity: 0.6;
+        }
+        @keyframes float {
+          0%, 100% { transform: translate(0, 0) rotate(0deg); }
+          25% { transform: translate(50px, -30px) rotate(90deg); }
+          50% { transform: translate(0, -60px) rotate(180deg); }
+          75% { transform: translate(-50px, -30px) rotate(270deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          * { animation: none !important; }
+        }
+
+        /* Adjust fixed buttons */
+        #senior-mode-toggle {
+            top: 1rem;
+            right: 1rem;
+        }
+
+        #voice-assistant-toggle {
+            top: 5rem;
+            right: 1rem;
+        }
+
+        /* Optional: vertically center icons inside buttons */
+        #toggle-senior-mode i,
+        #voice-assistant-btn i {
+            line-height: 1;
+        }
+
+        /* Icon Bounce */
+        .icon-bounce {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .tutorial-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* High Contrast */
+        .high-contrast {
+            filter: contrast(1.4) brightness(1.1);
+        }
+    </style>
+</head>
+<!-- ✅ Changed body background to cream and text to dark gray -->
+<body class="bg-[#fdf8f0] text-[#333] min-h-screen">
+
+<!-- ✅ GALAXY ORB CURSOR - HTML ELEMENT -->
+<div id="following-orb" class="galaxy-orb"></div>
+
+<!-- Senior Mode Toggle -->
+<div id="senior-mode-toggle" class="fixed top-4 right-4 z-50">
+    <button id="toggle-senior-mode" class="large-button bg-indigo-600 hover:bg-indigo-700 text-white rounded-full p-4 shadow-lg transition-all duration-300" title="Toggle Senior Mode">
+        <i class="fas fa-universal-access text-2xl"></i>
+    </button>
+</div>
+
+<!-- Navigation Header -->
+<!-- ✅ Updated header layout to justify-start and adjusted inner elements -->
+<header class="bg-gradient-to-r from-blue-400 to-blue-600 text-white shadow-lg">
+    <div class="container px-6 py-6">
+        <div class="flex flex-col md:flex-row justify-start items-start md:items-center gap-6">
+
+            <!-- ✅ Added: Clickable Tech Sathi Title -->
+            <div class="text-left md:text-center">
+                <a href="index.html" class="block hover:underline transition duration-300">
+                    <h1 class="text-3xl md:text-4xl font-bold" data-en="Tech Sathi" data-hi="टेक साथी" data-mr="टेक साथी">Tech Sathi</h1>
+                    <p class="text-blue-100 extra-large-text" data-en="Easy Tech for Everyone" data-hi="सबके लिए आसान तकनीक" data-mr="सर्वांसाठी सोपे तंत्रज्ञान">Easy Tech for Everyone</p>
+                </a>
+            </div>
+
+            <!-- ✅ Shifted content further left by adjusting layout classes -->
+            <div class="flex items-center space-x-4 ml-0"> <!-- ml-0 ensures it hugs the left content -->
+                <button onclick="history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                </button>
+                <div>
+                    <!-- Removed mt-4 md:mt-0 to keep it aligned left with the button -->
+                    <h1 class="text-3xl font-bold" data-en="Learn Your Phone" data-hi="अपना फ़ोन सीखें" data-mr="तुमचा फोन शिका">Learn Your Phone</h1>
+                    <p class="text-blue-100" data-en="Master the basics of using your smartphone" data-hi="अपने स्मार्टफोन का उपयोग करने की मूल बातें सीखें" data-mr="तुमच्या स्मार्टफोनचा वापर करण्याच्या मूलभूत गोष्टी शिका">Master the basics of using your smartphone</p>
+                </div>
+            </div>
+
+            <!-- Language Selector REMOVED -->
+            <!--
+            <div class="relative" id="lang-dropdown-container">
+                <button id="lang-dropdown-btn" class="large-button flex items-center px-4 py-2 bg-blue-700 rounded-lg hover:bg-blue-800 shadow-lg">
+                    <i class="fas fa-globe mr-2"></i>
+                    <span id="current-language">English</span>
+                    <i class="fas fa-chevron-down ml-2"></i>
+                </button>
+                <div id="lang-dropdown" class="absolute right-0 mt-2 w-52 bg-white rounded-lg shadow-xl z-10 hidden">
+                    <div class="py-2">
+                        <a href="#" class="block px-4 py-3 text-lg text-gray-200 hover:bg-gray-700 language-option" data-lang="en">English</a>
+                        <a href="#" class="block px-4 py-3 text-lg text-gray-200 hover:bg-gray-700 language-option" data-lang="hi">Hindi (हिंदी)</a>
+                        <a href="#" class="block px-4 py-3 text-lg text-gray-200 hover:bg-gray-700 language-option" data-lang="mr">Marathi (मराठी)</a>
+                    </div>
+                </div>
+            </div>
+            -->
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="container mx-auto px-6 py-12">
+
+    <!-- Quick Start Guide -->
+    <section class="mb-12">
+        <!-- ✅ Updated card background and text colors for light theme -->
+        <div class="dark-card p-8 rounded-2xl shadow-lg mb-8">
+            <div class="text-center mb-8">
+                <div class="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4 icon-bounce">
+                    <i class="fas fa-mobile-alt text-3xl text-white"></i>
+                </div>
+                <!-- ✅ Updated heading color for contrast -->
+                <h2 class="text-3xl font-bold text-gray-900 mb-4" data-en="Phone Basics - Start Here" data-hi="फोन की बुनियादी बातें - यहाँ से शुरू करें" data-mr="फोनची मूलभूत गोष्टी - इथून सुरुवात करा">Phone Basics - Start Here</h2>
+                 <!-- ✅ Updated paragraph color for contrast -->
+                <p class="text-gray-600 extra-large-text max-w-3xl mx-auto" data-en="Don't worry if phones seem complicated. We'll teach you step by step, at your own pace. Every expert was once a beginner!" data-hi="अगर फोन जटिल लगते हैं तो चिंता न करें। हम आपको कदम दर कदम, आपकी अपनी गति से सिखाएंगे। हर विशेषज्ञ कभी शुरुआती था!" data-mr="जर फोन क्लिष्ट वाटत असेल तर काळजी करू नका. आम्ही तुम्हाला चरणबद्धपणे, तुमच्या स्वत:च्या गतीने शिकवू. प्रत्येक तज्ञ एकेकाळी नवशिक्या होता!">Don't worry if phones seem complicated. We'll teach you step by step, at your own pace. Every expert was once a beginner!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Basic Tutorials Grid -->
+    <section class="mb-16">
+        <!-- ✅ Updated heading color for contrast -->
+        <h2 class="text-2xl font-bold text-gray-900 mb-8 text-center" data-en="Essential Phone Skills" data-hi="आवश्यक फोन कौशल" data-mr="आवश्यक फोन कौशल्ये">Essential Phone Skills</h2> <!-- Changed text color to gray-900 -->
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+
+            <!-- Tutorial 1: How to Take a Screenshot -->
+            <a href="screenshot.html" class="block" style="text-decoration: none;">
+                <!-- ✅ Updated card background and text colors for light theme -->
+                <div class="dark-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card" data-tutorial="take-photos">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-camera text-2xl text-white"></i>
+                        </div>
+                        <!-- ✅ Updated heading color for contrast -->
+                        <h3 class="text-xl font-bold text-gray-900 mb-2" data-en="How to Take a Screenshot" data-hi="स्क्रीनशॉट लें" data-mr="स्क्रीनशॉट घेणे">How to Take a Screenshot</h3>
+                         <!-- ✅ Updated paragraph color for contrast -->
+                        <p class="text-gray-600 mb-4" data-en="Step-by-step guide to capture your screen." data-hi="अपनी स्क्रीन कैप्चर करने के लिए चरण-दर-चरण मार्गदर्शिका" data-mr="आपला स्क्रीन कॅप्चर करण्यासाठी टप्प्याटप्प्याने मार्गदर्शक">Step-by-step guide to capture your screen.</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Tutorial 2: How to Set Ringtones & Notifications -->
+            <!-- ✅ Updated card background and text colors for light theme -->
+            <div class="dark-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card" data-tutorial="receive-calls">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-phone-alt text-2xl text-white"></i>
+                    </div>
+                    <!-- ✅ Updated heading color for contrast -->
+                    <h3 class="text-xl font-bold text-gray-900 mb-2" data-en="How to Set Ringtones & Notifications" data-hi="कॉल रिसीव करना" data-mr="कॉल रिसीव्ह करणे">How to Set Ringtones & Notifications</h3>
+                     <!-- ✅ Updated paragraph color for contrast -->
+                    <p class="text-gray-600 mb-4" data-en="Answer and decline calls properly" data-hi="कॉल सही तरीके से उठाना और काटना" data-mr="कॉल योग्य पद्धतीने उचलणे आणि कापणे">Answer and decline calls properly</p>
+                </div>
+            </div>
+
+            <!-- Tutorial 3: How to Mute Unnecessary Notifications -->
+            <!-- ✅ Updated card background and text colors for light theme -->
+            <div class="dark-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card" data-tutorial="send-messages">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-sms text-2xl text-white"></i>
+                    </div>
+                    <!-- ✅ Updated heading color for contrast -->
+                    <h3 class="text-xl font-bold text-gray-900 mb-2" data-en="How to Mute Unnecessary Notifications" data-hi="संदेश भेजना" data-mr="संदेश पाठवणे">How to Mute Unnecessary Notifications</h3>
+                     <!-- ✅ Updated paragraph color for contrast -->
+                    <p class="text-gray-600 mb-4" data-en="Type and send text messages" data-hi="टेक्स्ट संदेश टाइप करना और भेजना" data-mr="मजकूर संदेश टाइप करणे आणि पाठवणे">Type and send text messages</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    // Restore language on every page based on the selection made in index.html
+    const lang = localStorage.getItem("selectedLanguage") || "en";
+    document.querySelectorAll("[data-en], [data-hi], [data-mr]").forEach(el => {
+        const text = el.getAttribute(`data-${lang}`);
+        if (text) el.textContent = text;
+    });
+
+    // ✅ GALAXY ORB CURSOR ANIMATION - JS INTEGRATION
+    const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    const followingOrb = document.getElementById('following-orb');
+
+    if (isTouch) {
+        document.body.style.cursor = 'default';
+        followingOrb.remove();
+
+        // Create 3 floating ambient orbs
+        for (let i = 0; i < 3; i++) {
+            const orb = document.createElement('div');
+            orb.className = 'galaxy-orb floating-orb';
+            orb.style.width = (60 + Math.random() * 40) + 'px';
+            orb.style.height = orb.style.width;
+            orb.style.left = (10 + Math.random() * 80) + '%';
+            orb.style.top = (20 + Math.random() * 60) + '%';
+            orb.style.animationDuration = (10 + Math.random() * 10) + 's';
+            orb.style.animationDelay = (Math.random() * 5) + 's';
+            document.body.appendChild(orb);
+        }
+    } else {
+        document.addEventListener('mousemove', e => {
+            followingOrb.style.left = e.clientX + 'px';
+            followingOrb.style.top = e.clientY + 'px';
+        });
+    }
+
+    // ✅ SENIOR MODE TOGGLE - Bright, Large Text Mode
+    const seniorModeToggle = document.getElementById('toggle-senior-mode');
+    const body = document.body;
+
+    // Check for saved senior mode preference
+    const isSeniorMode = localStorage.getItem('seniorMode') === 'true';
+    if (isSeniorMode) {
+        body.classList.add('senior-mode');
+        seniorModeToggle.classList.replace('bg-indigo-600', 'bg-yellow-500');
+        seniorModeToggle.title = "Senior Mode ON";
+    }
+
+    seniorModeToggle.addEventListener('click', () => {
+        if (body.classList.contains('senior-mode')) {
+            // Turn OFF Senior Mode
+            body.classList.remove('senior-mode');
+            seniorModeToggle.classList.replace('bg-yellow-500', 'bg-indigo-600');
+            seniorModeToggle.title = "Toggle Senior Mode";
+            localStorage.setItem('seniorMode', 'false');
+        } else {
+            // Turn ON Senior Mode
+            body.classList.add('senior-mode');
+            seniorModeToggle.classList.replace('bg-indigo-600', 'bg-yellow-500');
+            seniorModeToggle.title = "Senior Mode ON";
+            localStorage.setItem('seniorMode', 'true');
+        }
+    });
+</script>
+
+</body>
+</html>

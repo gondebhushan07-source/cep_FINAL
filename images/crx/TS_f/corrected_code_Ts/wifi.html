@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tabbed Tutorials - Senior Helper</title>
+  <!-- ✅ Fixed CDN URLs -->
+  <script src="https://cdn.tailwindcss.com        "></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css        ">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: "Inter", Arial, sans-serif;
+    }
+
+    /* ✅ ENHANCED SENIOR MODE */
+    .senior-mode {
+      font-size: 1.6rem !important;
+      line-height: 1.7 !important;
+      background: #fefefe !important;
+      color: #111 !important;
+    }
+    .senior-mode h1 { font-size: 3.2rem !important; }
+    .senior-mode h2 { font-size: 2.6rem !important; }
+    .senior-mode h3 { font-size: 2.2rem !important; }
+    .senior-mode button {
+      font-size: 1.8rem !important;
+      padding: 1.5rem 3rem !important;
+      min-height: 5rem !important;
+    }
+    .senior-mode .extra-large-text { font-size: 1.6rem !important; }
+
+    .senior-mode .dark-card {
+      background: white !important;
+      border: 2px solid #e5e7eb !important;
+      color: #111 !important;
+      transform: scale(1.05) !important;
+    }
+    .senior-mode .dark-card h2,
+    .senior-mode .dark-card h3,
+    .senior-mode .dark-card p,
+    .senior-mode .dark-card ol,
+    .senior-mode .dark-card li {
+      color: #111 !important;
+    }
+
+    .senior-mode input,
+    .senior-mode textarea {
+      background: white !important;
+      color: #111 !important;
+      border-color: #9ca3af !important;
+      font-size: 1.6rem !important;
+      padding: 1.2rem !important;
+    }
+
+    .senior-mode footer {
+      background: #f9fafb !important;
+      color: #111 !important;
+    }
+
+    .senior-mode .fa {
+      color: #111 !important;
+    }
+
+    .senior-mode header {
+      background: linear-gradient(90deg, #2563eb, #1d4ed8) !important;
+    }
+
+    /* Buttons */
+    .large-button {
+      min-height: 4rem;
+      min-width: 8rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    /* Senior Mode Toggle */
+    #senior-mode-toggle {
+      min-height: 3.5rem;
+      min-width: 3.5rem;
+      font-size: 1.5rem;
+      font-weight: 600;
+      border-radius: 50%;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      z-index: 50;
+    }
+    #senior-mode-toggle i {
+      transition: transform 0.3s ease;
+    }
+    #senior-mode-toggle:hover i {
+      transform: rotate(15deg);
+    }
+
+    /* Text */
+    .extra-large-text {
+      font-size: 1.125rem;
+      line-height: 1.75;
+    }
+
+    /* ✅ FMHY.NET STYLE: Light, Minimal Cards - NO HOVER EFFECT */
+    .dark-card { /* Renamed from .warm-card, but now styled as light */
+      background: #fefefe; /* A very light off-white color */
+      border: 1px solid #d1d5db; /* Use a light gray border (e.g., Tailwind's gray-300) */
+      position: relative; /* Needed for the ::before pseudo-element (if used elsewhere, though not here now) */
+      isolation: isolate; /* Ensures z-index stacking context is correct */
+      color: #111827; /* Dark text for contrast on the light background */
+      /* Added a static shadow instead of hover-only */
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* shadow-sm */
+      /* Reduced padding */
+      padding: 1rem; /* p-4 equivalent */
+    }
+    @media (min-width: 640px) { /* sm breakpoint */
+      .dark-card {
+        padding: 1.5rem; /* sm:p-6 equivalent */
+      }
+    }
+
+    /* Galaxy Orb */
+    .galaxy-orb {
+      position: fixed;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      background: radial-gradient(circle at 40% 40%, rgba(100, 200, 255, 0.5), rgba(150, 100, 255, 0.4) 40%, rgba(255, 100, 200, 0.3) 70%, transparent 90%);
+      filter: blur(8px);
+      animation: pulse 4s ease-in-out infinite;
+      opacity: 0.8;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.7; }
+      50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.9; }
+    }
+    .floating-orb {
+      position: absolute;
+      animation: float 15s ease-in-out infinite;
+      opacity: 0.6;
+    }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(50px, -30px) rotate(90deg); }
+      50% { transform: translate(0, -60px) rotate(180deg); }
+      75% { transform: translate(-50px, -30px) rotate(270deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+
+    /* Voice Button - Improved Alignment */
+    .voice-button {
+      background-color: #fbbf24;
+      color: #000;
+      border: none;
+      border-radius: 0.5rem;
+      padding: 0.4rem 0.8rem; /* Slightly reduced padding */
+      margin-left: 0.75rem; /* Consistent margin */
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      flex-shrink: 0;
+      /* Ensure proper inline alignment */
+      display: inline-block;
+      vertical-align: baseline; /* Aligns with text baseline */
+    }
+    .voice-button:hover {
+      background-color: #f59e0b;
+      transform: scale(1.05);
+    }
+    .voice-button:active {
+      transform: scale(0.95);
+    }
+    .voice-button.playing {
+      background-color: #ef4444;
+    }
+    .voice-button.playing:hover {
+      background-color: #dc2626;
+    }
+
+    /* Step Container - Simplified for better control */
+    .step-container {
+      display: block; /* Use block for simpler flow */
+      margin-bottom: 1rem; /* Space between steps */
+    }
+
+    /* Step Text - Ensures text flows correctly */
+    .step-text {
+      display: inline; /* Allows text and button to be on the same line */
+    }
+
+    /* Step Image - Improved Alignment and Responsiveness */
+    .step-image {
+      display: inline-block; /* Treat image as inline element */
+      vertical-align: top; /* Align to the top of the line */
+      width: 100%;
+      max-width: 300px; /* Slightly smaller max width */
+      height: auto;
+      border-radius: 0.375rem; /* rounded-md */
+      margin: 0.5rem 0 0.75rem 1rem; /* Margin: top small, bottom medium, left for separation */
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* shadow */
+      float: right; /* Float image to the right */
+    }
+
+    /* Clear floats after each list item */
+    .step-clearfix::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+
+    /* Responsive adjustments for main content */
+    main {
+        padding: 1rem; /* Reduced padding */
+    }
+    @media (min-width: 640px) { /* sm breakpoint */
+      main {
+        padding: 1.5rem 2rem; /* Increased slightly on larger screens */
+      }
+    }
+    @media (min-width: 1024px) { /* lg breakpoint */
+      main {
+        padding: 2rem 3rem; /* More padding on large screens */
+      }
+    }
+
+    /* Adjust header padding */
+    header {
+        padding: 1rem; /* Reduced padding */
+    }
+    @media (min-width: 640px) { /* sm breakpoint */
+      header {
+        padding: 1.5rem 2rem; /* Increased slightly on larger screens */
+      }
+    }
+    @media (min-width: 1024px) { /* lg breakpoint */
+      header {
+        padding: 2rem 3rem; /* More padding on large screens */
+      }
+    }
+
+  </style>
+</head>
+<!-- ✅ Changed body background to light off-white and text to dark gray -->
+<body class="bg-[#fefefe] text-[#333] min-h-screen">
+
+<div id="following-orb" class="galaxy-orb"></div>
+
+<!-- Senior Mode Toggle -->
+<div id="senior-mode-toggle" class="fixed top-4 right-4 z-50">
+  <button id="toggle-senior-mode" class="large-button bg-indigo-600 hover:bg-indigo-700 text-white rounded-full p-4 shadow-lg transition-all duration-300" title="Toggle Senior Mode">
+    <i class="fas fa-universal-access text-2xl"></i>
+  </button>
+</div>
+
+<!-- Header -->
+<header class="bg-gradient-to-r from-blue-400 to-blue-600 text-white shadow-lg">
+  <div class="container mx-auto">
+    <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div class="flex items-center space-x-4">
+        <a href="index.html" class="hover:underline transition duration-300">
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold" data-en="Tech Sathi" data-hi="टेक साथी" data-mr="टेक साथी">Tech Sathi</h1>
+          <p class="text-blue-100 extra-large-text text-sm sm:text-base" data-en="Easy Tech for Everyone" data-hi="सबके लिए आसान तकनीक" data-mr="सर्वांसाठी सोपे तंत्रज्ञान">
+            Easy Tech for Everyone
+          </p>
+        </a>
+
+        <button onclick="history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300" title="Go Back">
+          <i class="fas fa-arrow-left text-xl"></i>
+        </button>
+      </div>
+
+      <div>
+        <p class="text-blue-100 extra-large-text text-center sm:text-right text-sm sm:text-base" data-en="Learn with simple step-by-step tabs" data-hi="आसान चरण-दर-चरण टैब्स के साथ सीखें" data-mr="सोप्या टप्प्याटप्प्याने टॅब्ससह शिका">
+          Learn with simple step-by-step tabs
+        </p>
+      </div>
+      <!-- ✅ Language selector REMOVED -->
+    </div>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="container mx-auto flex-grow mb-12">
+  <div id="tab1" class="tab-content dark-card rounded-2xl"> <!-- Removed padding classes -->
+    <h2 class="text-2xl sm:text-3xl font-bold mb-4 text-center text-gray-900" data-en="How to Set Up Wi-Fi" data-hi="वाई-फाई कैसे सेट करें" data-mr="वाय-फाय कसा सेट करावा">How to Set Up Wi-Fi</h2>
+    <ol class="list-decimal list-inside mx-auto text-gray-600 text-base sm:text-lg space-y-2 max-w-3xl"> <!-- Reduced space-y -->
+      <li>
+        <div class="step-container step-clearfix">
+          <div class="step-text">
+            <h3 class="font-semibold text-gray-900 text-sm sm:text-base inline" data-en="Open Settings" data-hi="सेटिंग्स खोलें" data-mr="सेटिंग्ज उघडा">Open Settings</h3>
+            <button class="voice-button align-middle" aria-label="Read step">
+              <i class="fas fa-play"></i>
+            </button>
+            <img src="images\cc\wifi\wifi1.jpg" alt="Step 1: Open Settings" class="step-image" />
+            <p class="text-sm sm:text-base mt-1 block">Find and open the “Settings” app on your phone.</p>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="step-container step-clearfix">
+          <div class="step-text">
+            <h3 class="font-semibold text-gray-900 text-sm sm:text-base inline" data-en="Select Wi-Fi" data-hi="वाई-फाई चुनें" data-mr="वाय-फाय निवडा">Select Wi-Fi</h3>
+            <button class="voice-button align-middle" aria-label="Read step">
+              <i class="fas fa-play"></i>
+            </button>
+            <img src="images\cc\wifi\wifi2.jpg" alt="Step 2: Select Wi-Fi" class="step-image" />
+            <p class="text-sm sm:text-base mt-1 block">Tap on the “Wi-Fi” option to see available networks.</p>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="step-container step-clearfix">
+          <div class="step-text">
+            <h3 class="font-semibold text-gray-900 text-sm sm:text-base inline" data-en="Turn Wi-Fi On" data-hi="वाई-फाई चालू करें" data-mr="वाय-फाय चालू करा">Turn Wi-Fi On</h3>
+            <button class="voice-button align-middle" aria-label="Read step">
+              <i class="fas fa-play"></i>
+            </button>
+            <img src="images\cc\wifi\wifi3.jpg" alt="Step 3: Turn Wi-Fi On" class="step-image" />
+            <p class="text-sm sm:text-base mt-1 block">Enable Wi-Fi by tapping the switch to the 'On' position.</p>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="step-container step-clearfix">
+          <div class="step-text">
+            <h3 class="font-semibold text-gray-900 text-sm sm:text-base inline" data-en="Choose a Network" data-hi="नेटवर्क चुनें" data-mr="नेटवर्क निवडा">Choose a Network</h3>
+            <button class="voice-button align-middle" aria-label="Read step">
+              <i class="fas fa-play"></i>
+            </button>
+            <img src="images\cc\wifi\wifi4.jpg" alt="Step 4: Choose a Network" class="step-image" />
+            <p class="text-sm sm:text-base mt-1 block">From the list, tap the name of the Wi-Fi network you want to join.</p>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="step-container step-clearfix">
+          <div class="step-text">
+            <h3 class="font-semibold text-gray-900 text-sm sm:text-base inline" data-en="Enter Password" data-hi="पासवर्ड दर्ज करें" data-mr="पासवर्ड प्रविष्ट करा">Enter Password</h3>
+            <button class="voice-button align-middle" aria-label="Read step">
+              <i class="fas fa-play"></i>
+            </button>
+            <img src="images\cc\wifi\wifi5.jpg" alt="Step 5: Enter Password" class="step-image" />
+            <p class="text-sm sm:text-base mt-1 block">Type the network’s password carefully, then tap “Connect.”</p>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="step-container step-clearfix">
+          <div class="step-text">
+            <h3 class="font-semibold text-gray-900 text-sm sm:text-base inline" data-en="Connected!" data-hi="कनेक्ट हो गया!" data-mr="कनेक्ट झाले!">Connected!</h3>
+            <button class="voice-button align-middle" aria-label="Read step">
+              <i class="fas fa-play"></i>
+            </button>
+            <!-- No image for this step -->
+            <p class="text-sm sm:text-base mt-1 block">Your phone will connect to the network and show a Wi-Fi icon.</p>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <!-- Other tabs remain hidden (not needed for this view) -->
+  <div id="tab2" class="tab-content dark-card p-4 rounded-2xl hidden">
+    <h2 class="text-2xl sm:text-3xl font-bold mb-4 text-center text-gray-900" data-en="Phone Basics" data-hi="फ़ोन की मूल बातें" data-mr="फोनची मूलभूत गोष्टी">Phone Basics</h2>
+    <img src="        https://via.placeholder.com/400x200?text=Phone+Basics" alt="Phone Basics" class="w-full max-w-xs mx-auto rounded-lg mb-4 sm:mb-6" />
+    <p class="text-gray-600 text-base sm:text-lg mx-auto leading-relaxed max-w-2xl"
+      data-en="Learn the essential basics of your smartphone, including navigation, calls, and settings."
+      data-hi="नेविगेशन, कॉल और सेटिंग्स सहित अपने स्मार्टफोन की आवश्यक मूल बातें सीखें।"
+      data-mr="नेव्हिगेशन, कॉल आणि सेटिंग्जसह तुमच्या स्मार्टफोनच्या आवश्यक मूलभूत गोष्टी शिका.">
+      Learn the essential basics of your smartphone, including navigation, calls, and settings.
+    </p>
+  </div>
+  <!-- (Other hidden tabs omitted for brevity but kept in your file) -->
+</main>
+
+<script>
+  // === LANGUAGE: Restore from localStorage ===
+  const lang = localStorage.getItem("selectedLanguage") || "en";
+  document.querySelectorAll("[data-en], [data-hi], [data-mr]").forEach(el => {
+    const text = el.getAttribute(`data-${lang}`);
+    if (text) el.textContent = text;
+  });
+
+  // === SENIOR MODE ===
+  const seniorModeToggle = document.getElementById('toggle-senior-mode');
+  const body = document.body;
+  const isSeniorMode = localStorage.getItem('seniorMode') === 'true';
+  if (isSeniorMode) {
+    body.classList.add('senior-mode');
+    seniorModeToggle.classList.replace('bg-indigo-600', 'bg-yellow-500');
+    seniorModeToggle.title = "Senior Mode ON";
+  }
+  seniorModeToggle.addEventListener('click', () => {
+    if (body.classList.contains('senior-mode')) {
+      body.classList.remove('senior-mode');
+      seniorModeToggle.classList.replace('bg-yellow-500', 'bg-indigo-600');
+      seniorModeToggle.title = "Toggle Senior Mode";
+      localStorage.setItem('seniorMode', 'false');
+    } else {
+      body.classList.add('senior-mode');
+      seniorModeToggle.classList.replace('bg-indigo-600', 'bg-yellow-500');
+      seniorModeToggle.title = "Senior Mode ON";
+      localStorage.setItem('seniorMode', 'true');
+    }
+  });
+
+  // === GALAXY ORB ===
+  const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  const followingOrb = document.getElementById('following-orb');
+  if (isTouch) {
+    document.body.style.cursor = 'default';
+    followingOrb.remove();
+    for (let i = 0; i < 3; i++) {
+      const orb = document.createElement('div');
+      orb.className = 'galaxy-orb floating-orb';
+      orb.style.width = (60 + Math.random() * 40) + 'px';
+      orb.style.height = orb.style.width;
+      orb.style.left = (10 + Math.random() * 80) + '%';
+      orb.style.top = (20 + Math.random() * 60) + '%';
+      orb.style.animationDuration = (10 + Math.random() * 10) + 's';
+      orb.style.animationDelay = (Math.random() * 5) + 's';
+      document.body.appendChild(orb);
+    }
+  } else {
+    document.addEventListener('mousemove', e => {
+      followingOrb.style.left = e.clientX + 'px';
+      followingOrb.style.top = e.clientY + 'px';
+    });
+  }
+
+  // === VOICE READING ===
+  let currentUtterance = null;
+  let currentButton = null;
+
+  function stopCurrentSpeech() {
+    if (currentUtterance) speechSynthesis.cancel();
+    if (currentButton) {
+      currentButton.innerHTML = '<i class="fas fa-play"></i>';
+      currentButton.classList.remove('playing');
+    }
+    currentUtterance = null;
+    currentButton = null;
+  }
+
+  function readText(text, button) {
+    stopCurrentSpeech();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 0.9;
+    utterance.onend = () => {
+      if (currentUtterance === utterance) {
+        button.innerHTML = '<i class="fas fa-play"></i>';
+        button.classList.remove('playing');
+        currentUtterance = null;
+        currentButton = null;
+      }
+    };
+    utterance.onerror = () => {
+      if (currentUtterance === utterance) {
+        button.innerHTML = '<i class="fas fa-play"></i>';
+        button.classList.remove('playing');
+        currentUtterance = null;
+        currentButton = null;
+      }
+    };
+    speechSynthesis.speak(utterance);
+    currentUtterance = utterance;
+    currentButton = button;
+    button.innerHTML = '<i class="fas fa-stop"></i>';
+    button.classList.add('playing');
+  }
+
+  document.querySelectorAll('.voice-button').forEach(btn => {
+    btn.addEventListener('click', function() {
+      // Find the parent container for the step
+      const stepContainer = this.closest('.step-container');
+      if (!stepContainer) return;
+
+      // Get the text content from the step-text div
+      const stepTextDiv = stepContainer.querySelector('.step-text');
+      if (!stepTextDiv) return;
+
+      // Extract the text, excluding the button's text/icon
+      let textToRead = '';
+      for (let node of stepTextDiv.childNodes) {
+          // Skip the button element itself
+          if (node.nodeType === Node.ELEMENT_NODE && node.classList.contains('voice-button')) {
+              continue;
+          }
+          // Add text nodes and text content of other elements
+          if (node.nodeType === Node.TEXT_NODE || node.nodeType === Node.ELEMENT_NODE) {
+              textToRead += node.textContent + ' ';
+          }
+      }
+      textToRead = textToRead.trim();
+
+      if (currentButton === this && speechSynthesis.speaking) {
+        stopCurrentSpeech();
+      } else if (textToRead) {
+        readText(textToRead, this);
+      }
+    });
+  });
+
+  window.addEventListener('beforeunload', stopCurrentSpeech);
+</script>
+</body>
+</html>

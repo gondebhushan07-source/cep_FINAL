@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-en="How to Use Google Maps - Tech Sathi"
+         data-hi="Google Maps का उपयोग कैसे करें - टेक साथी"
+         data-mr="Google Maps कसे वापरावे - टेक साथी">
+    How to Use Google Maps - Tech Sathi
+  </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Inter', Arial, sans-serif;
+    }
+
+    /* MOBILE FIRST - Base styles for mobile */
+    .extra-large-text {
+      font-size: 1.125rem;
+      line-height: 1.75;
+    }
+
+    .large-button {
+      min-height: 3.5rem;
+      min-width: 3.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.75rem;
+    }
+
+    .voice-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      min-height: 3rem;
+      font-size: 0.875rem;
+      padding: 0.75rem 1rem;
+    }
+
+    .warm-bg {
+      background: linear-gradient(135deg, #fef7cd 0%, #fce4ec 50%, #e8f5e8 100%);
+    }
+
+    .step-card {
+      background: #ffffff;
+      border: 1px solid #77599e;
+      border-left: 4px solid #976db9;
+      transition: all 0.5s ease;
+      position: relative;
+      isolation: isolate;
+      color: #111827;
+      opacity: 0;
+      transform: translateY(20px);
+      margin-bottom: 1.5rem;
+    }
+
+    .step-card.animate-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .step-card:active,
+    .step-card:focus {
+      background: #f3f4f6;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+    }
+
+    .step-image {
+      transition: all 0.3s ease;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+    }
+
+    .step-number {
+      width: 2.5rem;
+      height: 2.5rem;
+      flex-shrink: 0;
+    }
+
+    .fixed-buttons {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      z-index: 1000;
+      transition: width 0.3s ease;
+    }
+
+    .header-content {
+      padding: 1.5rem 1rem;
+    }
+
+    .step-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .step-text {
+      order: 1;
+    }
+
+    .step-image-container {
+      order: 2;
+    }
+
+    .senior-mode {
+      font-size: 1.25rem !important;
+      line-height: 1.6 !important;
+    }
+
+    .senior-mode h1 {
+      font-size: 2rem !important;
+    }
+
+    .senior-mode h2 {
+      font-size: 1.75rem !important;
+    }
+
+    .senior-mode h3 {
+      font-size: 1.5rem !important;
+    }
+
+    .senior-mode .extra-large-text {
+      font-size: 1.25rem !important;
+      line-height: 1.6 !important;
+    }
+
+    .senior-mode button {
+      font-size: 1.125rem !important;
+      padding: 1rem 1.5rem !important;
+      min-height: 4rem !important;
+    }
+
+    .senior-mode .step-card {
+      background: white !important;
+      border: 2px solid #e5e7eb !important;
+      color: #111 !important;
+      padding: 1.5rem !important;
+    }
+
+    .voice-btn:hover,
+    .voice-btn:active {
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    }
+
+    .voice-btn.speaking {
+      animation: pulse-voice 1s ease-in-out infinite;
+    }
+
+    @keyframes pulse-voice {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    #sparkles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 16px;
+      color: #ffd700;
+      pointer-events: none;
+      animation: sparkle-anim 1s ease-out forwards;
+      z-index: 1001;
+    }
+
+    @keyframes sparkle-anim {
+      0% {
+        opacity: 1;
+        transform: scale(0) rotate(0deg);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1) rotate(180deg);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0) rotate(360deg);
+      }
+    }
+
+    .icon-bounce {
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-8px); }
+      60% { transform: translateY(-4px); }
+    }
+
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* TABLET STYLES */
+    @media (min-width: 768px) {
+      .extra-large-text {
+        font-size: 1.25rem;
+        line-height: 1.75;
+      }
+
+      .large-button {
+        min-height: 4rem;
+        min-width: 4rem;
+        font-size: 1.1rem;
+        padding: 1rem;
+      }
+
+      .voice-btn {
+        font-size: 1rem;
+        padding: 0.875rem 1.25rem;
+        min-height: 3.5rem;
+      }
+
+      .step-content {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+      }
+
+      .step-text {
+        flex: 1;
+        order: 1;
+        padding-right: 1.5rem;
+      }
+
+      .step-image-container {
+        flex: 1;
+        order: 2;
+        max-width: 50%;
+      }
+
+      .step-card:nth-child(even) .step-content {
+        flex-direction: row-reverse;
+      }
+
+      .step-card:nth-child(even) .step-text {
+        padding-right: 0;
+        padding-left: 1.5rem;
+      }
+
+      .step-number {
+        width: 3rem;
+        height: 3rem;
+      }
+
+      .header-content {
+        padding: 2rem 1.5rem;
+      }
+
+      .fixed-buttons {
+        top: 1.5rem;
+        right: 1.5rem;
+        gap: 1rem;
+      }
+
+      .step-card:hover {
+        background: #f3f4f6;
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(180, 122, 75, 0.4);
+      }
+
+      .step-image:hover {
+        transform: scale(1.03);
+      }
+
+      .senior-mode h1 {
+        font-size: 2.5rem !important;
+      }
+
+      .senior-mode h2 {
+        font-size: 2rem !important;
+      }
+
+      .senior-mode h3 {
+        font-size: 1.75rem !important;
+      }
+    }
+
+    /* DESKTOP STYLES */
+    @media (min-width: 1024px) {
+      .extra-large-text {
+        font-size: 1.375rem;
+        line-height: 1.8;
+      }
+
+      .large-button {
+        min-height: 4.5rem;
+        min-width: 4.5rem;
+        font-size: 1.2rem;
+        padding: 1.25rem;
+      }
+
+      .voice-btn {
+        font-size: 1.125rem;
+        padding: 1rem 1.5rem;
+        min-height: 4rem;
+      }
+
+      .step-number {
+        width: 3.5rem;
+        height: 3.5rem;
+      }
+
+      .header-content {
+        padding: 3rem 2rem;
+      }
+
+      .fixed-buttons {
+        top: 2rem;
+        right: 2rem;
+        gap: 1.25rem;
+      }
+
+      .step-card:hover {
+        background: #f3f4f6;
+        transform: translateY(-6px) scale(1.01);
+        box-shadow: 0 0 25px rgba(27, 20, 26, 0.6),
+                    0 0 50px rgba(59, 130, 246, 0.3),
+                    0 20px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .step-image:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .senior-mode h1 {
+        font-size: 3.2rem !important;
+      }
+
+      .senior-mode h2 {
+        font-size: 2.6rem !important;
+      }
+
+      .senior-mode h3 {
+        font-size: 2.2rem !important;
+      }
+
+      .senior-mode .extra-large-text {
+        font-size: 1.6rem !important;
+      }
+
+      .senior-mode button {
+        font-size: 1.8rem !important;
+        padding: 1.5rem 3rem !important;
+        min-height: 5rem !important;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .extra-large-text {
+        font-size: 1.5rem;
+        line-height: 1.8;
+      }
+
+      .header-content {
+        padding: 4rem 2.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .hero-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      position: relative;
+    }
+
+    @media (prefers-contrast: high) {
+      .step-card {
+        border: 2px solid #000;
+        background: #fff;
+      }
+
+      .voice-btn {
+        border: 2px solid #000;
+      }
+    }
+  </style>
+</head>
+<body class="warm-bg min-h-screen">
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Sparkles Container -->
+<div id="sparkles"></div>
+
+<!-- Fixed Buttons -->
+<div class="fixed-buttons">
+  <button id="toggle-senior-mode" 
+          class="large-button bg-purple-600 hover:bg-purple-700 text-white rounded-full shadow-lg transition-all duration-300" 
+          title="Toggle Senior Mode">
+    <i class="fas fa-universal-access text-xl"></i>
+  </button>
+  <button id="global-voice-btn" 
+          class="voice-btn text-white rounded-full shadow-lg" 
+          title="Listen to All Instructions"
+          aria-label="Listen to All Instructions">
+    <i class="fas fa-volume-up text-xl"></i>
+  </button>
+</div>
+
+<!-- Header -->
+<header class="hero-bg text-white shadow-lg">
+  <div class="header-content">
+    <div class="flex flex-col items-center text-center mb-6 md:mb-0 md:flex-row md:items-start md:text-left">
+      <button onclick="history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 rounded-full transition-all duration-300 mb-4 md:mb-0 md:mr-4">
+        <i class="fas fa-arrow-left text-xl"></i>
+      </button>
+      <div class="fade-in-up">
+        <a href="index.html" class="block hover:underline transition duration-300">
+          <h1 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-2">Tech Sathi</h1>
+          <p class="text-blue-100 extra-large-text">
+            Easy Tech for Everyone
+          </p>
+        </a>
+      </div>
+    </div>
+
+    <div class="text-center fade-in-up mt-6" style="animation-delay: 0.2s;">
+      <h2 class="text-xl md:text-2xl lg:text-3xl font-bold mb-2">
+        How to Use Google Maps on Mobile
+      </h2>
+      <p class="text-blue-100 extra-large-text">
+        Navigate with confidence - find places and get directions easily
+      </p>
+    </div>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="px-4 py-8 md:px-6 md:py-12 max-w-6xl mx-auto">
+
+  <!-- Intro Section -->
+  <section class="mb-8 md:mb-12">
+    <div class="step-card p-6 md:p-8 rounded-2xl shadow-lg animate-in" style="animation-delay: 0.3s;">
+      <div class="text-center mb-6 md:mb-8">
+        <div class="w-16 h-16 md:w-20 md:h-20 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4 icon-bounce">
+          <i class="fas fa-map-marked-alt text-2xl md:text-3xl text-white"></i>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+          Your Personal Navigation Assistant
+        </h2>
+        <p class="extra-large-text max-w-4xl mx-auto text-gray-600 mb-6">
+          Google Maps helps you find any place and get directions on your phone. Whether you're driving, walking, or taking public transport, Google Maps makes navigation simple and stress-free. Let's learn how to use it step by step!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps Section -->
+  <section class="mb-12 md:mb-16">
+    <h2 class="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-center text-gray-900">
+      Easy Steps to Use Google Maps
+    </h2>
+    
+    <div class="space-y-6 md:space-y-8">
+      
+      <!-- Step 1: Open Google Maps -->
+      <div class="step-card p-6 md:p-8 rounded-2xl shadow-lg" style="animation-delay: 0.4s;">
+        <div class="step-content">
+          <div class="step-text">
+            <div class="flex items-center justify-center md:justify-start mb-4">
+              <div class="step-number bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white font-bold text-lg md:text-xl">1</span>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900">Open Google Maps on Mobile</h3>
+            </div>
+            <p class="extra-large-text text-gray-600 mb-4 md:mb-6">
+              Find the <strong>Google Maps app</strong> on your phone - it has a map icon with a red pin and a colorful "G". Tap it to open. If you don't have the app, download it for free from the <strong>App Store</strong> (iPhone/iPad) or <strong>Google Play Store</strong> (Android). For best results, turn on <strong>Location Services</strong> in your phone settings.
+            </p>
+            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="speakText('Step 1: Open Google Maps on Mobile. Find the Google Maps app on your phone with a map icon and red pin. Tap it to open. If you dont have it, download it free from the App Store for iPhone or Google Play Store for Android. Turn on Location Services in your settings for best results.')">
+              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
+              <span>Listen to Step 1</span>
+            </button>
+          </div>
+          <div class="step-image-container">
+            <img src="gm1.jpg" alt="Step 1: Open Google Maps App" class="step-image">
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Search in Google Maps -->
+      <div class="step-card p-6 md:p-8 rounded-2xl shadow-lg" style="animation-delay: 0.5s;">
+        <div class="step-content">
+          <div class="step-text">
+            <div class="flex items-center justify-center md:justify-start mb-4">
+              <div class="step-number bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white font-bold text-lg md:text-xl">2</span>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900">Search in Google Maps</h3>
+            </div>
+            <p class="extra-large-text text-gray-600 mb-4 md:mb-6">
+              Tap the <strong>search bar</strong> at the top of the screen. Type an <strong>address</strong> like "123 Main Street, Appleton, CA" or a <strong>place name</strong> like "Norman Library Appleton, CA". Search results will appear below as you type. Tap the result you want to select it.
+            </p>
+            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="speakText('Step 2: Search in Google Maps. Tap the search bar at the top of the screen. Type an address or place name. Results will appear below and you can tap the one you want.')">
+              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
+              <span>Listen to Step 2</span>
+            </button>
+          </div>
+          <div class="step-image-container">
+            <img src="gm2.jpg" alt="Step 2: Search in Google Maps" class="step-image">
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Select and Zoom -->
+      <div class="step-card p-6 md:p-8 rounded-2xl shadow-lg" style="animation-delay: 0.6s;">
+        <div class="step-content">
+          <div class="step-text">
+            <div class="flex items-center justify-center md:justify-start mb-4">
+              <div class="step-number bg-purple-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white font-bold text-lg md:text-xl">3</span>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900">Select and Zoom</h3>
+            </div>
+            <p class="extra-large-text text-gray-600 mb-4 md:mb-6">
+              Tap a <strong>location</strong> from the search results and it will be marked with a red pin on the map. To <strong>zoom in</strong>, pinch your fingers apart on the screen. To <strong>zoom out</strong>, pinch your fingers together. This helps you see more detail or get a wider view of the area.
+            </p>
+            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="speakText('Step 3: Select and Zoom. Tap a location from search results to mark it with a red pin. Pinch fingers apart to zoom in and see more detail. Pinch fingers together to zoom out for a wider view.')">
+              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
+              <span>Listen to Step 3</span>
+            </button>
+          </div>
+          <div class="step-image-container">
+            <img src="gm3.jpg" alt="Step 3: Select and Zoom" class="step-image">
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Get Directions -->
+      <div class="step-card p-6 md:p-8 rounded-2xl shadow-lg" style="animation-delay: 0.7s;">
+        <div class="step-content">
+          <div class="step-text">
+            <div class="flex items-center justify-center md:justify-start mb-4">
+              <div class="step-number bg-red-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white font-bold text-lg md:text-xl">4</span>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900">Get Directions</h3>
+            </div>
+            <p class="extra-large-text text-gray-600 mb-4 md:mb-6">
+              After selecting your destination, tap the <strong>blue Directions button</strong> at the bottom of the screen. Google Maps will automatically use your current location as the starting point. To change it, tap the starting point field at the top and type a different address. Tap <strong>Steps & more</strong> to see detailed turn-by-turn directions.
+            </p>
+            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="speakText('Step 4: Get Directions. Tap the blue Directions button at the bottom. Google Maps uses your current location as the start. To change it, tap the starting point and type a new address. Tap Steps and more for turn-by-turn directions.')">
+              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
+              <span>Listen to Step 4</span>
+            </button>
+          </div>
+          <div class="step-image-container">
+            <img src="gm4.jpg" alt="Step 4: Get Directions" class="step-image">
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5: Start Navigation -->
+      <div class="step-card p-6 md:p-8 rounded-2xl shadow-lg" style="animation-delay: 0.8s;">
+        <div class="step-content">
+          <div class="step-text">
+            <div class="flex items-center justify-center md:justify-start mb-4">
+              <div class="step-number bg-yellow-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white font-bold text-lg md:text-xl">5</span>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900">Start Navigation</h3>
+            </div>
+            <p class="extra-large-text text-gray-600 mb-4 md:mb-6">
+              Tap the <strong>blue Start button</strong> at the bottom to begin navigation. If Google Maps shows <strong>multiple routes</strong>, you can tap the one you prefer - each route shows estimated travel time and route information. Follow the voice guidance and on-screen directions to reach your destination safely.
+            </p>
+            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="speakText('Step 5: Start Navigation. Tap the blue Start button at the bottom to begin. If multiple routes appear, tap your preferred one. Each shows travel time and route info. Follow the voice and on-screen directions to your destination.')">
+              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
+              <span>Listen to Step 5</span>
+            </button>
+          </div>
+          <div class="step-image-container">
+            <img src="gm5.jpg" alt="Step 5: Start Navigation" class="step-image">
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 6: Choose Travel Mode -->
+      <div class="step-card p-6 md:p-8 rounded-2xl shadow-lg" style="animation-delay: 0.9s;">
+        <div class="step-content">
+          <div class="step-text">
+            <div class="flex items-center justify-center md:justify-start mb-4">
+              <div class="step-number bg-indigo-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white font-bold text-lg md:text-xl">6</span>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900">Choose Travel Mode</h3>
+            </div>
+            <p class="extra-large-text text-gray-600 mb-4 md:mb-6">
+              After tapping <strong>Directions</strong>, look under the search bar for travel mode icons. Select your travel method: 🚗 <strong>Car</strong> for driving, 🚆 <strong>Train/Bus</strong> for public transport, 🚶 <strong>Person</strong> for walking, 🚲 <strong>Bike</strong> for cycling, or 🚕 tap the suitcase icon and choose <strong>Uber/Lyft</strong> for ride services. Each mode gives directions suited to that type of travel.
+            </p>
+            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="speakText('Step 6: Choose Travel Mode. After tapping Directions, look under the search bar. Select your travel method: Car for driving, Train or Bus for public transport, Person for walking, Bike for cycling, or the suitcase icon for Uber or Lyft ride services.')">
+              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
+              <span>Listen to Step 6</span>
+            </button>
+          </div>
+          <div class="step-image-container">
+            <img src="gm6.jpg" alt="Step 6: Choose Travel Mode" class="step-image">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Tips Section -->
+  <section class="mb-12 md:mb-16">
+    <div class="step-card p-6 md:p-8 rounded-2xl shadow-lg animate-in" style="animation-delay: 1.0s;">
+      <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-4 text-center">Quick Tips for Google Maps</h3>
+      <ul class="list-disc list-inside space-y-3 extra-large-text text-gray-600 max-w-4xl mx-auto">
+        <li><i class="fas fa-check-circle text-blue-500 mr-2"></i> <strong>Save Favorite Places:</strong> Tap and hold a location, then tap "Save" to quickly access it later</li>
+        <li><i class="fas fa-check-circle text-blue-500 mr-2"></i> <strong>Offline Maps:</strong> Download maps for areas you'll visit to use without internet connection</li>
+        <li><i class="fas fa-check-circle text-blue-500 mr-2"></i> <strong>Real-Time Traffic:</strong> Google Maps shows current traffic conditions and suggests faster routes</li>
+        <li><i class="fas fa-check-circle text-blue-500 mr-2"></i> <strong>Street View:</strong> Tap the small photo in the corner to see actual photos of locations</li>
+        <li><i class="fas fa-check-circle text-blue-500 mr-2"></i> <strong>Share Location:</strong> Tap "Share location" to let family know where you are for safety</li>
+      </ul>
+      <div class="mt-6 text-center">
+        <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center" onclick="speakAllTips()">
+          <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
+          <span>Listen to Tips</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-gray-800 text-white py-8 md:py-12">
+  <div class="container mx-auto px-6 text-center">
+    <p class="extra-large-text">
+      © 2024 Tech Sathi. Made with ❤ for our beloved seniors.
+    </p>
+  </div>
+</footer>
+
+<script>
+  // ========== SENIOR MODE TOGGLE ==========
+  const seniorModeToggle = document.getElementById('toggle-senior-mode');
+  const body = document.body;
+
+  const isSeniorMode = localStorage.getItem('seniorMode') === 'true';
+  if (isSeniorMode) {
+    body.classList.add('senior-mode');
+    seniorModeToggle.classList.replace('bg-purple-600', 'bg-yellow-500');
+    seniorModeToggle.title = "Senior Mode ON";
+  }
+
+  seniorModeToggle.addEventListener('click', () => {
+    if (body.classList.contains('senior-mode')) {
+      body.classList.remove('senior-mode');
+      seniorModeToggle.classList.replace('bg-yellow-500', 'bg-purple-600');
+      seniorModeToggle.title = "Toggle Senior Mode";
+      localStorage.setItem('seniorMode', 'false');
+    } else {
+      body.classList.add('senior-mode');
+      seniorModeToggle.classList.replace('bg-purple-600', 'bg-yellow-500');
+      seniorModeToggle.title = "Senior Mode ON";
+      localStorage.setItem('seniorMode', 'true');
+    }
+  });
+
+  // ========== SPARKLE EFFECT ==========
+  const sparklesContainer = document.getElementById('sparkles');
+
+  function createSparkle(x, y) {
+    const sparkle = document.createElement('div');
+    sparkle.innerHTML = '✨';
+    sparkle.className = 'sparkle';
+    sparkle.style.left = x + 'px';
+    sparkle.style.top = y + 'px';
+    sparklesContainer.appendChild(sparkle);
+
+    setTimeout(() => {
+      if (sparkle.parentNode) {
+        sparkle.remove();
+      }
+    }, 1000);
+  }
+
+  let lastSparkleTime = 0;
+  document.addEventListener('mousemove', (e) => {
+    const now = Date.now();
+    if (now - lastSparkleTime > 150 && Math.random() < 0.08) {
+      createSparkle(e.clientX, e.clientY);
+      lastSparkleTime = now;
+    }
+  });
+
+  document.addEventListener('touchstart', (e) => {
+    const touch = e.touches[0];
+    if (touch) {
+      createSparkle(touch.clientX, touch.clientY);
+    }
+  });
+
+  document.querySelectorAll('.step-card').forEach(card => {
+    card.addEventListener('mouseenter', (e) => {
+      if (window.innerWidth >= 768) {
+        const rect = card.getBoundingClientRect();
+        const numSparkles = Math.floor(Math.random() * 2) + 2;
+        for (let i = 0; i < numSparkles; i++) {
+          setTimeout(() => {
+            const x = rect.left + Math.random() * rect.width;
+            const y = rect.top + Math.random() * rect.height;
+            createSparkle(x, y);
+          }, i * 200);
+        }
+      }
+    });
+
+    card.addEventListener('touchstart', (e) => {
+      const touch = e.touches[0];
+      if (touch) {
+        createSparkle(touch.clientX, touch.clientY);
+      }
+    });
+  });
+
+  // ========== SCROLL ANIMATIONS ==========
+  function animateOnScroll() {
+    const cards = document.querySelectorAll('.step-card:not(.animate-in)');
+    const windowHeight = window.innerHeight;
+
+    cards.forEach(card => {
+      const cardTop = card.getBoundingClientRect().top;
+      if (cardTop < windowHeight * 0.85) {
+        card.classList.add('animate-in');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', animateOnScroll);
+  window.addEventListener('load', animateOnScroll);
+
+  // ========== PROGRESS BAR ==========
+  function updateProgressBar() {
+    const scrollTop = window.pageYOffset;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollPercent = Math.min((scrollTop / docHeight) * 100, 100);
+    document.getElementById('progressBar').style.width = scrollPercent + '%';
+  }
+
+  window.addEventListener('scroll', updateProgressBar);
+
+  // ========== VOICE FUNCTIONALITY ==========
+  let currentSpeech = null;
+  let voices = [];
+
+  function loadVoices() {
+    voices = speechSynthesis.getVoices();
+  }
+
+  speechSynthesis.addEventListener('voiceschanged', loadVoices);
+  loadVoices();
+
+  function speakText(text) {
+    if (currentSpeech) {
+      speechSynthesis.cancel();
+    }
+
+    const utterance = new SpeechSynthesisUtterance(text);
+
+    const preferredVoice = voices.find(voice =>
+      voice.lang.includes('en') && (voice.name.toLowerCase().includes('female') || voice.name.toLowerCase().includes('woman'))
+    ) || voices.find(voice => voice.lang.includes('en')) || voices[0];
+
+    if (preferredVoice) {
+      utterance.voice = preferredVoice;
+    }
+
+    utterance.rate = 0.75;
+    utterance.pitch = 1.1;
+    utterance.volume = 0.9;
+
+    const voiceButtons = document.querySelectorAll('.voice-btn');
+    voiceButtons.forEach(btn => btn.classList.add('speaking'));
+
+    utterance.addEventListener('end', () => {
+      voiceButtons.forEach(btn => btn.classList.remove('speaking'));
+      currentSpeech = null;
+    });
+
+    currentSpeech = utterance;
+    speechSynthesis.speak(utterance);
+  }
+
+  document.getElementById('global-voice-btn').addEventListener('click', () => {
+    const allText = `
+      How to Use Google Maps on Mobile Tutorial.
+      Google Maps helps you find any place and get directions on your phone.
+      Step 1: Open Google Maps on Mobile. Find the Google Maps app with a map icon and red pin. Tap it to open.
+      Step 2: Search in Google Maps. Tap the search bar and type an address or place name.
+      Step 3: Select and Zoom. Tap a location to mark it with a red pin. Pinch fingers apart to zoom in.
+      Step 4: Get Directions. Tap the blue Directions button. Google Maps uses your current location as the start.
+      Step 5: Start Navigation. Tap the blue Start button to begin. Follow the voice and on-screen directions.
+      Step 6: Choose Travel Mode. Select your travel method: Car, Train, Bus, Walking, Bike, or Uber and Lyft.
+    `;
+    speakText(allText);
+  });
+
+  function speakAllTips() {
+    const tipsText = `
+      Quick Tips for Google Maps:
+      First, save favorite places: Tap and hold a location, then tap Save to quickly access it later.
+      Second, offline maps: Download maps for areas you will visit to use without internet connection.
+      Third, real-time traffic: Google Maps shows current traffic conditions and suggests faster routes.
+      Fourth, street view: Tap the small photo in the corner to see actual photos of locations.
+      Fifth, share location: Tap share location to let family know where you are for safety.
+    `;
+    speakText(tipsText);
+  }
+
+  // ========== INITIAL ANIMATIONS ==========
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      const cards = document.querySelectorAll('.step-card');
+      cards.forEach((card, index) => {
+        setTimeout(() => {
+          card.classList.add('animate-in');
+        }, index * 100);
+      });
+    }, 100);
+  });
+
+  // ========== ACCESSIBILITY IMPROVEMENTS ==========
+  document.querySelectorAll('.voice-btn').forEach(btn => {
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        btn.click();
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && currentSpeech) {
+      speechSynthesis.cancel();
+      document.querySelectorAll('.voice-btn').forEach(btn => {
+        btn.classList.remove('speaking');
+      });
+      currentSpeech = null;
+    }
+  });
+
+  seniorModeToggle.addEventListener('click', () => {
+    setTimeout(() => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }, 100);
+  });
+
+</script>
+
+</body>
+</html>

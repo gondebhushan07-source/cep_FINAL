@@ -487,7 +487,26 @@
         </section>
     </main>
 
+    <!-- Language Loader Script -->
+    <script src="language-loader.js"></script>
+    
     <script>
+        // Language retrieval and application
+        function applyLanguage() {
+            const savedLanguage = localStorage.getItem('techSathiLanguage') || 'en';
+            const elements = document.querySelectorAll('[data-en]');
+            elements.forEach(element => {
+                const translation = element.getAttribute(`data-${savedLanguage}`);
+                if (translation) {
+                    element.textContent = translation;
+                }
+            });
+        }
+        
+        // Apply language on page load
+        document.addEventListener('DOMContentLoaded', applyLanguage);
+        window.addEventListener('load', applyLanguage);
+        
         function toggleSpeakStep(step, btn) {
             alert('Step ' + step + ' audio would play here.');
         }
