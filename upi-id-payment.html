@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -70,9 +70,9 @@
       </div>
     </div>
     <div class="flex items-center space-x-4">
-      <button onclick="window.history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
-        <i class="fas fa-arrow-left text-xl"></i>
-      </button>
+      <button onclick="goBack()" class="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 shadow-lg hover:shadow-xl" style="background-color: #1e40af; color: white;">
+            <i class="fas fa-arrow-left text-lg"></i>
+          </button>
       <div>
         <h2 class="text-3xl font-bold" style="color: #1e3a8a;"
             data-en="Send Money via UPI ID or Phone"
@@ -144,6 +144,21 @@
     "Step 6: Enter UPI PIN. Enter your UPI PIN to authorize and complete the transfer."
   ];
   function toggleSpeakStep(num, btn) { if (synth.speaking) { synth.cancel(); btn.querySelector('i').className = 'fas fa-volume-up text-sm md:text-lg mr-2'; btn.classList.remove('speaking'); } else { const u = new SpeechSynthesisUtterance(stepTexts[num]); u.voice = voices.find(v => v.lang.includes('en')) || voices[0]; u.rate = 0.85; synth.speak(u); btn.querySelector('i').className = 'fas fa-pause text-sm md:text-lg mr-2'; btn.classList.add('speaking'); setTimeout(() => { btn.querySelector('i').className = 'fas fa-volume-up text-sm md:text-lg mr-2'; btn.classList.remove('speaking'); }, 12000); } }
-</script>
+
+        // Robust back navigation
+        function goBack() {
+            try {
+                const url = new URL(document.referrer);
+                const sameOrigin = url.origin === window.location.origin;
+                if (document.referrer && sameOrigin) {
+                    window.history.back();
+                    return;
+                }
+            } catch (e) {
+                // ignore URL parsing errors
+            }
+            window.location.href = 'index.html';
+        }
+    </script>
 </body>
 </html>

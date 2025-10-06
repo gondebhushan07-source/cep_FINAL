@@ -1,9 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Stay Safe Online - Tech Sathi</title>
+  <link rel="icon" type="image/png" href="images/tech_sathi_logo (2).png">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -27,16 +28,27 @@
     }
 
     .voice-btn {
-      background: linear-gradient(135deg, #10b981, #059669);
-      transition: all 0.3s ease;
-      min-height: 3rem;
-      font-size: 0.875rem;
-      padding: 0.75rem 1rem;
-      color: white;
-      border: none;
-      cursor: pointer;
+      background-color: #FAFA33;
+      color: #000;
+      padding: 0.5rem 1rem;
       border-radius: 9999px;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      font-size: 0.875rem;
+    }
+
+    .voice-btn:hover {
+      background-color: #F0F020;
+      transform: scale(1.05);
+    }
+
+    .voice-btn.speaking {
+      background-color: #ef4444;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
     }
 
     .warm-bg {
@@ -130,21 +142,6 @@
     .senior-mode button {
       font-size: 1.125rem !important;
       min-height: 4rem !important;
-    }
-
-    .voice-btn:hover {
-      transform: scale(1.05);
-      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
-    }
-
-    .voice-btn.speaking {
-      background: linear-gradient(135deg, #ef4444, #dc2626);
-      animation: pulse-voice 1s ease-in-out infinite;
-    }
-
-    @keyframes pulse-voice {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
     }
 
     .sparkle {
@@ -267,7 +264,10 @@
   <div class="container mx-auto px-6 py-6">
     <div class="flex items-center justify-between mb-4">
       <div class="flex items-center space-x-3">
-        <img src="images/tech_sathi_logo.png" alt="Tech Sathi Logo" class="w-12 h-12 object-contain rounded-full">
+        <img src="images/tech_sathi_logo (2).png" alt="Tech Sathi Logo" class="w-14 h-14 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="w-14 h-14 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg shrink-0" style="display:none;">
+          <i class="fas fa-heart text-xl text-white"></i>
+        </div>
         <div>
           <h1 class="text-2xl" style="color: #de3163; font-family: 'Pacifico', cursive;" data-en="Tech Sathi" data-hi="टेक साथी" data-mr="टेक साथी">Tech Sathi</h1>
           <p class="text-sm" style="color: #1D3557;" data-en="Easy Tech for Everyone" data-hi="सबके लिए आसान तकनीक" data-mr="सर्वांसाठी सोपे तंत्रज्ञान">Easy Tech for Everyone</p>
@@ -276,8 +276,8 @@
     </div>
     
     <div class="flex items-center space-x-4">
-      <button onclick="window.history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
-        <i class="fas fa-arrow-left text-xl"></i>
+      <button onclick="goBack()" class="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 shadow-lg hover:shadow-xl" style="background-color: #1e40af; color: white;">
+        <i class="fas fa-arrow-left text-lg"></i>
       </button>
       <div>
         <h2 class="text-3xl font-bold" style="color: #1e3a8a;" data-en="Stay Safe Online" data-hi="ऑनलाइन सुरक्षित रहें" data-mr="ऑनलाइन सुरक्षित रहा">
@@ -300,7 +300,10 @@
 
 <main class="px-4 py-8 md:px-6 md:py-12 max-w-6xl mx-auto">
   <section class="mb-12 md:mb-16">
-    <h2 class="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-center text-gray-900" data-en="10 Essential Online Safety Tips" data-hi="10 आवश्यक ऑनलाइन सुरक्षा सुझाव" data-mr="10 आवश्यक ऑनलाइन सुरक्षा टिप्स">
+    <h2 class="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-center text-gray-900" 
+        data-en="10 Essential Online Safety Tips" 
+        data-hi="10 आवश्यक ऑनलाइन सुरक्षा सुझाव" 
+        data-mr="10 आवश्यक ऑनलाइन सुरक्षा टिप्स">
       10 Essential Online Safety Tips
     </h2>
     
@@ -313,14 +316,22 @@
               <div class="step-number bg-red-500 rounded-full flex items-center justify-center mr-4">
                 <span class="text-white font-bold text-lg md:text-xl">1</span>
               </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900">Use Strong, Unique Passwords</h3>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                  data-en="Use Strong, Unique Passwords"
+                  data-hi="मजबूत, अद्वितीय पासवर्ड का उपयोग करें"
+                  data-mr="मजबूत, अद्वितीय पासवर्ड वापरा">
+                Use Strong, Unique Passwords
+              </h3>
             </div>
-            <p class="extra-large-text text-gray-600 mb-4 md:mb-6">
+            <p class="extra-large-text text-gray-600 mb-4 md:mb-6"
+               data-en="Create complex passwords for each account. Combine uppercase and lowercase letters, numbers, and symbols. Avoid using personal information. Use a password manager to keep track of them."
+               data-hi="प्रत्येक खाते के लिए जटिल पासवर्ड बनाएं। बड़े और छोटे अक्षरों, संख्याओं और प्रतीकों को मिलाएं। व्यक्तिगत जानकारी का उपयोग करने से बचें। उन्हें ट्रैक करने के लिए पासवर्ड मैनेजर का उपयोग करें।"
+               data-mr="प्रत्येक खात्यासाठी क्लिष्ट पासवर्ड तयार करा. मोठी आणि लहान अक्षरे, संख्या आणि चिन्हे एकत्र करा. वैयक्तिक माहिती वापरणे टाळा. त्यांचा मागोवा ठेवण्यासाठी पासवर्ड व्यवस्थापक वापरा.">
               Create complex passwords for each account. Combine uppercase and lowercase letters, numbers, and symbols. Avoid using personal information. Use a password manager to keep track of them.
             </p>
-            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(0, this)">
+            <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(0, this)">
               <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
-              <span>Listen to Tip 1</span>
+              <span data-en="Listen to Tip 1" data-hi="टिप 1 सुनें" data-mr="टीप 1 ऐका">Listen to Tip 1</span>
             </button>
           </div>
           <div class="step-image-container">
@@ -336,14 +347,22 @@
               <div class="step-number bg-blue-500 rounded-full flex items-center justify-center mr-4">
                 <span class="text-white font-bold text-lg md:text-xl">2</span>
               </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900">Enable Two-Factor Authentication (2FA)</h3>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                  data-en="Enable Two-Factor Authentication (2FA)"
+                  data-hi="दो-कारक प्रमाणीकरण (2FA) सक्षम करें"
+                  data-mr="दोन-घटक प्रमाणीकरण (2FA) सक्षम करा">
+                Enable Two-Factor Authentication (2FA)
+              </h3>
             </div>
-            <p class="extra-large-text text-gray-600 mb-4 md:mb-6">
+            <p class="extra-large-text text-gray-600 mb-4 md:mb-6"
+               data-en="Add an extra layer of security to your accounts. This requires a second form of verification (like a code sent to your phone or a fingerprint) in addition to your password, making it much harder for unauthorized access."
+               data-hi="अपने खातों में सुरक्षा की एक अतिरिक्त परत जोड़ें। इसके लिए आपके पासवर्ड के अलावा सत्यापन के दूसरे रूप (जैसे आपके फोन पर भेजा गया कोड या फिंगरप्रिंट) की आवश्यकता होती है, जिससे अनधिकृत पहुंच बहुत कठिन हो जाती है।"
+               data-mr="तुमच्या खात्यांमध्ये सुरक्षिततेचा अतिरिक्त स्तर जोडा. यासाठी तुमच्या पासवर्डव्यतिरिक्त पडताळणीचा दुसरा प्रकार (जसे तुमच्या फोनवर पाठवलेला कोड किंवा फिंगरप्रिंट) आवश्यक आहे, ज्यामुळे अनधिकृत प्रवेश खूप कठीण होतो.">
               Add an extra layer of security to your accounts. This requires a second form of verification (like a code sent to your phone or a fingerprint) in addition to your password, making it much harder for unauthorized access.
             </p>
-            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(1, this)">
+            <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(1, this)">
               <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
-              <span>Listen to Tip 2</span>
+              <span data-en="Listen to Tip 2" data-hi="टिप 2 सुनें" data-mr="टीप 2 ऐका">Listen to Tip 2</span>
             </button>
           </div>
           <div class="step-image-container">
@@ -359,14 +378,22 @@
               <div class="step-number bg-purple-500 rounded-full flex items-center justify-center mr-4">
                 <span class="text-white font-bold text-lg md:text-xl">3</span>
               </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900">Be Wary of Phishing and Scams</h3>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                  data-en="Be Wary of Phishing and Scams"
+                  data-hi="फ़िशिंग और घोटालों से सावधान रहें"
+                  data-mr="फिशिंग आणि घोटाळ्यांपासून सावध रहा">
+                Be Wary of Phishing and Scams
+              </h3>
             </div>
-            <p class="extra-large-text text-gray-600 mb-4 md:mb-6">
+            <p class="extra-large-text text-gray-600 mb-4 md:mb-6"
+               data-en="Question unsolicited emails, messages, and calls. Don't click on suspicious links, download unknown attachments, or give out personal information unless you are certain of the sender's legitimacy. Always verify directly with the organization."
+               data-hi="अवांछित ईमेल, संदेश और कॉल पर सवाल उठाएं। संदिग्ध लिंक पर क्लिक न करें, अज्ञात अटैचमेंट डाउनलोड न करें, या व्यक्तिगत जानकारी न दें जब तक कि आप प्रेषक की वैधता के बारे में सुनिश्चित न हों। हमेशा संगठन के साथ सीधे सत्यापित करें।"
+               data-mr="अवांछित ईमेल, संदेश आणि कॉल यांवर प्रश्न विचारा. संशयास्पद लिंकवर क्लिक करू नका, अज्ञात संलग्नक डाउनलोड करू नका किंवा वैयक्तिक माहिती देऊ नका जोपर्यंत तुम्हाला प्रेषकाच्या वैधतेबद्दल खात्री नाही. नेहमी संस्थेसह थेट सत्यापित करा.">
               Question unsolicited emails, messages, and calls. Don't click on suspicious links, download unknown attachments, or give out personal information unless you are certain of the sender's legitimacy. Always verify directly with the organization.
             </p>
-            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(2, this)">
+            <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(2, this)">
               <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
-              <span>Listen to Tip 3</span>
+              <span data-en="Listen to Tip 3" data-hi="टिप 3 सुनें" data-mr="टीप 3 ऐका">Listen to Tip 3</span>
             </button>
           </div>
           <div class="step-image-container">
@@ -382,14 +409,22 @@
               <div class="step-number bg-green-500 rounded-full flex items-center justify-center mr-4">
                 <span class="text-white font-bold text-lg md:text-xl">4</span>
               </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900">Keep Software Updated</h3>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                  data-en="Keep Software Updated"
+                  data-hi="सॉफ़्टवेयर अपडेट रखें"
+                  data-mr="सॉफ्टवेअर अद्यतनित ठेवा">
+                Keep Software Updated
+              </h3>
             </div>
-            <p class="extra-large-text text-gray-600 mb-4 md:mb-6">
+            <p class="extra-large-text text-gray-600 mb-4 md:mb-6"
+               data-en="Regularly update your operating system, browser, and all applications. Updates often include critical security patches that fix vulnerabilities hackers could exploit."
+               data-hi="नियमित रूप से अपने ऑपरेटिंग सिस्टम, ब्राउज़र और सभी एप्लिकेशन को अपडेट करें। अपडेट में अक्सर महत्वपूर्ण सुरक्षा पैच शामिल होते हैं जो हैकर्स द्वारा शोषण की जा सकने वाली कमजोरियों को ठीक करते हैं।"
+               data-mr="तुमची ऑपरेटिंग सिस्टीम, ब्राउझर आणि सर्व अॅप्लिकेशन्स नियमितपणे अद्यतनित करा. अपडेट्समध्ये अनेकदा गंभीर सुरक्षा पॅच समाविष्ट असतात जे हॅकर्स शोषण करू शकतील अशा असुरक्षितता दुरुस्त करतात.">
               Regularly update your operating system, browser, and all applications. Updates often include critical security patches that fix vulnerabilities hackers could exploit.
             </p>
-            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(3, this)">
+            <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(3, this)">
               <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
-              <span>Listen to Tip 4</span>
+              <span data-en="Listen to Tip 4" data-hi="टिप 4 सुनें" data-mr="टीप 4 ऐका">Listen to Tip 4</span>
             </button>
           </div>
           <div class="step-image-container">
@@ -405,14 +440,22 @@
               <div class="step-number bg-yellow-500 rounded-full flex items-center justify-center mr-4">
                 <span class="text-white font-bold text-lg md:text-xl">5</span>
               </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900">Use a Reliable Antivirus/Anti-Malware Program</h3>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                  data-en="Use a Reliable Antivirus/Anti-Malware Program"
+                  data-hi="एक विश्वसनीय एंटीवायरस/एंटी-मैलवेयर प्रोग्राम का उपयोग करें"
+                  data-mr="विश्वासार्ह अँटीव्हायरस/अँटी-मालवेअर प्रोग्राम वापरा">
+                Use a Reliable Antivirus/Anti-Malware Program
+              </h3>
             </div>
-            <p class="extra-large-text text-gray-600 mb-4 md:mb-6">
+            <p class="extra-large-text text-gray-600 mb-4 md:mb-6"
+               data-en="Install and maintain security software on your devices. This helps detect and remove malicious software that could compromise your system and data."
+               data-hi="अपने उपकरणों पर सुरक्षा सॉफ़्टवेयर इंस्टॉल करें और बनाए रखें। यह दुर्भावनापूर्ण सॉफ़्टवेयर का पता लगाने और हटाने में मदद करता है जो आपके सिस्टम और डेटा से समझौता कर सकता है।"
+               data-mr="तुमच्या उपकरणांवर सुरक्षा सॉफ्टवेअर स्थापित करा आणि त्याची देखभाल करा. हे तुमच्या सिस्टीम आणि डेटाशी तडजोड करू शकणारे दुर्भावनापूर्ण सॉफ्टवेअर शोधण्यात आणि काढून टाकण्यात मदत करते.">
               Install and maintain security software on your devices. This helps detect and remove malicious software that could compromise your system and data.
             </p>
-            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(4, this)">
+            <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(4, this)">
               <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
-              <span>Listen to Tip 5</span>
+              <span data-en="Listen to Tip 5" data-hi="टिप 5 सुनें" data-mr="टीप 5 ऐका">Listen to Tip 5</span>
             </button>
           </div>
           <div class="step-image-container">
@@ -428,230 +471,13 @@
               <div class="step-number bg-indigo-500 rounded-full flex items-center justify-center mr-4">
                 <span class="text-white font-bold text-lg md:text-xl">6</span>
               </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900">Secure Your Wi-Fi Network</h3>
+              <h3 class="text-lg md:text-xl font-bold text-gray-900"
+                  data-en="Secure Your Wi-Fi Network"
+                  data-hi="अपने वाई-फाई नेटवर्क को सुरक्षित करें"
+                  data-mr="तुमचे वाय-फाय नेटवर्क सुरक्षित करा">
+                Secure Your Wi-Fi Network
+              </h3>
             </div>
-            <p class="extra-large-text text-gray-600 mb-4 md:mb-6">
-              Protect your home network with a strong password and WPA2/WPA3 encryption. Change the default router password. Avoid using public, unsecured Wi-Fi for sensitive activities like banking or shopping.
-            </p>
-            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(5, this)">
-              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
-              <span>Listen to Tip 6</span>
-            </button>
-          </div>
-          <div class="step-image-container">
-            <img src="images/stay_safe6.png" alt="WiFi Security Settings" class="step-image">
-          </div>
-        </div>
-      </div>
-
-      <div class="step-card">
-        <div class="step-content">
-          <div class="step-text">
-            <div class="flex items-center justify-center md:justify-start mb-4">
-              <div class="step-number bg-pink-500 rounded-full flex items-center justify-center mr-4">
-                <span class="text-white font-bold text-lg md:text-xl">7</span>
-              </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900">Be Careful What You Share</h3>
-            </div>
-            <p class="extra-large-text text-gray-600 mb-4 md:mb-6">
-              Limit the personal information you post online. Think twice before sharing your address, phone number, birth date, travel plans, or financial details on social media or public forums.
-            </p>
-            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(6, this)">
-              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
-              <span>Listen to Tip 7</span>
-            </button>
-          </div>
-          <div class="step-image-container">
-            <img src="images/stay_safe7.png" alt="Social Media Privacy Example" class="step-image">
-          </div>
-        </div>
-      </div>
-
-      <div class="step-card">
-        <div class="step-content">
-          <div class="step-text">
-            <div class="flex items-center justify-center md:justify-start mb-4">
-              <div class="step-number bg-teal-500 rounded-full flex items-center justify-center mr-4">
-                <span class="text-white font-bold text-lg md:text-xl">8</span>
-              </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900">Review Privacy Settings</h3>
-            </div>
-            <p class="extra-large-text text-gray-600 mb-4 md:mb-6">
-              Customize privacy settings on social media and other accounts. Ensure that only people you trust can see your personal information and posts.
-            </p>
-            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(7, this)">
-              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
-              <span>Listen to Tip 8</span>
-            </button>
-          </div>
-          <div class="step-image-container">
-            <img src="images/stay_safe8.png" alt="Privacy Settings Menu" class="step-image">
-          </div>
-        </div>
-      </div>
-
-      <div class="step-card">
-        <div class="step-content">
-          <div class="step-text">
-            <div class="flex items-center justify-center md:justify-start mb-4">
-              <div class="step-number bg-orange-500 rounded-full flex items-center justify-center mr-4">
-                <span class="text-white font-bold text-lg md:text-xl">9</span>
-              </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900">Backup Your Data</h3>
-            </div>
-            <p class="extra-large-text text-gray-600 mb-4 md:mb-6">
-              Regularly save copies of your important files. In case of a cyberattack (like ransomware) or device failure, having backups means you won't lose your precious data.
-            </p>
-            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(8, this)">
-              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
-              <span>Listen to Tip 9</span>
-            </button>
-          </div>
-          <div class="step-image-container">
-            <img src="images/stay_safe9.png" alt="Data Backup Process" class="step-image">
-          </div>
-        </div>
-      </div>
-
-      <div class="step-card">
-        <div class="step-content">
-          <div class="step-text">
-            <div class="flex items-center justify-center md:justify-start mb-4">
-              <div class="step-number bg-gray-500 rounded-full flex items-center justify-center mr-4">
-                <span class="text-white font-bold text-lg md:text-xl">10</span>
-              </div>
-              <h3 class="text-lg md:text-xl font-bold text-gray-900">Be Mindful of What You Download</h3>
-            </div>
-            <p class="extra-large-text text-gray-600 mb-4 md:mb-6">
-              Only download software and files from trusted, official sources. Avoid cracked software, torrents from unknown sources, or unofficial app stores, as they often contain malware.
-            </p>
-            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(9, this)">
-              <i class="fas fa-volume-up text-sm md:text-lg mr-2"></i>
-              <span>Listen to Tip 10</span>
-            </button>
-          </div>
-          <div class="step-image-container">
-            <img src="images/stay_safe10.png" alt="Safe Download Sources" class="step-image">
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-</main>
-
-<footer class="bg-gray-800 text-white py-8 md:py-12">
-  <div class="container mx-auto px-6 text-center">
-    <p class="extra-large-text" data-en="© 2024 Tech Sathi. Made with ❤ for our beloved seniors." data-hi="© 2024 टेक साथी। हमारे प्रिय बुजुर्गों के लिए ❤ से बनाया गया।" data-mr="© 2024 टेक साथी. आमच्या प्रिय ज्येष्ठांसाठी ❤ ने बनवले.">
-      © 2024 Tech Sathi. Made with ❤ for our beloved seniors.
-    </p>
-  </div>
-</footer>
-
-<script>
-  let appState = { seniorMode: false };
-
-  document.getElementById('toggle-senior-mode').addEventListener('click', () => {
-    document.body.classList.toggle('senior-mode');
-    appState.seniorMode = !appState.seniorMode;
-  });
-
-  function createSparkle(x, y) {
-    const sparkle = document.createElement('div');
-    sparkle.innerHTML = '✨';
-    sparkle.className = 'sparkle';
-    sparkle.style.left = x + 'px';
-    sparkle.style.top = y + 'px';
-    document.body.appendChild(sparkle);
-    setTimeout(() => sparkle.remove(), 1000);
-  }
-
-  let lastSparkle = 0;
-  document.addEventListener('mousemove', (e) => {
-    const now = Date.now();
-    if (now - lastSparkle > 150 && Math.random() < 0.08) {
-      createSparkle(e.clientX, e.clientY);
-      lastSparkle = now;
-    }
-  });
-
-  function animateOnScroll() {
-    document.querySelectorAll('.step-card:not(.animate-in)').forEach(card => {
-      if (card.getBoundingClientRect().top < window.innerHeight * 0.85) {
-        card.classList.add('animate-in');
-      }
-    });
-  }
-
-  window.addEventListener('scroll', () => {
-    animateOnScroll();
-    const p = Math.min((window.pageYOffset / (document.documentElement.scrollHeight - window.innerHeight)) * 100, 100);
-    document.getElementById('progressBar').style.width = p + '%';
-  });
-
-  window.addEventListener('load', animateOnScroll);
-  animateOnScroll();
-
-  const synth = window.speechSynthesis;
-  let voices = [];
-
-  function loadVoices() {
-    voices = synth.getVoices();
-  }
-
-  loadVoices();
-  if (synth.onvoiceschanged !== undefined) {
-    synth.onvoiceschanged = loadVoices;
-  }
-
-  const stepTexts = [
-    "Tip 1: Use Strong, Unique Passwords. Create complex passwords for each account. Combine uppercase and lowercase letters, numbers, and symbols. Avoid using personal information. Use a password manager to keep track of them.",
-    "Tip 2: Enable Two-Factor Authentication. Add an extra layer of security to your accounts. This requires a second form of verification like a code sent to your phone or a fingerprint in addition to your password, making it much harder for unauthorized access.",
-    "Tip 3: Be Wary of Phishing and Scams. Question unsolicited emails, messages, and calls. Don't click on suspicious links, download unknown attachments, or give out personal information unless you are certain of the sender's legitimacy. Always verify directly with the organization.",
-    "Tip 4: Keep Software Updated. Regularly update your operating system, browser, and all applications. Updates often include critical security patches that fix vulnerabilities hackers could exploit.",
-    "Tip 5: Use a Reliable Antivirus Program. Install and maintain security software on your devices. This helps detect and remove malicious software that could compromise your system and data.",
-    "Tip 6: Secure Your Wi-Fi Network. Protect your home network with a strong password and WPA2 or WPA3 encryption. Change the default router password. Avoid using public, unsecured Wi-Fi for sensitive activities like banking or shopping.",
-    "Tip 7: Be Careful What You Share. Limit the personal information you post online. Think twice before sharing your address, phone number, birth date, travel plans, or financial details on social media or public forums.",
-    "Tip 8: Review Privacy Settings. Customize privacy settings on social media and other accounts. Ensure that only people you trust can see your personal information and posts.",
-    "Tip 9: Backup Your Data. Regularly save copies of your important files. In case of a cyberattack like ransomware or device failure, having backups means you won't lose your precious data.",
-    "Tip 10: Be Mindful of What You Download. Only download software and files from trusted, official sources. Avoid cracked software, torrents from unknown sources, or unofficial app stores, as they often contain malware."
-  ];
-
-  // Language retrieval and application
-  function applyLanguage() {
-    const savedLanguage = localStorage.getItem('techSathiLanguage') || 'en';
-    document.querySelectorAll('[data-en]').forEach(el => {
-      const text = el.getAttribute(`data-${savedLanguage}`);
-      if (text) {
-        el.textContent = text;
-      }
-    });
-  }
-  
-  document.addEventListener('DOMContentLoaded', applyLanguage);
-  window.addEventListener('load', applyLanguage);
-  applyLanguage();
-  
-  function toggleSpeakStep(num, btn) {
-    if (synth.speaking) {
-      synth.cancel();
-      btn.querySelector('i').className = 'fas fa-volume-up text-sm md:text-lg mr-2';
-      btn.classList.remove('speaking');
-    } else {
-      const u = new SpeechSynthesisUtterance(stepTexts[num]);
-      u.voice = voices.find(v => v.lang.includes('en')) || voices[0];
-      u.rate = 0.85;
-      synth.speak(u);
-      btn.querySelector('i').className = 'fas fa-pause text-sm md:text-lg mr-2';
-      btn.classList.add('speaking');
-      
-      u.onend = () => {
-        btn.querySelector('i').className = 'fas fa-volume-up text-sm md:text-lg mr-2';
-        btn.classList.remove('speaking');
-      };
-    }
-  }
-</script>
-
-</body>
-</html>
+            <p class="extra-large-text text-gray-600 mb-4 md:mb-6"
+               data-en="Protect your home network with a strong password and WPA2/WPA3 encryption. Change the default router password. Avoid using public, unsecured Wi-Fi for sensitive activities like banking or shopping."
+               data-hi="मजबूत पासवर्ड और WPA2/WPA3 एन्क्रिप्शन के साथ अपने होम नेटवर्क को सुरक्षित रखें। डिफ़ॉल्ट राउटर पासवर्ड बदलें। बैंकिंग या शॉपिंग जैसी संवेदनशील गतिविधियों के लिए सार्वजनिक, असुरक्षित वाई-फाई का उपयोग करने से बचें।"

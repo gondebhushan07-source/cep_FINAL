@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stay Safe Online - Tech Sathi</title>
+  <title>Everyday Tools - Tech Sathi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -106,6 +106,30 @@
     .senior-mode h3 { font-size: 1.75rem !important; }
     .senior-mode button { font-size: 1.5rem !important; padding: 1rem 2rem !important; }
     .senior-mode .nav-item { font-size: 1.5rem !important; }
+
+    .voice-btn {
+      background-color: #FAFA33;
+      color: #000;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      transition: all 0.3s ease;
+      font-size: 0.875rem;
+    }
+
+    .voice-btn:hover {
+      background-color: #F0F020;
+      transform: scale(1.05);
+    }
+
+    .voice-btn.speaking {
+      background-color: #ef4444;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
 
     /* High Contrast */
     .high-contrast {
@@ -379,7 +403,8 @@
   <div class="container mx-auto px-6 py-6">
     <div class="flex items-center justify-between mb-4">
       <div class="flex items-center space-x-3">
-        <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
+        <img src="images/tech_sathi_logo (2).png" alt="Tech Sathi Logo" class="w-14 h-14 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="w-14 h-14 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg shrink-0" style="display:none;">
           <i class="fas fa-heart text-xl text-white"></i>
         </div>
         <div>
@@ -390,8 +415,8 @@
     </div>
     
     <div class="flex items-center space-x-4">
-      <button onclick="goBack()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
-        <i class="fas fa-arrow-left text-xl"></i>
+      <button onclick="goBack()" class="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 shadow-lg hover:shadow-xl" style="background-color: #1e40af; color: white;">
+        <i class="fas fa-arrow-left text-lg"></i>
       </button>
       <div>
         <h2 class="text-3xl font-bold" style="color: #1e3a8a;" data-en="Everyday Tools" data-hi="दैनिक उपकरण" data-mr="दररोजची साधने">Everyday Tools</h2>
@@ -430,12 +455,16 @@
               data-mr="दररोजची साधने">
               Everyday Tools
           </h2>
-          <p class="text-gray-700 extra-large-text max-w-3xl mx-auto" 
+          <p class="text-gray-700 extra-large-text max-w-3xl mx-auto mb-6" 
               data-en="Make daily tasks easier with simple tools like Maps, Calendar, Alarms, and more. Stay organized and save time every day!" 
               data-hi="मानचित्र, कैलेंडर, अलार्म और अन्य जैसे सरल उपकरणों से दैनिक कार्यों को आसान बनाएं। संगठित रहें और हर दिन समय बचाएं!" 
               data-mr="नकाशे, दिनदर्शिका, गजर आणि इतर सोप्या साधनांनी दैनंदिन कामे सुलभ करा. व्यवस्थित राहा आणि दररोज वेळ वाचवा!">
               Make daily tasks easier with simple tools like Maps, Calendar, Alarms, and more. Stay organized and save time every day!
           </p>
+          <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center" onclick="speakIntro(this)">
+            <i class="fas fa-volume-up text-sm mr-2"></i>
+            <span data-en="Listen" data-hi="सुनें" data-mr="ऐका">Listen</span>
+          </button>
         </div>
       </div>
     </div>
@@ -451,52 +480,84 @@
     </h2>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
       
-      <a href="googlemaps.html">
-        <div class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card category-card">
-          <div class="text-center mb-6">
-            <div class="w-16 h-16 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-4">
-              <i class="fas fa-map-location-dot text-3xl text-white"></i>
-            </div>
-            <h3 class="text-xl font-bold mb-2" style="color: #1e3a8a;" data-en="Use Google Maps for Directions" data-hi="दिशा जानने के लिए गूगल मैप्स" data-mr="दिशांसाठी गूगल मॅप्स वापरा">Use Google Maps for Directions</h3>
-            <p class="text-gray-600 mb-4" data-en="Learn how to find places and routes easily." data-hi="जगहें और रास्ते आसानी से ढूँढें" data-mr="ठिकाणे आणि रस्ते सहज शोधा">Learn how to find places and routes easily.</p>
+      <div class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card category-card flex flex-col h-full">
+        <div class="text-center mb-6 flex-grow">
+          <div class="w-16 h-16 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-map-location-dot text-3xl text-white"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2" style="color: #1e3a8a;" data-en="Use Google Maps for Directions" data-hi="दिशा जानने के लिए गूगल मैप्स" data-mr="दिशांसाठी गूगल मॅप्स वापरा">Use Google Maps for Directions</h3>
+          <p class="text-gray-600 mb-6" data-en="Learn how to find places and routes easily." data-hi="जगहें और रास्ते आसानी से ढूँढें" data-mr="ठिकाणे आणि रस्ते सहज शोधा">Learn how to find places and routes easily.</p>
+        </div>
+        <div class="mt-auto pt-4 space-y-2">
+          <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full" onclick="event.stopPropagation(); event.preventDefault(); speakCard(0, this); return false;">
+            <i class="fas fa-volume-up text-sm mr-2"></i>
+            <span data-en="Listen" data-hi="सुनें" data-mr="ऐका">Listen</span>
+          </button>
+          <div class="bg-gray-100 text-gray-700 rounded-full shadow-lg inline-flex items-center justify-center w-full py-3 cursor-pointer hover:bg-gray-200 transition-all" onclick="window.location.href='googlemaps.html'">
+            <i class="fas fa-mouse-pointer text-sm mr-2"></i>
+            <span data-en="Click to Learn" data-hi="सीखने के लिए क्लिक करें" data-mr="शिकण्यासाठी क्लिक करा">Click to Learn</span>
           </div>
         </div>
-        </a>
+      </div>
 
-        <a href="reminders.html">
-          <div class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card category-card">
-          <div class="text-center mb-6">
+        <div class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card category-card flex flex-col h-full">
+          <div class="text-center mb-6 flex-grow">
             <div class="w-16 h-16 bg-gradient-to-br from-violet-400 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
               <i class="fas fa-calendar-days text-3xl text-white"></i>
             </div>
             <h3 class="text-xl font-bold mb-2" style="color: #1e3a8a;" data-en="Use Calendar for Reminders" data-hi="याद दिलाने के लिए कैलेंडर" data-mr="स्मरणांसाठी कॅलेंडर वापरा">Use Calendar for Reminders</h3>
-            <p class="text-gray-600 mb-4" data-en="Never miss an important date again." data-hi="महत्वपूर्ण तारीख कभी न भूलें" data-mr="महत्त्वाची तारीख कधीही विसरू नका">Never miss an important date again.</p>
+            <p class="text-gray-600 mb-6" data-en="Never miss an important date again." data-hi="महत्वपूर्ण तारीख कभी न भूलें" data-mr="महत्त्वाची तारीख कधीही विसरू नका">Never miss an important date again.</p>
+          </div>
+          <div class="mt-auto pt-4 space-y-2">
+            <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full" onclick="event.stopPropagation(); event.preventDefault(); speakCard(1, this); return false;">
+              <i class="fas fa-volume-up text-sm mr-2"></i>
+              <span data-en="Listen" data-hi="सुनें" data-mr="ऐका">Listen</span>
+            </button>
+            <div class="bg-gray-100 text-gray-700 rounded-full shadow-lg inline-flex items-center justify-center w-full py-3 cursor-pointer hover:bg-gray-200 transition-all" onclick="window.location.href='reminders.html'">
+              <i class="fas fa-mouse-pointer text-sm mr-2"></i>
+              <span data-en="Click to Learn" data-hi="सीखने के लिए क्लिक करें" data-mr="शिकण्यासाठी क्लिक करा">Click to Learn</span>
+            </div>
           </div>
         </div>
-        </a>
 
-        <a href="alarm.html">
-          <div class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card category-card">
-          <div class="text-center mb-6">
+        <div class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card category-card flex flex-col h-full">
+          <div class="text-center mb-6 flex-grow">
             <div class="w-16 h-16 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-4">
               <i class="fas fa-clock text-3xl text-white"></i>
             </div>
             <h3 class="text-xl font-bold mb-2" style="color: #1e3a8a;" data-en="Set an Alarm" data-hi="अलार्म सेट करें" data-mr="अलार्म सेट करा">Set an Alarm</h3>
-            <p class="text-gray-600 mb-4" data-en="Wake up or get reminded on time." data-hi="समय पर जागें और याद दिलाएँ" data-mr="वेळीच उठा किंवा स्मरण द्या">Wake up or get reminded on time.</p>
+            <p class="text-gray-600 mb-6" data-en="Wake up or get reminded on time." data-hi="समय पर जागें और याद दिलाएँ" data-mr="वेळीच उठा किंवा स्मरण द्या">Wake up or get reminded on time.</p>
+          </div>
+          <div class="mt-auto pt-4 space-y-2">
+            <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full" onclick="event.stopPropagation(); event.preventDefault(); speakCard(2, this); return false;">
+              <i class="fas fa-volume-up text-sm mr-2"></i>
+              <span data-en="Listen" data-hi="सुनें" data-mr="ऐका">Listen</span>
+            </button>
+            <div class="bg-gray-100 text-gray-700 rounded-full shadow-lg inline-flex items-center justify-center w-full py-3 cursor-pointer hover:bg-gray-200 transition-all" onclick="window.location.href='alarm.html'">
+              <i class="fas fa-mouse-pointer text-sm mr-2"></i>
+              <span data-en="Click to Learn" data-hi="सीखने के लिए क्लिक करें" data-mr="शिकण्यासाठी क्लिक करा">Click to Learn</span>
+            </div>
           </div>
         </div>
-        </a>
-        <a href="googletranslate.html">
-          <div class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card category-card">
-          <div class="text-center mb-6">
+        <div class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card category-card flex flex-col h-full">
+          <div class="text-center mb-6 flex-grow">
             <div class="w-16 h-16 bg-gradient-to-br from-sky-400 to-indigo-500 rounded-full flex items-center justify-center mx-auto mb-4">
               <i class="fas fa-earth-americas text-3xl text-white"></i>
             </div>
             <h3 class="text-xl font-bold mb-2" style="color: #1e3a8a;" data-en="Translate Text" data-hi="पाठ का अनुवाद करें" data-mr="मजकूर अनुवाद करा">Translate Text</h3>
-            <p class="text-gray-600 mb-4" data-en="Easily translate between languages." data-hi="भाषाओं के बीच आसानी से अनुवाद करें" data-mr="भाषांदरम्यान सहजपणे अनुवाद करा">Easily translate between languages.</p>
+            <p class="text-gray-600 mb-6" data-en="Easily translate between languages." data-hi="भाषाओं के बीच आसानी से अनुवाद करें" data-mr="भाषांदरम्यान सहजपणे अनुवाद करा">Easily translate between languages.</p>
+          </div>
+          <div class="mt-auto pt-4 space-y-2">
+            <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full" onclick="event.stopPropagation(); event.preventDefault(); speakCard(3, this); return false;">
+              <i class="fas fa-volume-up text-sm mr-2"></i>
+              <span data-en="Listen" data-hi="सुनें" data-mr="ऐका">Listen</span>
+            </button>
+            <div class="bg-gray-100 text-gray-700 rounded-full shadow-lg inline-flex items-center justify-center w-full py-3 cursor-pointer hover:bg-gray-200 transition-all" onclick="window.location.href='googletranslate.html'">
+              <i class="fas fa-mouse-pointer text-sm mr-2"></i>
+              <span data-en="Click to Learn" data-hi="सीखने के लिए क्लिक करें" data-mr="शिकण्यासाठी क्लिक करा">Click to Learn</span>
+            </div>
           </div>
         </div>
-        </a>
     </div>
   </section>
 </main>
@@ -672,6 +733,105 @@
       });
     }
   });
+
+  // Speech synthesis for category cards
+  let synth = window.speechSynthesis;
+  let voices = [];
+
+  function loadVoices() {
+    voices = synth.getVoices();
+  }
+
+  loadVoices();
+  if (synth.onvoiceschanged !== undefined) {
+    synth.onvoiceschanged = loadVoices;
+  }
+
+  function speakCard(cardIndex, button) {
+    if (synth.speaking) {
+      synth.cancel();
+      const icon = button.querySelector('i');
+      icon.classList.remove('fa-pause');
+      icon.classList.add('fa-volume-up');
+      return;
+    }
+
+    const cards = document.querySelectorAll('.category-card');
+    const card = cards[cardIndex];
+    
+    if (card) {
+      const titleElement = card.querySelector('h3');
+      const descElement = card.querySelector('p.text-gray-600');
+      const title = titleElement ? titleElement.textContent.trim() : '';
+      const description = descElement ? descElement.textContent.trim() : '';
+      const text = `${title}. ${description}`;
+      
+      if (!text.trim()) {
+        alert('No text to speak');
+        return;
+      }
+      
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.8;
+      utterance.pitch = 1;
+      utterance.volume = 1;
+      
+      const icon = button.querySelector('i');
+      icon.classList.remove('fa-volume-up');
+      icon.classList.add('fa-pause');
+      
+      utterance.onend = () => {
+        icon.classList.remove('fa-pause');
+        icon.classList.add('fa-volume-up');
+      };
+      
+      utterance.onerror = (e) => {
+        console.error('Speech error:', e);
+        icon.classList.remove('fa-pause');
+        icon.classList.add('fa-volume-up');
+      };
+      
+      synth.speak(utterance);
+    }
+  }
+
+  function speakIntro(button) {
+    if (synth.speaking) {
+      synth.cancel();
+      const icon = button.querySelector('i');
+      icon.classList.remove('fa-pause');
+      icon.classList.add('fa-volume-up');
+      return;
+    }
+
+    const titleElement = document.querySelector('h2[data-en="Everyday Tools"]');
+    const descElement = document.querySelector('p.text-gray-700.extra-large-text');
+    const title = titleElement ? titleElement.textContent.trim() : '';
+    const description = descElement ? descElement.textContent.trim() : '';
+    const text = `${title}. ${description}`;
+    
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 0.8;
+    utterance.pitch = 1;
+    utterance.volume = 1;
+    
+    const icon = button.querySelector('i');
+    icon.classList.remove('fa-volume-up');
+    icon.classList.add('fa-pause');
+    
+    utterance.onend = () => {
+      icon.classList.remove('fa-pause');
+      icon.classList.add('fa-volume-up');
+    };
+    
+    utterance.onerror = (e) => {
+      console.error('Speech error:', e);
+      icon.classList.remove('fa-pause');
+      icon.classList.add('fa-volume-up');
+    };
+    
+    synth.speak(utterance);
+  }
 </script>
 
 </body>

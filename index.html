@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <title>Tech Sathi - Easy Tech Tutorials</title>
+    <link rel="icon" type="image/png" href="images/tech_sathi_logo (2).png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -56,29 +57,184 @@
 
         /* Mobile-specific optimizations */
         @media (max-width: 768px) {
-            .category-card {
-                min-height: 140px;
+            body {
+                font-size: 16px;
+                -webkit-text-size-adjust: 100%;
             }
             
-            .category-card h3 {
-                font-size: 0.95rem !important;
-                line-height: 1.3;
-            }
-            
-            .category-card p {
-                font-size: 0.8rem !important;
-                line-height: 1.4;
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
             }
             
             .hero-bg {
-                padding-top: 2rem !important;
-                padding-bottom: 2rem !important;
+                padding-top: 1.5rem !important;
+                padding-bottom: 1.5rem !important;
             }
             
-            /* Larger touch targets for mobile */
+            .hero-bg h1 {
+                font-size: 2rem !important;
+                line-height: 1.2;
+                margin-bottom: 1rem;
+            }
+            
+            .hero-bg p {
+                font-size: 1rem !important;
+                margin-bottom: 1.5rem;
+            }
+            
+            .category-card {
+                min-height: 120px;
+                padding: 0.75rem !important;
+            }
+            
+            .category-card h3 {
+                font-size: 0.9rem !important;
+                line-height: 1.3;
+                margin-bottom: 0.5rem;
+            }
+            
+            .category-card p {
+                font-size: 0.75rem !important;
+                line-height: 1.4;
+            }
+            
+            .category-card .w-14 {
+                width: 2.5rem;
+                height: 2.5rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            .category-card .w-14 i {
+                font-size: 1.25rem;
+            }
+            
+            /* Touch-friendly buttons */
             .large-button {
-                min-height: 3.5rem;
-                min-width: 3.5rem;
+                min-height: 3rem;
+                min-width: 3rem;
+                font-size: 1rem;
+            }
+            
+            /* Search bar mobile optimization */
+            #search-input {
+                font-size: 16px !important;
+                padding: 0.875rem 1rem 0.875rem 1rem !important;
+                padding-right: 3rem !important;
+            }
+            
+            #search-button {
+                right: 0.5rem;
+                top: 0.5rem;
+                padding: 0.5rem;
+            }
+            
+            /* Navigation mobile optimization */
+            nav .container {
+                padding: 0.75rem 1rem;
+            }
+            
+            .logo-img {
+                max-height: 40px;
+            }
+            
+            nav h1 {
+                font-size: 1.5rem !important;
+            }
+            
+            nav p {
+                font-size: 0.75rem !important;
+            }
+            
+            /* Language dropdown mobile */
+            #language-btn {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.875rem;
+            }
+            
+            .language-dropdown {
+                width: 200px;
+                left: 0;
+                transform: none;
+            }
+            
+            /* Grid optimization for mobile */
+            .grid {
+                gap: 0.75rem !important;
+            }
+            
+            /* Footer mobile */
+            footer {
+                padding: 1rem 0;
+            }
+            
+            footer p {
+                font-size: 0.875rem;
+            }
+            
+            /* Reduce animations on mobile for performance */
+            .warm-card:hover {
+                transform: none;
+            }
+            
+            /* Hide decorative elements on mobile */
+            .hero-bg .absolute {
+                display: none;
+            }
+            
+            /* Menu panel mobile */
+            .menu-panel {
+                width: 280px;
+            }
+        }
+        
+        /* Extra small mobile devices */
+        @media (max-width: 480px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+            
+            .hero-bg h1 {
+                font-size: 1.75rem !important;
+            }
+            
+            .category-card {
+                min-height: 100px;
+                padding: 0.5rem !important;
+            }
+            
+            .category-card h3 {
+                font-size: 0.8rem !important;
+            }
+            
+            .category-card p {
+                font-size: 0.7rem !important;
+            }
+            
+            .hamburger-btn {
+                width: 44px;
+                height: 44px;
+            }
+            
+            .menu-panel {
+                width: 260px;
+                padding: 70px 15px 15px 15px;
+            }
+            
+            .menu-item {
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+            
+            /* Performance optimizations */
+            .galaxy-orb {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .sparkle {
+                width: 6px;
+                height: 6px;
             }
         }
 
@@ -180,10 +336,10 @@
 
         .large-button {
             min-height: 4rem;
-            min-width: 8rem;
+            min-width: 4rem;
             font-size: 1.1rem;
             font-weight: 600;
-            border-radius: 1rem;
+            border-radius: 50%;
         }
 
         .extra-large-text {
@@ -203,6 +359,20 @@
             min-height: 240px;
             display: flex;
             flex-direction: column;
+            height: 100%;
+        }
+
+        .category-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .category-card .warm-card {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .warm-card:hover {
@@ -268,6 +438,32 @@
             * { animation: none !important; }
         }
 
+        .voice-btn {
+            background-color: #FAFA33;
+            color: #000;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            transition: all 0.3s ease;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            margin-top: 0.5rem;
+        }
+
+        .voice-btn:hover {
+            background-color: #F0F020;
+            transform: scale(1.05);
+        }
+
+        .voice-btn.speaking {
+            background-color: #ef4444;
+            animation: pulse-voice 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse-voice {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
         .logo-img {
             max-height: 48px;
             width: auto;
@@ -285,6 +481,121 @@
             width: 50px;
             height: 50px;
             background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            padding: 10px;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .hamburger-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .hamburger-btn span {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger-btn.active span:nth-child(1) {
+            transform: rotate(45deg) translate(7px, 7px);
+        }
+
+        .hamburger-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-btn.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        .menu-panel {
+            position: fixed;
+            top: 0;
+            left: -400px;
+            width: 350px;
+            height: 100vh;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+            transition: left 0.3s ease;
+            z-index: 999;
+            overflow-y: auto;
+            padding: 80px 20px 20px 20px;
+        }
+
+        .menu-panel.active {
+            left: 0;
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 998;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .menu-section {
+            margin-bottom: 25px;
+        }
+
+        .menu-section-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #64748b;
+            margin-bottom: 10px;
+            padding-left: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            margin-bottom: 5px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #1e293b;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .menu-item:hover {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .menu-item i {
+            margin-right: 12px;
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+        }, #3b82f6 0%, #2563eb 100%);
             border: none;
             border-radius: 12px;
             cursor: pointer;
@@ -434,25 +745,101 @@
 
     <div class="menu-section">
         <h3 class="menu-section-title">Learn Your Phone</h3>
-        <a href="learnYourpn.html" class="menu-item">
-            <i class="fas fa-mobile-alt"></i>
-            <span>Phone Basics</span>
-        </a>
-        <a href="Profilep.html" class="menu-item">
-            <i class="fas fa-user-circle"></i>
-            <span>Profile Setup</span>
-        </a>
-        <a href="notification.html" class="menu-item">
-            <i class="fas fa-bell"></i>
-            <span>Notifications</span>
+        <a href="Screenshot.html" class="menu-item">
+            <i class="fas fa-camera"></i>
+            <span>Screenshot</span>
         </a>
         <a href="ringtone.html" class="menu-item">
             <i class="fas fa-music"></i>
-            <span>Ringtones</span>
+            <span>Ringtone</span>
         </a>
-        <a href="Screenshot.html" class="menu-item">
-            <i class="fas fa-camera"></i>
-            <span>Screenshots</span>
+        <a href="notification.html" class="menu-item">
+            <i class="fas fa-bell"></i>
+            <span>Notification</span>
+        </a>
+    </div>
+
+    <div class="menu-section">
+        <h3 class="menu-section-title">Connect Devices</h3>
+        <a href="Wifi.html" class="menu-item">
+            <i class="fas fa-wifi"></i>
+            <span>WiFi</span>
+        </a>
+        <a href="bluetooth.html" class="menu-item">
+            <i class="fas fa-bluetooth"></i>
+            <span>Bluetooth</span>
+        </a>
+        <a href="tv.html" class="menu-item">
+            <i class="fas fa-tv"></i>
+            <span>TV</span>
+        </a>
+    </div>
+
+    <div class="menu-section">
+        <h3 class="menu-section-title">Everyday Tools</h3>
+        <a href="googlemaps.html" class="menu-item">
+            <i class="fas fa-map-marked-alt"></i>
+            <span>Google Maps</span>
+        </a>
+        <a href="reminders.html" class="menu-item">
+            <i class="fas fa-calendar-check"></i>
+            <span>Reminders</span>
+        </a>
+        <a href="alarm.html" class="menu-item">
+            <i class="fas fa-clock"></i>
+            <span>Alarm</span>
+        </a>
+        <a href="googletranslate.html" class="menu-item">
+            <i class="fas fa-language"></i>
+            <span>Google Translate</span>
+        </a>
+    </div>
+
+    <div class="menu-section">
+        <h3 class="menu-section-title">Secure Account</h3>
+        <a href="forgottenpassword.html" class="menu-item">
+            <i class="fas fa-key"></i>
+            <span>Forgotten Password</span>
+        </a>
+        <a href="google account.html" class="menu-item">
+            <i class="fab fa-google"></i>
+            <span>Google Account</span>
+        </a>
+        <a href="pin pattern password.html" class="menu-item">
+            <i class="fas fa-lock"></i>
+            <span>Pin Pattern Password</span>
+        </a>
+    </div>
+
+    <div class="menu-section">
+        <h3 class="menu-section-title">Pay and Shop Online</h3>
+        <a href="qr-code-payment.html" class="menu-item">
+            <i class="fas fa-qrcode"></i>
+            <span>QR Code Payment</span>
+        </a>
+        <a href="upi-id-payment.html" class="menu-item">
+            <i class="fas fa-mobile-alt"></i>
+            <span>UPI ID Payment</span>
+        </a>
+        <a href="online-shopping.html" class="menu-item">
+            <i class="fas fa-store"></i>
+            <span>Online Shopping</span>
+        </a>
+    </div>
+
+    <div class="menu-section">
+        <h3 class="menu-section-title">Stay Connected</h3>
+        <a href="location_whatsapp.html" class="menu-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Location WhatsApp</span>
+        </a>
+        <a href="whatsapp_group.html" class="menu-item">
+            <i class="fas fa-users"></i>
+            <span>WhatsApp Group</span>
+        </a>
+        <a href="whatsapp_profile.html" class="menu-item">
+            <i class="fas fa-user-circle"></i>
+            <span>WhatsApp Profile</span>
         </a>
         <a href="Voice Typing.html" class="menu-item">
             <i class="fas fa-microphone"></i>
@@ -461,94 +848,10 @@
     </div>
 
     <div class="menu-section">
-        <h3 class="menu-section-title">Connect Devices</h3>
-        <a href="connectdevices.html" class="menu-item">
-            <i class="fas fa-wifi"></i>
-            <span>Connect Devices</span>
-        </a>
-        <a href="Wifi.html" class="menu-item">
-            <i class="fas fa-wifi"></i>
-            <span>WiFi Setup</span>
-        </a>
-        <a href="bluetooth-tutorial.html" class="menu-item">
-            <i class="fas fa-bluetooth"></i>
-            <span>Bluetooth</span>
-        </a>
-        <a href="tv.html" class="menu-item">
-            <i class="fas fa-tv"></i>
-            <span>TV Connection</span>
-        </a>
-        <a href="otherdevice.html" class="menu-item">
-            <i class="fas fa-laptop"></i>
-            <span>Other Devices</span>
-        </a>
-    </div>
-
-    <div class="menu-section">
-        <h3 class="menu-section-title">Everyday Tools</h3>
-        <a href="everydayTool.html" class="menu-item">
-            <i class="fas fa-tools"></i>
-            <span>Everyday Tools</span>
-        </a>
-        <a href="googlemaps.html" class="menu-item">
-            <i class="fas fa-map-marked-alt"></i>
-            <span>Google Maps</span>
-        </a>
-        <a href="googletranslate.html" class="menu-item">
-            <i class="fas fa-language"></i>
-            <span>Google Translate</span>
-        </a>
-        <a href="alarm.html" class="menu-item">
-            <i class="fas fa-clock"></i>
-            <span>Alarm & Timer</span>
-        </a>
-        <a href="reminders.html" class="menu-item">
-            <i class="fas fa-calendar-check"></i>
-            <span>Calendar Reminders</span>
-        </a>
-    </div>
-
-    <div class="menu-section">
-        <h3 class="menu-section-title">Security & Safety</h3>
-        <a href="secureacc.html" class="menu-item">
-            <i class="fas fa-shield-alt"></i>
-            <span>Secure Account</span>
-        </a>
+        <h3 class="menu-section-title">Stay Safe Online</h3>
         <a href="stay_safe_online.html" class="menu-item">
-            <i class="fas fa-exclamation-triangle"></i>
+            <i class="fas fa-shield-alt"></i>
             <span>Stay Safe Online</span>
-        </a>
-        <a href="scamcalls.html" class="menu-item">
-            <i class="fas fa-phone-slash"></i>
-            <span>Avoid Scam Calls</span>
-        </a>
-        <a href="blockCalls.html" class="menu-item">
-            <i class="fas fa-ban"></i>
-            <span>Block Calls</span>
-        </a>
-        <a href="avoidpops.html" class="menu-item">
-            <i class="fas fa-window-close"></i>
-            <span>Avoid Pop-ups</span>
-        </a>
-    </div>
-
-    <div class="menu-section">
-        <h3 class="menu-section-title">Shopping & Payments</h3>
-        <a href="payandshop.html" class="menu-item">
-            <i class="fas fa-shopping-cart"></i>
-            <span>Pay & Shop Online</span>
-        </a>
-        <a href="shopping-tutorial.html" class="menu-item">
-            <i class="fas fa-store"></i>
-            <span>Shopping Guide</span>
-        </a>
-    </div>
-
-    <div class="menu-section">
-        <h3 class="menu-section-title">Stay Connected</h3>
-        <a href="stayconnected.html" class="menu-item">
-            <i class="fas fa-users"></i>
-            <span>Stay Connected</span>
         </a>
     </div>
 </div>
@@ -568,10 +871,7 @@
     <div class="container mx-auto px-6 py-4">
         <div class="flex justify-between items-center">
             <div class="flex items-center space-x-3">
-                <button id="back-button" onclick="goBack()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300 shrink-0" aria-label="Go Back" type="button">
-                    <i class="fas fa-arrow-left text-xl"></i>
-                </button>
-                <img src="images/tech_sathi_logo.png" alt="Tech Sathi Logo" class="logo-img w-14 h-14 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <img src="images/tech_sathi_logo (2).png" alt="Tech Sathi Logo" class="logo-img w-14 h-14 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                 <div class="w-14 h-14 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center shadow-lg shrink-0" style="display:none;">
                     <i class="fas fa-heart text-2xl text-white"></i>
                 </div>
@@ -589,7 +889,7 @@
                     <i class="fas fa-chevron-down text-sm dropdown-arrow" id="dropdown-arrow"></i>
                 </button>
                 
-                <div id="language-dropdown" class="language-dropdown absolute right-0 mt-2 bg-white rounded-xl shadow-xl z-50 overflow-hidden w-56">
+                <div id="language-dropdown" class="language-dropdown absolute left-1/2 transform -translate-x-1/2 mt-2 bg-white rounded-xl shadow-xl z-50 overflow-hidden w-56">
                     <button class="language-option w-full text-left px-4 py-3 text-gray-800 hover:bg-blue-50 transition-colors duration-200 flex items-center" data-lang="en">
                         <i class="fas fa-flag mr-3 text-blue-500"></i>
                         <span class="font-medium">English</span>
@@ -604,6 +904,8 @@
                     </button>
                 </div>
             </div>
+            
+            <div></div>
         </div>
     </div>
 </nav>
@@ -667,7 +969,7 @@
             </p>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
+        <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-3 md:gap-4">
 
             <div data-aos="fade-up" data-aos-delay="100">
                 <a href="learnYourpn.html">
@@ -689,6 +991,10 @@
                            data-mr="मूलभूत फोन ऑपरेशन, कॉलिंग, मेसेजिंग">
                            Basic phone operations, calling, messaging
                         </p>
+                        <button class="voice-btn" onclick="event.stopPropagation(); event.preventDefault(); speakCard(0, this); return false;">
+                            <i class="fas fa-volume-up mr-1"></i>
+                            <span>Click to Speak</span>
+                        </button>
                     </div>
                 </a>
             </div>
@@ -713,6 +1019,10 @@
                            data-mr="ब्लूटूथ, वाई-फाई, टीव्ही आणि एसी">
                            Bluetooth, WiFi, TV and AC
                         </p>
+                        <button class="voice-btn" onclick="event.stopPropagation(); event.preventDefault(); speakCard(1, this); return false;">
+                            <i class="fas fa-volume-up mr-1"></i>
+                            <span>Click to Speak</span>
+                        </button>
                     </div>
                 </a>
             </div>
@@ -737,6 +1047,10 @@
                            data-mr="गुगल नकाशा, दिनदर्शिका आणि अलार्म">
                            Google Maps, Calendar and Alarm
                         </p>
+                        <button class="voice-btn" onclick="event.stopPropagation(); event.preventDefault(); speakCard(2, this); return false;">
+                            <i class="fas fa-volume-up mr-1"></i>
+                            <span>Click to Speak</span>
+                        </button>
                     </div>
                 </a>
             </div>
@@ -761,6 +1075,10 @@
                            data-mr="पासवर्ड, गुगल अकाउंट आणि लॉक">
                            Password, Google Account and Lock
                         </p>
+                        <button class="voice-btn" onclick="event.stopPropagation(); event.preventDefault(); speakCard(3, this); return false;">
+                            <i class="fas fa-volume-up mr-1"></i>
+                            <span>Click to Speak</span>
+                        </button>
                     </div>
                 </a>
             </div>
@@ -785,6 +1103,10 @@
                            data-mr="UPI पेमेंट, सुरक्षित ऑनलाइन खरेदी">
                            UPI payments, online shopping safely
                         </p>
+                        <button class="voice-btn" onclick="event.stopPropagation(); event.preventDefault(); speakCard(4, this); return false;">
+                            <i class="fas fa-volume-up mr-1"></i>
+                            <span>Click to Speak</span>
+                        </button>
                     </div>
                 </a>
             </div>
@@ -809,6 +1131,10 @@
                            data-mr="कुटुंब व मित्रांसोबत व्हिडिओ कॉल">
                            Video calls with family & friends
                         </p>
+                        <button class="voice-btn" onclick="event.stopPropagation(); event.preventDefault(); speakCard(5, this); return false;">
+                            <i class="fas fa-volume-up mr-1"></i>
+                            <span>Click to Speak</span>
+                        </button>
                     </div>
                 </a>
             </div>
@@ -833,6 +1159,10 @@
                            data-mr="फसवणुकीपासून बचा, खाती सुरक्षित करा">
                            Avoid scams, secure your accounts
                         </p>
+                        <button class="voice-btn" onclick="event.stopPropagation(); event.preventDefault(); speakCard(6, this); return false;">
+                            <i class="fas fa-volume-up mr-1"></i>
+                            <span>Click to Speak</span>
+                        </button>
                     </div>
                 </a>
             </div>
@@ -840,72 +1170,15 @@
     </section>
 </main>
 
-<footer class="bg-gray-900 text-white py-16" data-aos="fade-up">
+<footer class="bg-gray-900 text-white py-4" data-aos="fade-up">
     <div class="container mx-auto px-6">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-            
-            <div class="md:col-span-2">
-                <div class="flex items-center space-x-3 mb-6">
-                    <div class="w-14 h-14 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center">
-                        <i class="fas fa-heart text-2xl text-white"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-2xl font-bold bg-gradient-to-r from-pink-500 to-rose-500 bg-clip-text text-transparent">Tech Sathi</h3>
-                        <p class="text-gray-400">Easy Tech for Everyone</p>
-                    </div>
-                </div>
-                <p class="text-gray-300 text-lg leading-relaxed max-w-md" data-en="Making technology accessible and friendly for seniors and beginners. Learn at your own pace with our simple, step-by-step guides." data-hi="वरिष्ठ नागरिकों और शुरुआती लोगों के लिए तकनीक को सुलभ और मैत्रीपूर्ण बनाना। हमारे सरल, चरण-दर-चरण गाइड के साथ अपनी गति से सीखें।" data-mr="ज्येष्ठ नागरिक आणि नवशिक्यांसाठी तंत्रज्ञान सुलभ आणि मैत्रीपूर्ण बनवणे. आमच्या साध्या, पायरीपायरीच्या मार्गदर्शकांसह तुमच्या गतीने शिका.">
-                    Making technology accessible and friendly for seniors and beginners. 
-                    Learn at your own pace with our simple, step-by-step guides.
-                </p>
-                
-                <div class="flex space-x-4 mt-6">
-                    <a href="#" class="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center hover:bg-primary-700 transition-colors duration-200">
-                        <i class="fab fa-facebook-f text-white"></i>
-                    </a>
-                    <a href="#" class="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center hover:bg-primary-700 transition-colors duration-200">
-                        <i class="fab fa-twitter text-white"></i>
-                    </a>
-                    <a href="#" class="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center hover:bg-primary-700 transition-colors duration-200">
-                        <i class="fab fa-youtube text-white"></i>
-                    </a>
-                </div>
-            </div>
-
-            <div>
-                <h4 class="text-xl font-semibold mb-6" data-en="Quick Links" data-hi="त्वरित लिंक" data-mr="द्रुत दुवे">Quick Links</h4>
-                <ul class="space-y-3">
-                    <li><a href="#home" class="text-gray-300 hover:text-accent-400 transition-colors duration-200" data-en="Home" data-hi="होम" data-mr="मुख्यपृष्ठ">Home</a></li>
-                    <li><a href="learnYourpn.html" class="text-gray-300 hover:text-accent-400 transition-colors duration-200" data-en="Learn Your Phone" data-hi="अपना फ़ोन सीखें" data-mr="तुमचा फोन शिका">Learn Your Phone</a></li>
-                    <li><a href="payandshop.html" class="text-gray-300 hover:text-accent-400 transition-colors duration-200" data-en="Online Payments" data-hi="ऑनलाइन भुगतान" data-mr="ऑनलाइन पेमेंट">Online Payments</a></li>
-                    <li><a href="secureacc.html" class="text-gray-300 hover:text-accent-400 transition-colors duration-200" data-en="Stay Safe" data-hi="सुरक्षित रहें" data-mr="सुरक्षित रहा">Stay Safe</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="text-xl font-semibold mb-6" data-en="Support" data-hi="सहायता" data-mr="समर्थन">Support</h4>
-                <ul class="space-y-3">
-                    <li><a href="#" class="text-gray-300 hover:text-accent-400 transition-colors duration-200" data-en="Help Center" data-hi="सहायता केंद्र" data-mr="मदत केंद्र">Help Center</a></li>
-                    <li><a href="#" class="text-gray-300 hover:text-accent-400 transition-colors duration-200" data-en="Contact Us" data-hi="संपर्क करें" data-mr="आमच्याशी संपर्क साधा">Contact Us</a></li>
-                    <li><a href="#" class="text-gray-300 hover:text-accent-400 transition-colors duration-200" data-en="Community" data-hi="समुदाय" data-mr="समुदाय">Community</a></li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="border-t border-gray-700 pt-8">
-            <div class="flex flex-col md:flex-row justify-between items-center">
-                <p class="text-gray-400 text-lg mb-4 md:mb-0" 
-                   data-en="© 2024 Tech Sathi. Made with ❤ for our beloved seniors." 
-                   data-hi="© 2024 टेक साथी। हमारे प्यारे बुजुर्गों के लिए ❤ से बनाया गया।" 
-                   data-mr="© 2024 टेक साथी। आमच्या प्रिय वयोवृद्धांसाठी ❤ ने बनवले.">
-                   © 2024 Tech Sathi. Made with ❤ for our beloved seniors.
-                </p>
-                <div class="flex space-x-6">
-                    <a href="#" class="text-gray-400 hover:text-accent-400 transition-colors duration-200" data-en="Privacy Policy" data-hi="गोपनीयता नीति" data-mr="गोपनीयता धोरण">Privacy Policy</a>
-                    <a href="#" class="text-gray-400 hover:text-accent-400 transition-colors duration-200" data-en="Terms of Service" data-hi="सेवा की शर्तें" data-mr="सेवा अटी">Terms of Service</a>
-                    <a href="#" class="text-gray-400 hover:text-accent-400 transition-colors duration-200" data-en="Cookie Policy" data-hi="कुकी नीति" data-mr="कुकी धोरण">Cookie Policy</a>
-                </div>
-            </div>
+        <div class="text-center">
+            <p class="text-gray-400" 
+               data-en="© 2025 Tech Sathi. Made with ❤ for our beloved seniors." 
+               data-hi="© 2025 टेक साथी। हमारे प्यारे बुजुर्गों के लिए ❤ से बनाया गया।" 
+               data-mr="© 2025 टेक साथी। आमच्या प्रिय वयोवृद्धांसाठी ❤ ने बनवले.">
+               © 2024 Tech Sathi. Made with ❤ for our beloved seniors.
+            </p>
         </div>
     </div>
 </footer>
@@ -1206,6 +1479,71 @@
         once: true,
         offset: 100
     });
+
+    // === SPEECH SYNTHESIS FOR VOICE BUTTONS ===
+    let synth = window.speechSynthesis;
+    let voices = [];
+
+    function loadVoices() {
+        voices = synth.getVoices();
+    }
+
+    loadVoices();
+    if (synth.onvoiceschanged !== undefined) {
+        synth.onvoiceschanged = loadVoices;
+    }
+
+    function speakCard(cardIndex, button) {
+        if (synth.speaking) {
+            synth.cancel();
+            const icon = button.querySelector('i');
+            icon.classList.remove('fa-pause');
+            icon.classList.add('fa-volume-up');
+            button.classList.remove('speaking');
+            return;
+        }
+
+        const cards = document.querySelectorAll('.category-card');
+        const card = cards[cardIndex];
+        
+        if (card) {
+            const titleElement = card.querySelector('h3');
+            const descElement = card.querySelector('p.extra-large-text');
+            const title = titleElement ? titleElement.textContent.trim() : '';
+            const description = descElement ? descElement.textContent.trim() : '';
+            const text = `${title}. ${description}`;
+            
+            if (!text.trim()) {
+                alert('No text to speak');
+                return;
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.8;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            const icon = button.querySelector('i');
+            icon.classList.remove('fa-volume-up');
+            icon.classList.add('fa-pause');
+            button.classList.add('speaking');
+            
+            utterance.onend = () => {
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-volume-up');
+                button.classList.remove('speaking');
+            };
+            
+            utterance.onerror = (e) => {
+                console.error('Speech error:', e);
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-volume-up');
+                button.classList.remove('speaking');
+            };
+            
+            synth.speak(utterance);
+        }
+    }
 
     // Robust back navigation for header back button
     function goBack() {

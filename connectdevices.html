@@ -1,9 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Stay Safe Online - Tech Sathi</title>
+  <link rel="icon" type="image/png" href="images/tech_sathi_logo (2).png">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -108,6 +109,30 @@
     .senior-mode h3 { font-size: 1.75rem !important; }
     .senior-mode button { font-size: 1.5rem !important; padding: 1rem 2rem !important; }
     .senior-mode p { font-size: 1.5rem !important; }
+
+    .voice-btn {
+      background-color: #FAFA33;
+      color: #000;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      transition: all 0.3s ease;
+      font-size: 0.875rem;
+    }
+
+    .voice-btn:hover {
+      background-color: #F0F020;
+      transform: scale(1.05);
+    }
+
+    .voice-btn.speaking {
+      background-color: #ef4444;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
   </style>
 </head>
 <body class="warm-bg min-h-screen">
@@ -124,7 +149,8 @@
   <div class="container mx-auto px-6 py-6">
     <div class="flex items-center justify-between mb-4">
       <div class="flex items-center space-x-3">
-        <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
+        <img src="images/tech_sathi_logo (2).png" alt="Tech Sathi Logo" class="w-14 h-14 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="w-14 h-14 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg shrink-0" style="display:none;">
           <i class="fas fa-heart text-xl text-white"></i>
         </div>
         <div>
@@ -135,9 +161,9 @@
     </div>
     
     <div class="flex items-center space-x-4">
-      <button onclick="window.history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
-        <i class="fas fa-arrow-left text-xl"></i>
-      </button>
+      <button onclick="goBack()" class="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 shadow-lg hover:shadow-xl" style="background-color: #1e40af; color: white;">
+            <i class="fas fa-arrow-left text-lg"></i>
+          </button>
       <div>
         <h2 class="text-3xl font-bold" style="color: #1e3a8a;" data-en="Connect Devices" data-hi="उपकरण जोड़ना" data-mr="उपकरणे जोडणे">Connect Devices</h2>
         <p class="extra-large-text" style="color: #1D3557;" data-en="Connect your phone easily to TVs, speakers, and other gadgets." data-hi="अपने फोन को टीवी, स्पीकर और अन्य गैजेट्स से आसानी से कनेक्ट करें।" data-mr="आपला फोन टीव्ही, स्पीकर आणि इतर गॅजेट्सशी सहज कनेक्ट करा.">Connect your phone easily to TVs, speakers, and other gadgets.</p>
@@ -167,9 +193,13 @@
         <h2 class="text-3xl font-bold mb-4" style="color: #1e3a8a;" data-en="Connect Devices - Start Here" data-hi="उपकरण जोड़ना - यहाँ से शुरू करें" data-mr="उपकरणे जोडणे - इथून सुरुवात करा">
           Connect Devices - Start Here
         </h2>
-        <p class="text-gray-600 extra-large-text max-w-3xl mx-auto" data-en="Connect your phone to TVs, speakers, or other gadgets easily." data-hi="अपने फोन को टीवी, स्पीकर या अन्य गैजेट्स से आसानी से कनेक्ट करें।" data-mr="आपला फोन टीव्ही, स्पीकर किंवा इतर गॅजेट्सशी सहज कनेक्ट करा.">
+        <p class="text-gray-600 extra-large-text max-w-3xl mx-auto mb-6" data-en="Connect your phone to TVs, speakers, or other gadgets easily." data-hi="अपने फोन को टीवी, स्पीकर या अन्य गैजेट्स से आसानी से कनेक्ट करें।" data-mr="आपला फोन टीव्ही, स्पीकर किंवा इतर गॅजेट्सशी सहज कनेक्ट करा.">
           Connect your phone to TVs, speakers, or other gadgets easily.
         </p>
+        <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center" onclick="speakIntro(this)">
+          <i class="fas fa-volume-up text-sm mr-2"></i>
+          <span data-en="Listen" data-hi="सुनें" data-mr="ऐका">Listen</span>
+        </button>
       </div>
     </div>
   </section>
@@ -183,41 +213,71 @@
     </h2>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-      <a href="Wifi.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card">
-        <div class="text-center mb-6">
+      <a href="Wifi.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card category-card flex flex-col h-full">
+        <div class="text-center mb-6 flex-grow">
           <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
             <i class="fas fa-wifi text-3xl text-white"></i>
           </div>
           <h3 class="text-xl font-bold mb-2" style="color: #1e3a8a;" data-en="How to Connect Wi-Fi" data-hi="वाई-फाई कैसे कनेक्ट करें" data-mr="वाय-फाय कसे कनेक्ट करावे">How to Connect Wi-Fi</h3>
-          <p class="text-gray-600 mb-4" data-en="Turn on Wi-Fi and join a network." data-hi="Wi-Fi चालू करें और नेटवर्क से जुड़ें" data-mr="Wi-Fi ऑन करा आणि नेटवर्कशी जोडा.">Turn on Wi-Fi and join a network.</p>
+          <p class="text-gray-600 mb-6" data-en="Turn on Wi-Fi and join a network." data-hi="Wi-Fi चालू करें और नेटवर्क से जुड़ें" data-mr="Wi-Fi ऑन करा आणि नेटवर्कशी जोडा.">Turn on Wi-Fi and join a network.</p>
+        </div>
+        <div class="mt-auto pt-4 space-y-2">
+          <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full" onclick="event.stopPropagation(); event.preventDefault(); speakCard(0, this); return false;">
+            <i class="fas fa-volume-up text-sm mr-2"></i>
+            <span data-en="Listen" data-hi="सुनें" data-mr="ऐका">Listen</span>
+          </button>
+          <div class="bg-gray-100 text-gray-700 rounded-full shadow-lg inline-flex items-center justify-center w-full py-3 cursor-pointer hover:bg-gray-200 transition-all" onclick="window.location.href='Wifi.html'">
+            <i class="fas fa-mouse-pointer text-sm mr-2"></i>
+            <span data-en="Click to Learn" data-hi="सीखने के लिए क्लिक करें" data-mr="शिकण्यासाठी क्लिक करा">Click to Learn</span>
+          </div>
         </div>
       </a>
 
-      <a href="bluetooth.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card">
-        <div class="text-center mb-6">
+      <a href="bluetooth.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card category-card flex flex-col h-full">
+        <div class="text-center mb-6 flex-grow">
           <div class="w-16 h-16 bg-gradient-to-br from-indigo-400 to-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4">
             <i class="fab fa-bluetooth text-3xl text-white"></i>
           </div>
           <h3 class="text-xl font-bold mb-2" style="color: #1e3a8a;" data-en="How to Connect Bluetooth Devices (Headphones, Speakers, etc.)" data-hi="ब्लूटूथ डिवाइस से कनेक्ट करना" data-mr="ब्लूटूथ डिवाइस कनेक्ट करणे">
             How to Connect Bluetooth Devices (Headphones, Speakers, etc.)
           </h3>
-          <p class="text-gray-600 mb-4" data-en="Turn on Bluetooth and pair your device." data-hi="Bluetooth चालू करें और डिवाइस पेयर करें।" data-mr="ब्लूटूथ डिवाइस कनेक्ट करणे">
+          <p class="text-gray-600 mb-6" data-en="Turn on Bluetooth and pair your device." data-hi="Bluetooth चालू करें और डिवाइस पेयर करें।" data-mr="ब्लूटूथ डिवाइस कनेक्ट करणे">
             Turn on Bluetooth and pair your device.
           </p>
         </div>
+        <div class="mt-auto pt-4 space-y-2">
+          <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full" onclick="event.stopPropagation(); event.preventDefault(); speakCard(1, this); return false;">
+            <i class="fas fa-volume-up text-sm mr-2"></i>
+            <span data-en="Listen" data-hi="सुनें" data-mr="ऐका">Listen</span>
+          </button>
+          <div class="bg-gray-100 text-gray-700 rounded-full shadow-lg inline-flex items-center justify-center w-full py-3 cursor-pointer hover:bg-gray-200 transition-all" onclick="window.location.href='bluetooth.html'">
+            <i class="fas fa-mouse-pointer text-sm mr-2"></i>
+            <span data-en="Click to Learn" data-hi="सीखने के लिए क्लिक करें" data-mr="शिकण्यासाठी क्लिक करा">Click to Learn</span>
+          </div>
+        </div>
       </a>
 
-      <a href="tv.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card">
-        <div class="text-center mb-6">
+      <a href="tv.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card category-card flex flex-col h-full">
+        <div class="text-center mb-6 flex-grow">
           <div class="w-16 h-16 bg-gradient-to-br from-red-400 to-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
             <i class="fas fa-mobile-screen-button text-3xl text-white"></i>
           </div>
           <h3 class="text-xl font-bold mb-2" style="color: #1e3a8a;" data-en="How to Operate TV/AC using Mobiles" data-hi="मोबाइल का उपयोग करके टीवी/एसी चलाना" data-mr="मोबाईल वापरून टीव्ही/एसी कसे चालवायचे">
             How to Operate TV/AC using Mobiles
           </h3>
-          <p class="text-gray-600 mb-4" data-en="Learn to control your TV or AC with your phone." data-hi="अपने फोन से टीवी या एसी को नियंत्रित करना सीखें।" data-mr="आपला फोन वापरून टीव्ही किंवा एसी नियंत्रित करायला शिका.">
+          <p class="text-gray-600 mb-6" data-en="Learn to control your TV or AC with your phone." data-hi="अपने फोन से टीवी या एसी को नियंत्रित करना सीखें।" data-mr="आपला फोन वापरून टीव्ही किंवा एसी नियंत्रित करायला शिका.">
             Learn to control your TV or AC with your phone.
           </p>
+        </div>
+        <div class="mt-auto pt-4 space-y-2">
+          <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full" onclick="event.stopPropagation(); event.preventDefault(); speakCard(2, this); return false;">
+            <i class="fas fa-volume-up text-sm mr-2"></i>
+            <span data-en="Listen" data-hi="सुनें" data-mr="ऐका">Listen</span>
+          </button>
+          <div class="bg-gray-100 text-gray-700 rounded-full shadow-lg inline-flex items-center justify-center w-full py-3 cursor-pointer hover:bg-gray-200 transition-all" onclick="window.location.href='tv.html'">
+            <i class="fas fa-mouse-pointer text-sm mr-2"></i>
+            <span data-en="Click to Learn" data-hi="सीखने के लिए क्लिक करें" data-mr="शिकण्यासाठी क्लिक करा">Click to Learn</span>
+          </div>
         </div>
       </a>
     </div>
@@ -250,7 +310,121 @@
   document.addEventListener('DOMContentLoaded', applyLanguage);
   window.addEventListener('load', applyLanguage);
   applyLanguage();
-</script>
+
+  // Speech synthesis for category cards
+  let synth = window.speechSynthesis;
+  let voices = [];
+
+  function loadVoices() {
+    voices = synth.getVoices();
+  }
+
+  loadVoices();
+  if (synth.onvoiceschanged !== undefined) {
+    synth.onvoiceschanged = loadVoices;
+  }
+
+  function speakCard(cardIndex, button) {
+    if (synth.speaking) {
+      synth.cancel();
+      const icon = button.querySelector('i');
+      icon.classList.remove('fa-pause');
+      icon.classList.add('fa-volume-up');
+      return;
+    }
+
+    const cards = document.querySelectorAll('.category-card');
+    const card = cards[cardIndex];
+    
+    if (card) {
+      const titleElement = card.querySelector('h3');
+      const descElement = card.querySelector('p.text-gray-600');
+      const title = titleElement ? titleElement.textContent.trim() : '';
+      const description = descElement ? descElement.textContent.trim() : '';
+      const text = `${title}. ${description}`;
+      
+      if (!text.trim()) {
+        alert('No text to speak');
+        return;
+      }
+      
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.8;
+      utterance.pitch = 1;
+      utterance.volume = 1;
+      
+      const icon = button.querySelector('i');
+      icon.classList.remove('fa-volume-up');
+      icon.classList.add('fa-pause');
+      
+      utterance.onend = () => {
+        icon.classList.remove('fa-pause');
+        icon.classList.add('fa-volume-up');
+      };
+      
+      utterance.onerror = (e) => {
+        console.error('Speech error:', e);
+        icon.classList.remove('fa-pause');
+        icon.classList.add('fa-volume-up');
+      };
+      
+      synth.speak(utterance);
+    }
+  }
+
+  function speakIntro(button) {
+    if (synth.speaking) {
+      synth.cancel();
+      const icon = button.querySelector('i');
+      icon.classList.remove('fa-pause');
+      icon.classList.add('fa-volume-up');
+      return;
+    }
+
+    const titleElement = document.querySelector('h2[data-en="Connect Devices - Start Here"]');
+    const descElement = document.querySelector('p.text-gray-600.extra-large-text');
+    const title = titleElement ? titleElement.textContent.trim() : '';
+    const description = descElement ? descElement.textContent.trim() : '';
+    const text = `${title}. ${description}`;
+    
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 0.8;
+    utterance.pitch = 1;
+    utterance.volume = 1;
+    
+    const icon = button.querySelector('i');
+    icon.classList.remove('fa-volume-up');
+    icon.classList.add('fa-pause');
+    
+    utterance.onend = () => {
+      icon.classList.remove('fa-pause');
+      icon.classList.add('fa-volume-up');
+    };
+    
+    utterance.onerror = (e) => {
+      console.error('Speech error:', e);
+      icon.classList.remove('fa-pause');
+      icon.classList.add('fa-volume-up');
+    };
+    
+    synth.speak(utterance);
+  }
+
+        // Robust back navigation
+        function goBack() {
+            try {
+                const url = new URL(document.referrer);
+                const sameOrigin = url.origin === window.location.origin;
+                if (document.referrer && sameOrigin) {
+                    window.history.back();
+                    return;
+                }
+            } catch (e) {
+                // ignore URL parsing errors
+            }
+            window.location.href = 'index.html';
+        }
+    </script>
 
 </body>
 </html>

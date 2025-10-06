@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connect to Bluetooth Device - Tech Sathi</title>
+    <link rel="icon" type="image/png" href="images/tech_sathi_logo (2).png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -225,7 +226,8 @@
       <div class="container mx-auto px-6 py-6">
         <div class="flex items-center justify-between mb-4">
           <div class="flex items-center space-x-3">
-            <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
+            <img src="images/tech_sathi_logo (2).png" alt="Tech Sathi Logo" class="w-14 h-14 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="w-14 h-14 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg shrink-0" style="display:none;">
               <i class="fas fa-heart text-xl text-white"></i>
             </div>
             <div>
@@ -236,8 +238,8 @@
         </div>
         
         <div class="flex items-center space-x-4">
-          <button onclick="window.history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
-            <i class="fas fa-arrow-left text-xl"></i>
+          <button onclick="goBack()" class="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 shadow-lg hover:shadow-xl" style="background-color: #1e40af; color: white;">
+            <i class="fas fa-arrow-left text-lg"></i>
           </button>
           <div>
             <h2 class="text-3xl font-bold" style="color: #1e3a8a;" 
@@ -447,12 +449,6 @@
     </footer>
 
     <script>
-        // State management (no localStorage)
-        let appState = {
-            language: 'en',
-            seniorMode: false
-        };
-
         // ========== GALAXY ORB CURSOR ==========
         const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
         const followingOrb = document.getElementById('following-orb');
@@ -529,17 +525,18 @@
 
         // ========== LANGUAGE MANAGEMENT ==========
         function applyLanguage() {
-            const lang = appState.language;
+            const savedLanguage = localStorage.getItem('techSathiLanguage') || 'en';
             document.querySelectorAll('[data-en]').forEach(el => {
-                const text = el.getAttribute(`data-${lang}`);
+                const text = el.getAttribute(`data-${savedLanguage}`);
                 if (text) {
                     el.textContent = text;
                 }
             });
         }
 
-        applyLanguage();
         document.addEventListener('DOMContentLoaded', applyLanguage);
+        window.addEventListener('load', applyLanguage);
+        applyLanguage();
 
         // ========== SENIOR MODE TOGGLE ==========
         const seniorModeToggle = document.getElementById('toggle-senior-mode');
@@ -550,12 +547,10 @@
                 body.classList.remove('senior-mode');
                 seniorModeToggle.style.backgroundColor = '#0aff99';
                 seniorModeToggle.title = 'Toggle Senior Mode';
-                appState.seniorMode = false;
             } else {
                 body.classList.add('senior-mode');
                 seniorModeToggle.style.backgroundColor = '#facc15';
                 seniorModeToggle.title = 'Senior Mode ON';
-                appState.seniorMode = true;
             }
         });
 
@@ -623,7 +618,7 @@
         }
 
         function speakStep(stepNumber) {
-            const preferredLang = appState.language;
+            const preferredLang = localStorage.getItem('techSathiLanguage') || 'en';
             const stepCards = document.querySelectorAll('.step-card');
             const stepCard = stepCards[stepNumber];
             if (stepCard) {
@@ -659,6 +654,21 @@
                     button.classList.remove('speaking');
                 }, 8000);
             }
+        }
+    
+        // Robust back navigation
+        function goBack() {
+            try {
+                const url = new URL(document.referrer);
+                const sameOrigin = url.origin === window.location.origin;
+                if (document.referrer && sameOrigin) {
+                    window.history.back();
+                    return;
+                }
+            } catch (e) {
+                // ignore URL parsing errors
+            }
+            window.location.href = 'index.html';
         }
     </script>
 </body>

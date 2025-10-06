@@ -138,6 +138,25 @@
       font-weight: 600;
       padding: 0.75rem;
     }
+
+    .voice-btn {
+      background-color: #FAFA33;
+      color: #000;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      transition: all 0.3s ease;
+      font-size: 0.875rem;
+    }
+
+    .voice-btn:hover {
+      background-color: #F0F020;
+      transform: scale(1.05);
+    }
+
+    .extra-large-text {
+      font-size: 1.125rem;
+      line-height: 1.75;
+    }
   </style>
 </head>
 <body class="warm-bg min-h-screen">
@@ -158,7 +177,8 @@
   <div class="container mx-auto px-6">
     <div class="flex items-center justify-between mb-4">
       <div class="flex items-center space-x-3">
-        <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
+        <img src="images/tech_sathi_logo (2).png" alt="Tech Sathi Logo" class="w-14 h-14 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="w-14 h-14 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg shrink-0" style="display:none;">
           <i class="fas fa-heart text-xl text-white"></i>
         </div>
         <div>
@@ -169,8 +189,8 @@
     </div>
 
     <div class="flex items-center space-x-4">
-      <button onclick="goBack()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
-        <i class="fas fa-arrow-left text-xl"></i>
+      <button onclick="goBack()" class="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 shadow-lg hover:shadow-xl" style="background-color: #1e40af; color: white;">
+        <i class="fas fa-arrow-left text-lg"></i>
       </button>
       <div>
         <h2 class="text-3xl font-bold" style="color: #1e3a8a;" data-en="Secure Your Account" data-hi="अपना खाता सुरक्षित करें" data-mr="तुमचे खाते सुरक्षित करा">Secure Your Account</h2>
@@ -182,42 +202,107 @@
 
 <!-- Main Content -->
 <main class="container mx-auto px-4 py-12">
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  <section class="mb-12">
+    <div class="warm-card p-8 rounded-2xl shadow-lg mb-8" data-aos="fade-up">
+      <div class="text-center mb-8">
+        <div class="w-20 h-20 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-shield-halved text-3xl text-white"></i>
+        </div>
+        <h2 class="text-3xl font-bold mb-4" style="color: #1e3a8a;" 
+            data-en="Account Security - Start Here"
+            data-hi="खाता सुरक्षा - यहाँ से शुरू करें"
+            data-mr="खाते सुरक्षा - इथून सुरुवात करा">
+          Account Security - Start Here
+        </h2>
+        <p class="text-gray-700 extra-large-text max-w-3xl mx-auto mb-6"
+           data-en="Protecting your accounts is essential in today's digital world. Learn simple steps to keep your personal information safe and secure online."
+           data-hi="आज की डिजिटल दुनिया में अपने खातों की सुरक्षा करना आवश्यक है। अपनी व्यक्तिगत जानकारी को ऑनलाइन सुरक्षित रखने के लिए सरल चरण सीखें।"
+           data-mr="आजच्या डिजिटल जगात तुमची खाती सुरक्षित ठेवणे आवश्यक आहे. तुमची वैयक्तिक माहिती ऑनलाइन सुरक्षित ठेवण्यासाठी सोपे पायरी शिका.">
+          Protecting your accounts is essential in today's digital world. Learn simple steps to keep your personal information safe and secure online.
+        </p>
+        <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center" onclick="speakIntro(this)">
+          <i class="fas fa-volume-up text-sm mr-2"></i>
+          <span data-en="Listen" data-hi="सुनें" data-mr="ऐका">Listen</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-16">
+    <h2 class="text-2xl font-bold mb-8 text-center" style="color: #6495ed;"
+        data-en="Essential Security Skills"
+        data-hi="आवश्यक सुरक्षा कौशल"
+        data-mr="आवश्यक सुरक्षा कौशल्ये">
+      Essential Security Skills
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
     
     <!-- Tutorial Card 1 -->
-    <a href="forgottenpassword.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer">
-      <div class="text-center mb-6">
+    <a href="forgottenpassword.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card category-card flex flex-col h-full">
+      <div class="text-center mb-6 flex-grow">
         <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
           <i class="fas fa-lock text-2xl text-white"></i>
         </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2" data-en="Strong Passwords" data-hi="मजबूत पासवर्ड" data-mr="मजबूत पासवर्ड">Strong Passwords</h3>
+        <p class="text-gray-600 mb-6" data-en="Create secure passwords to protect your accounts" data-hi="अपने खातों की सुरक्षा के लिए सुरक्षित पासवर्ड बनाएं" data-mr="तुमची खाती सुरक्षित ठेवण्यासाठी सुरक्षित पासवर्ड तयार करा">Create secure passwords to protect your accounts</p>
       </div>
-      <h3 class="text-xl font-bold text-gray-800 mb-2 text-center" data-en="Strong Passwords" data-hi="मजबूत पासवर्ड" data-mr="मजबूत पासवर्ड">Strong Passwords</h3>
-      <p class="text-gray-600 text-center" data-en="Create secure passwords to protect your accounts" data-hi="अपने खातों की सुरक्षा के लिए सुरक्षित पासवर्ड बनाएं" data-mr="तुमची खाती सुरक्षित ठेवण्यासाठी सुरक्षित पासवर्ड तयार करा">Create secure passwords to protect your accounts</p>
+      <div class="mt-auto pt-4 space-y-2">
+        <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full" onclick="event.stopPropagation(); event.preventDefault(); speakCard(0, this); return false;">
+          <i class="fas fa-volume-up text-sm mr-2"></i>
+          <span data-en="Listen" data-hi="सुनें" data-mr="ऐका">Listen</span>
+        </button>
+        <div class="bg-gray-100 text-gray-700 rounded-full shadow-lg inline-flex items-center justify-center w-full py-3 cursor-pointer hover:bg-gray-200 transition-all" onclick="window.location.href='forgottenpassword.html'">
+          <i class="fas fa-mouse-pointer text-sm mr-2"></i>
+          <span data-en="Click to Learn" data-hi="सीखने के लिए क्लिक करें" data-mr="शिकण्यासाठी क्लिक करा">Click to Learn</span>
+        </div>
+      </div>
     </a>
 
     <!-- Tutorial Card 2 -->
-    <a href="google account.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer">
-      <div class="text-center mb-6">
+    <a href="google account.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card category-card flex flex-col h-full">
+      <div class="text-center mb-6 flex-grow">
         <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
           <i class="fab fa-google text-2xl text-white"></i>
         </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2" data-en="Google Account Security" data-hi="गूगल खाता सुरक्षा" data-mr="गूगल खाते सुरक्षा">Google Account Security</h3>
+        <p class="text-gray-600 mb-6" data-en="Secure your Google account with 2-step verification" data-hi="2-चरण सत्यापन के साथ अपने गूगल खाते को सुरक्षित करें" data-mr="2-चरण सत्यापनासह तुमचे गूगल खाते सुरक्षित करा">Secure your Google account with 2-step verification</p>
       </div>
-      <h3 class="text-xl font-bold text-gray-800 mb-2 text-center" data-en="Google Account Security" data-hi="गूगल खाता सुरक्षा" data-mr="गूगल खाते सुरक्षा">Google Account Security</h3>
-      <p class="text-gray-600 text-center" data-en="Secure your Google account with 2-step verification" data-hi="2-चरण सत्यापन के साथ अपने गूगल खाते को सुरक्षित करें" data-mr="2-चरण सत्यापनासह तुमचे गूगल खाते सुरक्षित करा">Secure your Google account with 2-step verification</p>
+      <div class="mt-auto pt-4 space-y-2">
+        <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full" onclick="event.stopPropagation(); event.preventDefault(); speakCard(1, this); return false;">
+          <i class="fas fa-volume-up text-sm mr-2"></i>
+          <span data-en="Listen" data-hi="सुनें" data-mr="ऐका">Listen</span>
+        </button>
+        <div class="bg-gray-100 text-gray-700 rounded-full shadow-lg inline-flex items-center justify-center w-full py-3 cursor-pointer hover:bg-gray-200 transition-all" onclick="window.location.href='google account.html'">
+          <i class="fas fa-mouse-pointer text-sm mr-2"></i>
+          <span data-en="Click to Learn" data-hi="सीखने के लिए क्लिक करें" data-mr="शिकण्यासाठी क्लिक करा">Click to Learn</span>
+        </div>
+      </div>
     </a>
 
     <!-- Tutorial Card 3 -->
-    <a href="pin pattern password.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer">
-      <div class="text-center mb-6">
+    <a href="pin pattern password.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card category-card flex flex-col h-full">
+      <div class="text-center mb-6 flex-grow">
         <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
           <i class="fas fa-mobile-alt text-2xl text-white"></i>
         </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2" data-en="Screen Lock" data-hi="स्क्रीन लॉक" data-mr="स्क्रीन लॉक">Screen Lock</h3>
+        <p class="text-gray-600 mb-6" data-en="Set up PIN, pattern, or fingerprint lock" data-hi="PIN, पैटर्न, या फिंगरप्रिंट लॉक सेट करें" data-mr="PIN, पॅटर्न, किंवा फिंगरप्रिंट लॉक सेट करा">Set up PIN, pattern, or fingerprint lock</p>
       </div>
-      <h3 class="text-xl font-bold text-gray-800 mb-2 text-center" data-en="Screen Lock" data-hi="स्क्रीन लॉक" data-mr="स्क्रीन लॉक">Screen Lock</h3>
-      <p class="text-gray-600 text-center" data-en="Set up PIN, pattern, or fingerprint lock" data-hi="PIN, पैटर्न, या फिंगरप्रिंट लॉक सेट करें" data-mr="PIN, पॅटर्न, किंवा फिंगरप्रिंट लॉक सेट करा">Set up PIN, pattern, or fingerprint lock</p>
+      <div class="mt-auto pt-4 space-y-2">
+        <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full" onclick="event.stopPropagation(); event.preventDefault(); speakCard(2, this); return false;">
+          <i class="fas fa-volume-up text-sm mr-2"></i>
+          <span data-en="Listen" data-hi="सुनें" data-mr="ऐका">Listen</span>
+        </button>
+        <div class="bg-gray-100 text-gray-700 rounded-full shadow-lg inline-flex items-center justify-center w-full py-3 cursor-pointer hover:bg-gray-200 transition-all" onclick="window.location.href='pin pattern password.html'">
+          <i class="fas fa-mouse-pointer text-sm mr-2"></i>
+          <span data-en="Click to Learn" data-hi="सीखने के लिए क्लिक करें" data-mr="शिकण्यासाठी क्लिक करा">Click to Learn</span>
+        </div>
+      </div>
     </a>
 
   </div>
+  </section>
 </main>
 
 <!-- Spacer to push footer lower -->
@@ -361,6 +446,91 @@
       history.back();
     } else {
       window.location.href = 'index.html';
+    }
+  }
+
+  // Speech synthesis for intro
+  let synth = window.speechSynthesis;
+
+  function speakIntro(button) {
+    if (synth.speaking) {
+      synth.cancel();
+      const icon = button.querySelector('i');
+      icon.classList.remove('fa-pause');
+      icon.classList.add('fa-volume-up');
+      return;
+    }
+
+    const titleElement = document.querySelector('h2[data-en="Account Security - Start Here"]');
+    const descElement = document.querySelector('p.text-gray-700.extra-large-text');
+    const title = titleElement ? titleElement.textContent.trim() : '';
+    const description = descElement ? descElement.textContent.trim() : '';
+    const text = `${title}. ${description}`;
+    
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 0.8;
+    utterance.pitch = 1;
+    utterance.volume = 1;
+    
+    const icon = button.querySelector('i');
+    icon.classList.remove('fa-volume-up');
+    icon.classList.add('fa-pause');
+    
+    utterance.onend = () => {
+      icon.classList.remove('fa-pause');
+      icon.classList.add('fa-volume-up');
+    };
+    
+    utterance.onerror = (e) => {
+      console.error('Speech error:', e);
+      icon.classList.remove('fa-pause');
+      icon.classList.add('fa-volume-up');
+    };
+    
+    synth.speak(utterance);
+  }
+
+  // Speech synthesis for category cards
+  function speakCard(cardIndex, button) {
+    if (synth.speaking) {
+      synth.cancel();
+      const icon = button.querySelector('i');
+      icon.classList.remove('fa-pause');
+      icon.classList.add('fa-volume-up');
+      return;
+    }
+
+    const cards = document.querySelectorAll('.category-card');
+    const card = cards[cardIndex];
+    
+    if (card) {
+      const titleElement = card.querySelector('h3');
+      const descElement = card.querySelector('p.text-gray-600');
+      const title = titleElement ? titleElement.textContent.trim() : '';
+      const description = descElement ? descElement.textContent.trim() : '';
+      const text = `${title}. ${description}`;
+      
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.8;
+      utterance.pitch = 1;
+      utterance.volume = 1;
+      
+      const icon = button.querySelector('i');
+      icon.classList.remove('fa-volume-up');
+      icon.classList.add('fa-pause');
+      
+      utterance.onend = () => {
+        icon.classList.remove('fa-pause');
+        icon.classList.add('fa-volume-up');
+      };
+      
+      utterance.onerror = (e) => {
+        console.error('Speech error:', e);
+        icon.classList.remove('fa-pause');
+        icon.classList.add('fa-volume-up');
+      };
+      
+      synth.speak(utterance);
     }
   }
 </script>

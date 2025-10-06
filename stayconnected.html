@@ -151,6 +151,30 @@
             40% { transform: translateY(-10px); }
             60% { transform: translateY(-5px); }
         }
+
+        .voice-btn {
+            background-color: #FAFA33;
+            color: #000;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+        }
+
+        .voice-btn:hover {
+            background-color: #F0F020;
+            transform: scale(1.05);
+        }
+
+        .voice-btn.speaking {
+            background-color: #ef4444;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
     </style>
 </head>
 <body class="warm-bg min-h-screen">
@@ -170,7 +194,8 @@
     <div class="container mx-auto px-6">
         <div class="flex items-center justify-between mb-4">
             <div class="flex items-center space-x-3">
-                <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
+                <img src="images/tech_sathi_logo (2).png" alt="Tech Sathi Logo" class="w-14 h-14 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="w-14 h-14 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg shrink-0" style="display:none;">
                     <i class="fas fa-heart text-xl text-white"></i>
                 </div>
                 <div>
@@ -192,55 +217,168 @@
     </div>
 </header>
 
-<!-- Main Content -->
 <main class="container mx-auto px-6 py-12">
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        
-        <!-- Tutorial Card 1 -->
-        <a href="location_whatsapp.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer">
-            <div class="text-center mb-6">
-                <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <i class="fas fa-map-marker-alt text-2xl text-white"></i>
-                </div>
-            </div>
-            <h3 class="text-xl font-bold text-gray-800 mb-2 text-center" data-en="How to Share Location on WhatsApp" data-hi="WhatsApp पर लोकेशन कैसे शेयर करें" data-mr="WhatsApp वर लोकेशन कसे शेयर करा">How to Share Location on WhatsApp</h3>
-            <p class="text-gray-600 text-center" data-en="Learn how to send your location to friends and family on WhatsApp" data-hi="WhatsApp पर दोस्तों और परिवार को अपना लोकेशन भेजना सीखें" data-mr="WhatsApp वर मित्र आणि कुटुंबाला तुमचे लोकेशन कसे पाठवावे ते शिका">Learn how to send your location to friends and family on WhatsApp</p>
-        </a>
-
-        <!-- Tutorial Card 2 -->
-        <a href="whatsapp_group.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer">
-            <div class="text-center mb-6">
-                <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <i class="fas fa-users text-2xl text-white"></i>
-                </div>
-            </div>
-            <h3 class="text-xl font-bold text-gray-800 mb-2 text-center" data-en="How to Create a WhatsApp Group" data-hi="WhatsApp ग्रुप कैसे बनाएं" data-mr="WhatsApp ग्रुप कसा बनवावा">How to Create a WhatsApp Group</h3>
-            <p class="text-gray-600 text-center" data-en="Step-by-step guide to make your own WhatsApp group and add friends" data-hi="अपना WhatsApp ग्रुप बनाने और दोस्तों को जोड़ने की चरण-दर-चरण गाइड" data-mr="तुमचा स्वतःचा WhatsApp ग्रुप बनवण्यासाठी आणि मित्रांना जोडण्यासाठी पायरीपायरीचे मार्गदर्शन">Step-by-step guide to make your own WhatsApp group and add friends</p>
-        </a>
-
-        <!-- Tutorial Card 3 -->
-        <a href="whatsapp_profile.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer">
-            <div class="text-center mb-6">
-                <div class="w-16 h-16 bg-indigo-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <i class="fas fa-user-circle text-2xl text-white"></i>
-                </div>
-            </div>
-            <h3 class="text-xl font-bold text-gray-800 mb-2 text-center" data-en="Change Profile Picture" data-hi="प्रोफाइल पिक्चर बदलें" data-mr="प्रोफाइल पिक्चर बदला">Change Profile Picture</h3>
-            <p class="text-gray-600 text-center" data-en="Learn how to update your profile photo on WhatsApp and other apps" data-hi="WhatsApp और अन्य ऐप्स पर अपनी प्रोफाइल फोटो अपडेट करना सीखें" data-mr="WhatsApp आणि इतर अॅप्सवर तुमचा प्रोफाइल फोटो कसा अपडेट करावा ते शिका">Learn how to update your profile photo on WhatsApp and other apps</p>
-        </a>
-
-        <!-- Tutorial Card 4 -->
-        <a href="voice_typing.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer">
-            <div class="text-center mb-6">
-                <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <i class="fas fa-microphone text-2xl text-white"></i>
-                </div>
-            </div>
-            <h3 class="text-xl font-bold text-gray-800 mb-2 text-center" data-en="Voice Typing" data-hi="वॉइस टाइपिंग" data-mr="व्हॉइस टाइपिंग">Voice Typing</h3>
-            <p class="text-gray-600 text-center" data-en="Learn how to type with your voice instead of the keyboard" data-hi="कीबोर्ड के बजाय अपनी आवाज से टाइप करना सीखें" data-mr="कीबोर्डाऐवजी तुमच्या आवाजाने कसे टाइप करावे ते शिका">Learn how to type with your voice instead of the keyboard</p>
-        </a>
+  <section class="mb-12">
+    <div class="warm-card p-8 rounded-2xl shadow-lg mb-8" data-aos="fade-up">
+      <div class="text-center mb-8">
+        <div class="w-20 h-20 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-comments text-3xl text-white"></i>
+        </div>
+        <h2 class="text-3xl font-bold mb-4" style="color: #1e3a8a;" 
+            data-en="Stay Connected - Start Here"
+            data-hi="जुड़े रहें - यहाँ से शुरू करें"
+            data-mr="जोडून रहा - इथून सुरुवात करा">
+          Stay Connected - Start Here
+        </h2>
+        <p class="text-gray-700 extra-large-text max-w-3xl mx-auto mb-6"
+           data-en="Don't worry about staying in touch with family and friends. We'll show you simple ways to connect and share with your loved ones!"
+           data-hi="परिवार और दोस्तों के साथ संपर्क में रहने की चिंता न करें। हम आपको अपने प्रियजनों से जुड़ने और साझा करने के सरल तरीके दिखाएंगे!"
+           data-mr="कुटुंब आणि मित्रांशी संपर्कात राहण्याची काळजी करू नका. आम्ही तुम्हाला तुमच्या प्रियजनांशी जोडण्याचे आणि शेअर करण्याचे सोपे मार्ग दाखवू!">
+          Don't worry about staying in touch with family and friends. We'll show you simple ways to connect and share with your loved ones!
+        </p>
+        <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center" onclick="speakIntro(this)">
+          <i class="fas fa-volume-up text-sm mr-2"></i>
+          <span data-en="Listen" data-hi="सुनें" data-mr="ऐका">Listen</span>
+        </button>
+      </div>
     </div>
+  </section>
+
+  <section class="mb-16">
+    <h2 class="text-2xl font-bold mb-8 text-center" style="color: #6495ed;"
+        data-en="Essential Connection Skills"
+        data-hi="आवश्यक कनेक्शन कौशल"
+        data-mr="आवश्यक कनेक्शन कौशल्ये">
+      Essential Connection Skills
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+        
+      <a href="location_whatsapp.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card category-card flex flex-col h-full">
+        <div class="text-center mb-6 flex-grow">
+          <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-map-marker-alt text-3xl text-white"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2" style="color: #1e3a8a;"
+              data-en="How to Share Location on WhatsApp"
+              data-hi="WhatsApp पर लोकेशन कैसे शेयर करें"
+              data-mr="WhatsApp वर लोकेशन कसे शेयर करा">
+            How to Share Location on WhatsApp
+          </h3>
+          <p class="text-gray-600 mb-6"
+              data-en="Learn how to send your location to friends and family on WhatsApp."
+              data-hi="WhatsApp पर दोस्तों और परिवार को अपना लोकेशन भेजना सीखें"
+              data-mr="WhatsApp वर मित्र आणि कुटुंबाला तुमचे लोकेशन कसे पाठवावे ते शिका">
+            Learn how to send your location to friends and family on WhatsApp.
+          </p>
+        </div>
+        <div class="mt-auto pt-4">
+          <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full mb-3" onclick="event.stopPropagation(); event.preventDefault(); speakCard(0, this); return false;">
+            <i class="fas fa-volume-up text-sm mr-2"></i>
+            <span data-en="Listen" data-hi="सुनें" data-mr="ऐका">Listen</span>
+          </button>
+          
+          <div class="bg-gray-100 text-gray-700 rounded-full shadow-lg inline-flex items-center justify-center w-full py-3 cursor-pointer hover:bg-gray-200 transition-all" onclick="window.location.href='location_whatsapp.html'">
+            <i class="fas fa-mouse-pointer text-sm mr-2"></i>
+            <span data-en="Click to Learn" data-hi="सीखने के लिए क्लिक करें" data-mr="शिकण्यासाठी क्लिक करा">Click to Learn</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="whatsapp_group.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card category-card flex flex-col h-full">
+        <div class="text-center mb-6 flex-grow">
+          <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-users text-3xl text-white"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2" style="color: #1e3a8a;"
+              data-en="How to Create a WhatsApp Group"
+              data-hi="WhatsApp ग्रुप कैसे बनाएं"
+              data-mr="WhatsApp ग्रुप कसा बनवावा">
+            How to Create a WhatsApp Group
+          </h3>
+          <p class="text-gray-600 mb-6"
+              data-en="Step-by-step guide to make your own WhatsApp group and add friends."
+              data-hi="अपना WhatsApp ग्रुप बनाने और दोस्तों को जोड़ने की चरण-दर-चरण गाइड"
+              data-mr="तुमचा स्वतःचा WhatsApp ग्रुप बनवण्यासाठी आणि मित्रांना जोडण्यासाठी पायरीपायरीचे मार्गदर्शन">
+            Step-by-step guide to make your own WhatsApp group and add friends.
+          </p>
+        </div>
+        <div class="mt-auto pt-4">
+          <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full mb-3" onclick="event.stopPropagation(); event.preventDefault(); speakCard(1, this); return false;">
+            <i class="fas fa-volume-up text-sm mr-2"></i>
+            <span data-en="Listen" data-hi="सुनें" data-mr="ऐका">Listen</span>
+          </button>
+          
+          <div class="bg-gray-100 text-gray-700 rounded-full shadow-lg inline-flex items-center justify-center w-full py-3 cursor-pointer hover:bg-gray-200 transition-all" onclick="window.location.href='whatsapp_group.html'">
+            <i class="fas fa-mouse-pointer text-sm mr-2"></i>
+            <span data-en="Click to Learn" data-hi="सीखने के लिए क्लिक करें" data-mr="शिकण्यासाठी क्लिक करा">Click to Learn</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="whatsapp_profile.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card category-card flex flex-col h-full">
+        <div class="text-center mb-6 flex-grow">
+          <div class="w-16 h-16 bg-gradient-to-br from-indigo-400 to-indigo-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-user-circle text-3xl text-white"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2" style="color: #1e3a8a;"
+              data-en="Change Profile Picture"
+              data-hi="प्रोफाइल पिक्चर बदलें"
+              data-mr="प्रोफाइल पिक्चर बदला">
+            Change Profile Picture
+          </h3>
+          <p class="text-gray-600 mb-6"
+              data-en="Learn how to update your profile photo on WhatsApp and other apps."
+              data-hi="WhatsApp और अन्य ऐप्स पर अपनी प्रोफाइल फोटो अपडेट करना सीखें"
+              data-mr="WhatsApp आणि इतर अॅप्सवर तुमचा प्रोफाइल फोटो कसा अपडेट करावा ते शिका">
+            Learn how to update your profile photo on WhatsApp and other apps.
+          </p>
+        </div>
+        <div class="mt-auto pt-4">
+          <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full mb-3" onclick="event.stopPropagation(); event.preventDefault(); speakCard(2, this); return false;">
+            <i class="fas fa-volume-up text-sm mr-2"></i>
+            <span data-en="Listen" data-hi="सुनें" data-mr="ऐका">Listen</span>
+          </button>
+          
+          <div class="bg-gray-100 text-gray-700 rounded-full shadow-lg inline-flex items-center justify-center w-full py-3 cursor-pointer hover:bg-gray-200 transition-all" onclick="window.location.href='whatsapp_profile.html'">
+            <i class="fas fa-mouse-pointer text-sm mr-2"></i>
+            <span data-en="Click to Learn" data-hi="सीखने के लिए क्लिक करें" data-mr="शिकण्यासाठी क्लिक करा">Click to Learn</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="voice_typing.html" class="warm-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer tutorial-card category-card flex flex-col h-full">
+        <div class="text-center mb-6 flex-grow">
+          <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-microphone text-3xl text-white"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2" style="color: #1e3a8a;"
+              data-en="Voice Typing"
+              data-hi="वॉइस टाइपिंग"
+              data-mr="व्हॉइस टाइपिंग">
+            Voice Typing
+          </h3>
+          <p class="text-gray-600 mb-6"
+              data-en="Learn how to type with your voice instead of the keyboard."
+              data-hi="कीबोर्ड के बजाय अपनी आवाज से टाइप करना सीखें"
+              data-mr="कीबोर्डाऐवजी तुमच्या आवाजाने कसे टाइप करावे ते शिका">
+            Learn how to type with your voice instead of the keyboard.
+          </p>
+        </div>
+        <div class="mt-auto pt-4">
+          <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full mb-3" onclick="event.stopPropagation(); event.preventDefault(); speakCard(3, this); return false;">
+            <i class="fas fa-volume-up text-sm mr-2"></i>
+            <span data-en="Listen" data-hi="सुनें" data-mr="ऐका">Listen</span>
+          </button>
+          
+          <div class="bg-gray-100 text-gray-700 rounded-full shadow-lg inline-flex items-center justify-center w-full py-3 cursor-pointer hover:bg-gray-200 transition-all" onclick="window.location.href='voice_typing.html'">
+            <i class="fas fa-mouse-pointer text-sm mr-2"></i>
+            <span data-en="Click to Learn" data-hi="सीखने के लिए क्लिक करें" data-mr="शिकण्यासाठी क्लिक करा">Click to Learn</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
 
 </main>
 
@@ -375,6 +513,105 @@
     document.addEventListener('DOMContentLoaded', applyLanguage);
     window.addEventListener('load', applyLanguage);
     applyLanguage();
+    
+    // Speech synthesis for category cards
+    let synth = window.speechSynthesis;
+    let voices = [];
+
+    function loadVoices() {
+        voices = synth.getVoices();
+    }
+
+    loadVoices();
+    if (synth.onvoiceschanged !== undefined) {
+        synth.onvoiceschanged = loadVoices;
+    }
+
+    function speakCard(cardIndex, button) {
+        if (synth.speaking) {
+            synth.cancel();
+            const icon = button.querySelector('i');
+            icon.classList.remove('fa-pause');
+            icon.classList.add('fa-volume-up');
+            return;
+        }
+
+        const cards = document.querySelectorAll('.category-card');
+        const card = cards[cardIndex];
+        
+        if (card) {
+            const titleElement = card.querySelector('h3');
+            const descElement = card.querySelector('p.text-gray-600');
+            const title = titleElement ? titleElement.textContent.trim() : '';
+            const description = descElement ? descElement.textContent.trim() : '';
+            const text = `${title}. ${description}`;
+            
+            if (!text.trim()) {
+                alert('No text to speak');
+                return;
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.8;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            const icon = button.querySelector('i');
+            icon.classList.remove('fa-volume-up');
+            icon.classList.add('fa-pause');
+            
+            utterance.onend = () => {
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-volume-up');
+            };
+            
+            utterance.onerror = (e) => {
+                console.error('Speech error:', e);
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-volume-up');
+            };
+            
+            synth.speak(utterance);
+        }
+    }
+
+    function speakIntro(button) {
+        if (synth.speaking) {
+            synth.cancel();
+            const icon = button.querySelector('i');
+            icon.classList.remove('fa-pause');
+            icon.classList.add('fa-volume-up');
+            return;
+        }
+
+        const titleElement = document.querySelector('h2[data-en="Stay Connected - Start Here"]');
+        const descElement = document.querySelector('p.text-gray-700.extra-large-text');
+        const title = titleElement ? titleElement.textContent.trim() : '';
+        const description = descElement ? descElement.textContent.trim() : '';
+        const text = `${title}. ${description}`;
+        
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 0.8;
+        utterance.pitch = 1;
+        utterance.volume = 1;
+        
+        const icon = button.querySelector('i');
+        icon.classList.remove('fa-volume-up');
+        icon.classList.add('fa-pause');
+        
+        utterance.onend = () => {
+            icon.classList.remove('fa-pause');
+            icon.classList.add('fa-volume-up');
+        };
+        
+        utterance.onerror = (e) => {
+            console.error('Speech error:', e);
+            icon.classList.remove('fa-pause');
+            icon.classList.add('fa-volume-up');
+        };
+        
+        synth.speak(utterance);
+    }
     
     // Robust back navigation
     function goBack() {

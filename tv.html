@@ -8,6 +8,7 @@
            data-mr="टीव्हीशी कनेक्ट व्हा - टेक साथी">
         Connect to TV - Tech Sathi
     </title>
+    <link rel="icon" type="image/png" href="images/tech_sathi_logo (2).png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -73,11 +74,17 @@
         }
         
         .voice-btn {
-            background-color: #3b82f6;
+            background-color: #FAFA33;
+            color: #000;
             padding: 0.5rem 1rem;
             border-radius: 9999px;
             transition: all 0.3s ease;
             font-size: 0.875rem;
+        }
+
+        .voice-btn:hover {
+            background-color: #F0F020;
+            transform: scale(1.05);
         }
 
         .senior-mode {
@@ -212,7 +219,8 @@
         <div class="container mx-auto px-6 py-6">
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center space-x-3">
-                    <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
+                    <img src="images/tech_sathi_logo (2).png" alt="Tech Sathi Logo" class="w-14 h-14 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="w-14 h-14 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg shrink-0" style="display:none;">
                         <i class="fas fa-heart text-xl text-white"></i>
                     </div>
                     <div>
@@ -223,9 +231,9 @@
             </div>
             
             <div class="flex items-center space-x-4">
-                <button onclick="window.history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
-                    <i class="fas fa-arrow-left text-xl"></i>
-                </button>
+                <button onclick="goBack()" class="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 shadow-lg hover:shadow-xl" style="background-color: #1e40af; color: white;">
+            <i class="fas fa-arrow-left text-lg"></i>
+          </button>
                 <div>
                     <h2 class="text-3xl font-bold" style="color: #1e3a8a;" data-en="How to Connect to TV" data-hi="टीवी से कैसे कनेक्ट करें" data-mr="टीव्हीशी कसे कनेक्ट करावे">How to Connect to TV</h2>
                     <p class="extra-large-text" style="color: #1D3557;" data-en="Mirror your phone to the big screen" data-hi="अपने फोन को बड़े स्क्रीन पर मिरर करें" data-mr="तुमचा फोन मोठ्या स्क्रीनवर मिरर करा">Mirror your phone to the big screen</p>
@@ -261,6 +269,10 @@
                        data-mr="तुमचे फोटो, व्हिडिओ आणि अॅप्स मोठ्या स्क्रीनवर पहा! वायरलेस पद्धतीने कनेक्ट करण्यासाठी या सोप्या पायऱ्या फॉलो करा.">
                         Watch your photos, videos, and apps on the big screen! Follow these simple steps to connect wirelessly.
                     </p>
+                    <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center" onclick="speakIntro(this)">
+                        <i class="fas fa-volume-up text-sm mr-2"></i>
+                        <span data-en="Listen" data-hi="सुनें" data-mr="ऐका">Listen</span>
+                    </button>
                 </div>
             </div>
         </section>
@@ -295,7 +307,7 @@
                                data-mr="बहुतेक आधुनिक स्मार्ट टीव्ही स्क्रीन मिररिंग सपोर्ट करतात. तुमच्या टीव्ही सेटिंग्जमध्ये 'स्क्रीन मिररिंग', 'मिराकास्ट', 'कास्ट', किंवा 'एअरप्ले' सारखी वैशिष्ट्ये शोधा.">
                                 Most modern Smart TVs support screen mirroring. Look for features like 'Screen Mirroring', 'Miracast', 'Cast', or 'AirPlay' in your TV settings.
                             </p>
-                            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(1, this)">
+                            <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(1, this)">
                                 <i class="fas fa-volume-up text-sm mr-2"></i>
                                 <span data-en="Listen to Step 1" data-hi="चरण 1 सुनें" data-mr="पायरी 1 ऐका">Listen to Step 1</span>
                             </button>
@@ -326,7 +338,7 @@
                                data-mr="तुमचा फोन आणि टीव्ही समान वायफाय नेटवर्कशी कनेक्ट आहेत याची खात्री करा. स्क्रीन मिररिंग कार्य करण्यासाठी हे आवश्यक आहे.">
                                 Make sure your phone and TV are connected to the same WiFi network. This is essential for screen mirroring to work.
                             </p>
-                            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(2, this)">
+                            <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(2, this)">
                                 <i class="fas fa-volume-up text-sm mr-2"></i>
                                 <span data-en="Listen to Step 2" data-hi="चरण 2 सुनें" data-mr="पायरी 2 ऐका">Listen to Step 2</span>
                             </button>
@@ -357,7 +369,7 @@
                                data-mr="क्विक सेटिंग्ज उघडण्यासाठी तुमच्या फोन स्क्रीनच्या वरच्या भागातून खाली स्वाइप करा. 'कास्ट', 'स्मार्ट व्ह्यू', 'स्क्रीन मिररिंग', किंवा तत्सम पर्याय शोधा आणि त्यावर टॅप करा.">
                                 Swipe down from the top of your phone screen to open Quick Settings. Look for 'Cast', 'Smart View', 'Screen Mirroring', or similar option and tap it.
                             </p>
-                            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(3, this)">
+                            <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(3, this)">
                                 <i class="fas fa-volume-up text-sm mr-2"></i>
                                 <span data-en="Listen to Step 3" data-hi="चरण 3 सुनें" data-mr="पायरी 3 ऐका">Listen to Step 3</span>
                             </button>
@@ -388,7 +400,7 @@
                                data-mr="तुमचा फोन उपलब्ध डिव्हाइसेस शोधेल. यादीतून तुमच्या टीव्हीच्या नावावर टॅप करा. तुमची फोन स्क्रीन आता तुमच्या टीव्हीवर दिसेल!">
                                 Your phone will search for available devices. Tap on your TV name from the list. Your phone screen will now appear on your TV!
                             </p>
-                            <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(4, this)">
+                            <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto" onclick="toggleSpeakStep(4, this)">
                                 <i class="fas fa-volume-up text-sm mr-2"></i>
                                 <span data-en="Listen to Step 4" data-hi="चरण 4 सुनें" data-mr="पायरी 4 ऐका">Listen to Step 4</span>
                             </button>
@@ -478,17 +490,18 @@
         }, { passive: true });
 
         function applyLanguage() {
-            const preferredLang = localStorage.getItem('preferredLang') || 'en';
+            const savedLanguage = localStorage.getItem('techSathiLanguage') || 'en';
             document.querySelectorAll('[data-en]').forEach(el => {
-                const text = el.getAttribute(`data-${preferredLang}`);
+                const text = el.getAttribute(`data-${savedLanguage}`);
                 if (text) {
                     el.textContent = text;
                 }
             });
         }
 
-        applyLanguage();
         document.addEventListener('DOMContentLoaded', applyLanguage);
+        window.addEventListener('load', applyLanguage);
+        applyLanguage();
 
         const seniorModeToggle = document.getElementById('toggle-senior-mode');
         const body = document.body;
@@ -501,7 +514,7 @@
         }
 
         function updateSeniorModeTitle(isOn) {
-            const preferredLang = localStorage.getItem('preferredLang') || 'en';
+            const preferredLang = localStorage.getItem('techSathiLanguage') || 'en';
             const titles = {
                 'en': isOn ? 'Senior Mode ON' : 'Toggle Senior Mode',
                 'hi': isOn ? 'वरिष्ठ मोड चालू' : 'वरिष्ठ मोड टॉगल करें',
@@ -592,7 +605,7 @@
             }
             
             const utterance = new SpeechSynthesisUtterance(text);
-            const preferredLang = localStorage.getItem('preferredLang') || 'en';
+            const preferredLang = localStorage.getItem('techSathiLanguage') || 'en';
             utterance.voice = getVoice(preferredLang);
             utterance.lang = utterance.voice ? utterance.voice.lang : preferredLang;
             
@@ -613,7 +626,7 @@
         };
 
         function speakStep(stepNumber) {
-            const preferredLang = localStorage.getItem('preferredLang') || 'en';
+            const preferredLang = localStorage.getItem('techSathiLanguage') || 'en';
             const stepCard = document.querySelector(`.step-card:nth-of-type(${stepNumber})`);
             if (stepCard) {
                 const textElement = stepCard.querySelector('.step-text p');
@@ -626,6 +639,44 @@
             }
         }
         
+        function speakIntro(button) {
+            if (synth.speaking) {
+                synth.cancel();
+                const icon = button.querySelector('i');
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-volume-up');
+                return;
+            }
+
+            const titleElement = document.querySelector('h2[data-en="Simple Steps to Connect Your Phone to TV"]');
+            const descElement = document.querySelector('p.extra-large-text.max-w-4xl');
+            const title = titleElement ? titleElement.textContent.trim() : '';
+            const description = descElement ? descElement.textContent.trim() : '';
+            const text = `${title}. ${description}`;
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.8;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            const icon = button.querySelector('i');
+            icon.classList.remove('fa-volume-up');
+            icon.classList.add('fa-pause');
+            
+            utterance.onend = () => {
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-volume-up');
+            };
+            
+            utterance.onerror = (e) => {
+                console.error('Speech error:', e);
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-volume-up');
+            };
+            
+            synth.speak(utterance);
+        }
+
         function toggleSpeakStep(stepNumber, button) {
             if (synth.speaking) {
                 synth.cancel();
@@ -643,6 +694,21 @@
                     icon.classList.add('fa-volume-up');
                 }, 8000);
             }
+        }
+    
+        // Robust back navigation
+        function goBack() {
+            try {
+                const url = new URL(document.referrer);
+                const sameOrigin = url.origin === window.location.origin;
+                if (document.referrer && sameOrigin) {
+                    window.history.back();
+                    return;
+                }
+            } catch (e) {
+                // ignore URL parsing errors
+            }
+            window.location.href = 'index.html';
         }
     </script>
 </body>

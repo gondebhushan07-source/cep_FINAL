@@ -3,6 +3,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>How to Set Ringtone - Tech Sathi</title>
+    <link rel="icon" type="image/png" href="images/tech_sathi_logo (2).png">
     <script src="https://cdn.tailwindcss.com">
   // ========== STEP-BY-STEP VOICE FUNCTIONS ==========
   function speakStep(stepNumber) {
@@ -39,7 +40,22 @@
       }, 6000);
     }
   }
-</script>
+
+        // Robust back navigation
+        function goBack() {
+            try {
+                const url = new URL(document.referrer);
+                const sameOrigin = url.origin === window.location.origin;
+                if (document.referrer && sameOrigin) {
+                    window.history.back();
+                    return;
+                }
+            } catch (e) {
+                // ignore URL parsing errors
+            }
+            window.location.href = 'index.html';
+        }
+    </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
     <style>
@@ -104,15 +120,16 @@
       }
       
       .voice-btn {
-        background-color: #3b82f6; /* bg-blue-500 */
+        background-color: #FAFA33;
+        color: #000;
         padding: 0.5rem 1rem;
-        border-radius: 9999px; /* rounded-full */
+        border-radius: 9999px;
         transition: all 0.3s ease;
         font-size: 0.875rem;
       }
 
       .voice-btn:hover {
-        background-color: #2563eb;
+        background-color: #F0F020;
         transform: scale(1.05);
       }
 
@@ -239,6 +256,24 @@
         z-index: 1000;
         transition: width 0.3s ease;
       }
+      
+      .tip-number {
+        width: 24px !important;
+        height: 24px !important;
+        background-color: #E64C4C !important;
+        border-radius: 50% !important;
+        margin-right: 12px !important;
+        margin-top: 4px !important;
+        flex-shrink: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        color: white !important;
+        font-weight: bold !important;
+        font-size: 14px !important;
+        border: 2px solid white !important;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.2) !important;
+      }
     </style>
 </head>
 <body class="warm-bg min-h-screen">
@@ -264,23 +299,24 @@
   <div class="container mx-auto px-6 py-6">
     <div class="flex items-center justify-between mb-4">
       <div class="flex items-center space-x-3">
-        <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
+        <img src="images/tech_sathi_logo (2).png" alt="Tech Sathi Logo" class="w-14 h-14 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="w-14 h-14 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg shrink-0" style="display:none;">
           <i class="fas fa-heart text-xl text-white"></i>
         </div>
         <div>
-          <h1 class="text-2xl" style="color: #de3163; font-family: 'Pacifico', cursive;" data-en="Tech Sathi" data-hi="??? ????" data-mr="??? ????">Tech Sathi</h1>
-          <p class="text-sm" style="color: #1D3557;" data-en="Easy Tech for Everyone" data-hi="???? ??? ???? ?????" data-mr="?????????? ???? ??????????">Easy Tech for Everyone</p>
+          <h1 class="text-2xl" style="color: #de3163; font-family: 'Pacifico', cursive;" data-en="Tech Sathi" data-hi="टेक साथी" data-mr="टेक साथी">Tech Sathi</h1>
+          <p class="text-sm" style="color: #1D3557;" data-en="Easy Tech for Everyone" data-hi="सभी के लिए आसान तकनीक" data-mr="प्रत्येकासाठी सुलभ तंत्रज्ञान">Easy Tech for Everyone</p>
         </div>
       </div>
     </div>
     
     <div class="flex items-center space-x-4">
-      <button onclick="window.history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
-        <i class="fas fa-arrow-left text-xl"></i>
-      </button>
+      <button onclick="goBack()" class="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 shadow-lg hover:shadow-xl" style="background-color: #1e40af; color: white;">
+            <i class="fas fa-arrow-left text-lg"></i>
+          </button>
       <div>
-        <h2 class="text-3xl font-bold" style="color: #1e3a8a;" data-en="How to Set Ringtone" data-hi="??????? ???? ??? ????" data-mr="??????? ??? ??? ?????">How to Set Ringtone</h2>
-        <p class="extra-large-text" style="color: #1D3557;" data-en="Personalize your phone with custom sounds" data-hi="???? ??? ?? ????? ???????? ?? ??? ???????? ????" data-mr="??????? ??????? ????? ??? ?????????? ???">Personalize your phone with custom sounds</p>
+        <h2 class="text-3xl font-bold" style="color: #1e3a8a;" data-en="How to Set Ringtone" data-hi="रिंगटोन कैसे सेट करें" data-mr="रिंगटोन कसे सेट करावे">How to Set Ringtone</h2>
+        <p class="extra-large-text" style="color: #1D3557;" data-en="Personalize your phone with custom sounds" data-hi="कस्टम ध्वनियों के साथ अपने फोन को निजीकृत करें" data-mr="सानुकूल ध्वनींसह आपला फोन वैयक्तिकृत करा">Personalize your phone with custom sounds</p>
       </div>
     </div>
   </div>
@@ -310,12 +346,16 @@
             data-mr="तुमच्या फोनची रिंगटोन वैयक्तिकृत करा">
           Personalize Your Phone Ringtone
         </h2>
-        <p class="extra-large-text text-gray-600"
+        <p class="extra-large-text text-gray-600 mb-6"
            data-en="Set a default ringtone that will play for all incoming calls. You can choose from built-in sounds or use your own custom sound file."
            data-hi="एक डिफ़ॉल्ट रिंगटोन सेट करें जो सभी आने वाली कॉल के लिए बजेगी। आप बिल्ट-इन ध्वनियों में से चुन सकते हैं या अपनी कस्टम साउंड फ़ाइल का उपयोग कर सकते हैं।"
            data-mr="सर्व येणाऱ्या कॉलसाठी वाजणारी एक डीफॉल्ट रिंगटोन सेट करा. तुम्ही अंतर्निहित ध्वनींमधून निवडू शकता किंवा तुमची स्वतःची कस्टम साउंड फाइल वापरू शकता.">
           Set a default ringtone that will play for all incoming calls. You can choose from built-in sounds or use your own custom sound file.
         </p>
+        <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center" onclick="speakIntro(this)">
+          <i class="fas fa-volume-up text-sm mr-2"></i>
+          <span data-en="Listen" data-hi="सुनें" data-mr="ऐका">Listen</span>
+        </button>
       </div>
     </div>
   </section>
@@ -347,7 +387,7 @@
                     data-mr="सेटिंग्ज उघडा">
                   Open Settings
                 </h3>
-                  <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto ml-2" onclick="toggleSpeakStep(0, this)">
+                  <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto ml-2" onclick="toggleSpeakStep(0, this)">
                     <i class="fas fa-volume-up text-sm mr-2"></i>
                     <span data-en="Click to Speak Step 1" data-hi="चरण 1 सनन क लए कलक कर" data-mr="पयर 1 ऐकणयसठ कलक कर">Click to Speak Step 1</span>
                   </button>
@@ -381,7 +421,7 @@
                     data-mr="साउंड आणि व्हायब्रेशनवर जा">
                   Go to Sound & Vibration
                 </h3>
-                  <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto ml-2" onclick="toggleSpeakStep(1, this)">
+                  <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto ml-2" onclick="toggleSpeakStep(1, this)">
                     <i class="fas fa-volume-up text-sm mr-2"></i>
                     <span data-en="Click to Speak Step 2" data-hi="चरण 2 सनन क लए कलक कर" data-mr="पयर 2 ऐकणयसठ कलक कर">Click to Speak Step 2</span>
                   </button>
@@ -415,7 +455,7 @@
                     data-mr="फोन रिंगटोन निवडा">
                   Select Phone Ringtone
                 </h3>
-                  <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto ml-2" onclick="toggleSpeakStep(2, this)">
+                  <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto ml-2" onclick="toggleSpeakStep(2, this)">
                     <i class="fas fa-volume-up text-sm mr-2"></i>
                     <span data-en="Click to Speak Step 3" data-hi="चरण 3 सनन क लए कलक कर" data-mr="पयर 3 ऐकणयसठ कलक कर">Click to Speak Step 3</span>
                   </button>
@@ -449,7 +489,7 @@
                     data-mr="तुमची रिंगटोन निवडा">
                   Choose Your Ringtone
                 </h3>
-                  <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto ml-2" onclick="toggleSpeakStep(3, this)">
+                  <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto ml-2" onclick="toggleSpeakStep(3, this)">
                     <i class="fas fa-volume-up text-sm mr-2"></i>
                     <span data-en="Click to Speak Step 4" data-hi="चरण 4 सनन क लए कलक कर" data-mr="पयर 4 ऐकणयसठ कलक कर">Click to Speak Step 4</span>
                   </button>
@@ -483,7 +523,7 @@
                     data-mr="कस्टम रिंगटोन जोडा (पर्यायी)">
                   Add Custom Ringtone (Optional)
                 </h3>
-                  <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto ml-2" onclick="toggleSpeakStep(4, this)">
+                  <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto ml-2" onclick="toggleSpeakStep(4, this)">
                     <i class="fas fa-volume-up text-sm mr-2"></i>
                     <span data-en="Click to Speak Step 5" data-hi="चरण 5 सनन क लए कलक कर" data-mr="पयर 5 ऐकणयसठ कलक कर">Click to Speak Step 5</span>
                   </button>
@@ -517,7 +557,7 @@
                     data-mr="तुमची निवड जतन करा">
                   Save Your Choice
                 </h3>
-                  <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto ml-2" onclick="toggleSpeakStep(5, this)">
+                  <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center w-full md:w-auto ml-2" onclick="toggleSpeakStep(5, this)">
                     <i class="fas fa-volume-up text-sm mr-2"></i>
                     <span data-en="Click to Speak Step 6" data-hi="चरण 6 सनन क लए कलक कर" data-mr="पयर 6 ऐकणयसठ कलक कर">Click to Speak Step 6</span>
                   </button>
@@ -548,25 +588,29 @@
           data-mr="उपयुक्त टिप्स">
         Helpful Tips
       </h3>
-      <ul class="list-disc list-inside space-y-3 extra-large-text text-gray-600 max-w-4xl mx-auto">
-        <li data-en="You can set different ringtones for different contacts by editing their contact information"
+      <ul class="space-y-3 extra-large-text text-gray-600 max-w-4xl mx-auto">
+        <li class="flex items-start" data-en="You can set different ringtones for different contacts by editing their contact information"
             data-hi="आप विभिन्न संपर्कों के लिए उनकी संपर्क जानकारी संपादित करके अलग-अलग रिंगटोन सेट कर सकते हैं"
             data-mr="तुम्ही वेगवेगळ्या संपर्कांसाठी त्यांची संपर्क माहिती संपादित करून भिन्न रिंगटोन सेट करू शकता">
+          <div style="width: 24px; height: 24px; background-color: #E64C4C; border-radius: 50%; margin-right: 12px; margin-top: 4px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 14px; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">1</div>
           You can set different ringtones for different contacts by editing their contact information
         </li>
-        <li data-en="If you have a dual SIM phone, you can set different ringtones for each SIM card"
+        <li class="flex items-start" data-en="If you have a dual SIM phone, you can set different ringtones for each SIM card"
             data-hi="यदि आपके पास ड्यूल सिम फोन है, तो आप प्रत्येक सिम कार्ड के लिए अलग रिंगटोन सेट कर सकते हैं"
             data-mr="जर तुमच्याकडे ड्युअल सिम फोन असेल, तर तुम्ही प्रत्येक सिम कार्डसाठी भिन्न रिंगटोन सेट करू शकता">
+          <div style="width: 24px; height: 24px; background-color: #E64C4C; border-radius: 50%; margin-right: 12px; margin-top: 4px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 14px; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">2</div>
           If you have a dual SIM phone, you can set different ringtones for each SIM card
         </li>
-        <li data-en="Choose a ringtone that's loud and clear enough for you to hear in different environments"
+        <li class="flex items-start" data-en="Choose a ringtone that's loud and clear enough for you to hear in different environments"
             data-hi="एक ऐसी रिंगटोन चुनें जो विभिन्न वातावरणों में सुनने के लिए पर्याप्त तेज और स्पष्ट हो"
             data-mr="वेगवेगळ्या वातावरणात ऐकण्यासाठी पुरेसा मोठा आणि स्पष्ट आवाज असलेली रिंगटोन निवडा">
+          <div style="width: 24px; height: 24px; background-color: #E64C4C; border-radius: 50%; margin-right: 12px; margin-top: 4px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 14px; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">3</div>
           Choose a ringtone that's loud and clear enough for you to hear in different environments
         </li>
-        <li data-en="Remember to also adjust your ringtone volume in the Sound settings if needed"
+        <li class="flex items-start" data-en="Remember to also adjust your ringtone volume in the Sound settings if needed"
             data-hi="यदि आवश्यक हो तो साउंड सेटिंग्स में अपने रिंगटोन वॉल्यूम को भी समायोजित करना याद रखें"
             data-mr="आवश्यक असल्यास साउंड सेटिंग्जमध्ये तुमचा रिंगटोन व्हॉल्यूम देखील समायोजित करण्याचे लक्षात ठेवा">
+          <div style="width: 24px; height: 24px; background-color: #E64C4C; border-radius: 50%; margin-right: 12px; margin-top: 4px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 14px; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">4</div>
           Remember to also adjust your ringtone volume in the Sound settings if needed
         </li>
       </ul>
@@ -878,7 +922,59 @@
       }, 6000);
     }
   }
-</script>
+  function speakIntro(button) {
+    if (synth.speaking) {
+      synth.cancel();
+      const icon = button.querySelector('i');
+      icon.classList.remove('fa-pause');
+      icon.classList.add('fa-volume-up');
+      return;
+    }
+
+    const titleElement = document.querySelector('h2[data-en="Personalize Your Phone Ringtone"]');
+    const descElement = document.querySelector('p.extra-large-text.text-gray-600');
+    const title = titleElement ? titleElement.textContent.trim() : '';
+    const description = descElement ? descElement.textContent.trim() : '';
+    const text = `${title}. ${description}`;
+    
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 0.8;
+    utterance.pitch = 1;
+    utterance.volume = 1;
+    
+    const icon = button.querySelector('i');
+    icon.classList.remove('fa-volume-up');
+    icon.classList.add('fa-pause');
+    
+    utterance.onend = () => {
+      icon.classList.remove('fa-pause');
+      icon.classList.add('fa-volume-up');
+    };
+    
+    utterance.onerror = (e) => {
+      console.error('Speech error:', e);
+      icon.classList.remove('fa-pause');
+      icon.classList.add('fa-volume-up');
+    };
+    
+    synth.speak(utterance);
+  }
+
+        // Robust back navigation
+        function goBack() {
+            try {
+                const url = new URL(document.referrer);
+                const sameOrigin = url.origin === window.location.origin;
+                if (document.referrer && sameOrigin) {
+                    window.history.back();
+                    return;
+                }
+            } catch (e) {
+                // ignore URL parsing errors
+            }
+            window.location.href = 'index.html';
+        }
+    </script>
 
 </body>
 </html>

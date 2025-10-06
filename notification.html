@@ -1,9 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>How to Mute Notifications - Tech Sathi</title>
+    <link rel="icon" type="image/png" href="images/tech_sathi_logo (2).png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -43,8 +44,17 @@
       }
       
       .voice-btn {
-        background: linear-gradient(135deg, #6a82fb, #fc5c7d);
+        background-color: #FAFA33;
+        color: #000;
         padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        transition: all 0.3s ease;
+        font-size: 0.875rem;
+      }
+
+      .voice-btn:hover {
+        background-color: #F0F020;
+        transform: scale(1.05);
       }
       
       .extra-large-text {
@@ -211,7 +221,8 @@
       <div class="container mx-auto px-6 py-6">
         <div class="flex items-center justify-between mb-4">
           <div class="flex items-center space-x-3">
-            <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
+            <img src="images/tech_sathi_logo (2).png" alt="Tech Sathi Logo" class="w-14 h-14 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="w-14 h-14 bg-gradient-to-br from-pink-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg shrink-0" style="display:none;">
               <i class="fas fa-heart text-xl text-white"></i>
             </div>
             <div>
@@ -222,8 +233,8 @@
         </div>
         
         <div class="flex items-center space-x-4">
-          <button onclick="window.history.back()" class="large-button bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-all duration-300">
-            <i class="fas fa-arrow-left text-xl"></i>
+          <button onclick="goBack()" class="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 shadow-lg hover:shadow-xl" style="background-color: #1e40af; color: white;">
+            <i class="fas fa-arrow-left text-lg"></i>
           </button>
           <div>
             <h2 class="text-3xl font-bold" style="color: #1e3a8a;" 
@@ -270,6 +281,10 @@
                        data-mr="खूप जास्त सूचना विचलित करणाऱ्या आणि त्रासदायक असू शकतात. विशिष्ट ॲप्सना सायलेंट कसे करायचे ते शिका जेणेकरून तुम्हाला फक्त महत्त्वाचे अलर्ट मिळतील. हे तुम्हाला लक्ष केंद्रित करण्यास आणि व्यत्यय कमी करण्यास मदत करेल.">
                         Too many notifications can be distracting and annoying. Learn how to silence specific apps so you only get alerts that matter to you. This will help you stay focused and reduce interruptions.
                     </p>
+                    <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center" onclick="speakIntro(this)">
+                      <i class="fas fa-volume-up text-sm mr-2"></i>
+                      <span data-en="Listen" data-hi="सुनें" data-mr="ऐका">Listen</span>
+                    </button>
                 </div>
             </div>
         </section>
@@ -291,15 +306,16 @@
                                 <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
                                     <span class="text-white font-bold text-lg md:text-xl">1</span>
                                 </div>
-                                <div class="flex items-center flex-wrap gap-2">
+                                <div class="flex items-center">
                                   <h3 class="text-lg md:text-xl font-bold text-gray-900"
                                       data-en="Open Settings"
                                       data-hi="सेटिंग्स खोलें"
                                       data-mr="सेटिंग्ज उघडा">
                                       Open Settings
                                   </h3>
-                                  <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center" onclick="toggleSpeakStep(1, this)" title="Speak this step">
-                                      <i class="fas fa-volume-up text-sm"></i>
+                                  <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center ml-2" onclick="toggleSpeakStep(1, this)">
+                                      <i class="fas fa-volume-up text-sm mr-2"></i>
+                                      <span data-en="Listen to Step 1" data-hi="चरण 1 सुनें" data-mr="पायरी 1 ऐका">Listen to Step 1</span>
                                   </button>
                                 </div>
                             </div>
@@ -323,15 +339,16 @@
                                 <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
                                     <span class="text-white font-bold text-lg md:text-xl">2</span>
                                 </div>
-                                <div class="flex items-center flex-wrap gap-2">
+                                <div class="flex items-center">
                                   <h3 class="text-lg md:text-xl font-bold text-gray-900"
                                       data-en="Go to Notifications"
                                       data-hi="सूचनाओं पर जाएं"
                                       data-mr="सूचनांवर जा">
                                       Go to Notifications
                                   </h3>
-                                  <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center" onclick="toggleSpeakStep(2, this)" title="Speak this step">
-                                      <i class="fas fa-volume-up text-sm"></i>
+                                  <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center ml-2" onclick="toggleSpeakStep(2, this)">
+                                      <i class="fas fa-volume-up text-sm mr-2"></i>
+                                      <span data-en="Listen to Step 2" data-hi="चरण 2 सुनें" data-mr="पायरी 2 ऐका">Listen to Step 2</span>
                                   </button>
                                 </div>
                             </div>
@@ -355,15 +372,16 @@
                                 <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
                                     <span class="text-white font-bold text-lg md:text-xl">3</span>
                                 </div>
-                                <div class="flex items-center flex-wrap gap-2">
+                                <div class="flex items-center">
                                   <h3 class="text-lg md:text-xl font-bold text-gray-900"
                                       data-en="Find Your App"
                                       data-hi="अपना ऐप ढूंढें"
                                       data-mr="तुमचे ॲप शोधा">
                                       Find Your App
                                   </h3>
-                                  <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center" onclick="toggleSpeakStep(3, this)" title="Speak this step">
-                                      <i class="fas fa-volume-up text-sm"></i>
+                                  <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center ml-2" onclick="toggleSpeakStep(3, this)">
+                                      <i class="fas fa-volume-up text-sm mr-2"></i>
+                                      <span data-en="Listen to Step 3" data-hi="चरण 3 सुनें" data-mr="पायरी 3 ऐका">Listen to Step 3</span>
                                   </button>
                                 </div>
                             </div>
@@ -387,15 +405,16 @@
                                 <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
                                     <span class="text-white font-bold text-lg md:text-xl">4</span>
                                 </div>
-                                 <div class="flex items-center flex-wrap gap-2">
+                                 <div class="flex items-center">
                                   <h3 class="text-lg md:text-xl font-bold text-gray-900"
                                       data-en="Open App Notifications"
                                       data-hi="ऐप सूचनाएं खोलें"
                                       data-mr="ॲप सूचना उघडा">
                                       Open App Notifications
                                   </h3>
-                                   <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center" onclick="toggleSpeakStep(4, this)" title="Speak this step">
-                                      <i class="fas fa-volume-up text-sm"></i>
+                                   <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center ml-2" onclick="toggleSpeakStep(4, this)">
+                                      <i class="fas fa-volume-up text-sm mr-2"></i>
+                                      <span data-en="Listen to Step 4" data-hi="चरण 4 सुनें" data-mr="पायरी 4 ऐका">Listen to Step 4</span>
                                   </button>
                                 </div>
                             </div>
@@ -419,15 +438,16 @@
                                 <div class="step-number rounded-full flex items-center justify-center mr-4" style="background-color: #6082B6;">
                                     <span class="text-white font-bold text-lg md:text-xl">5</span>
                                 </div>
-                                <div class="flex items-center flex-wrap gap-2">
+                                <div class="flex items-center">
                                   <h3 class="text-lg md:text-xl font-bold text-gray-900"
                                       data-en="Turn Off Notifications"
                                       data-hi="सूचनाएं बंद करें"
                                       data-mr="सूचना बंद करा">
                                       Turn Off Notifications
                                   </h3>
-                                  <button class="voice-btn text-white rounded-full shadow-lg inline-flex items-center justify-center" onclick="toggleSpeakStep(5, this)" title="Speak this step">
-                                      <i class="fas fa-volume-up text-sm"></i>
+                                  <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center ml-2" onclick="toggleSpeakStep(5, this)">
+                                      <i class="fas fa-volume-up text-sm mr-2"></i>
+                                      <span data-en="Listen to Step 5" data-hi="चरण 5 सुनें" data-mr="पायरी 5 ऐका">Listen to Step 5</span>
                                   </button>
                                 </div>
                             </div>
@@ -449,12 +469,18 @@
 
         <section class="mb-12">
             <div class="warm-card p-6 md:p-8 animate-in">
-                <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-4 text-center"
-                    data-en="Helpful Tips"
-                    data-hi="सहायक सुझाव"
-                    data-mr="उपयुक्त टिप्स">
-                    Helpful Tips
-                </h3>
+                <div class="flex items-center justify-center mb-4">
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-900"
+                        data-en="Helpful Tips"
+                        data-hi="सहायक सुझाव"
+                        data-mr="उपयुक्त टिप्स">
+                        Helpful Tips
+                    </h3>
+                    <button class="voice-btn text-black rounded-full shadow-lg inline-flex items-center justify-center ml-2" onclick="toggleSpeakTips(this)">
+                        <i class="fas fa-volume-up text-sm mr-2"></i>
+                        <span data-en="Listen to Tips" data-hi="टिप्स सुनें" data-mr="टिपा ऐका">Listen to Tips</span>
+                    </button>
+                </div>
                 <ul class="list-disc list-inside space-y-3 extra-large-text text-gray-600 max-w-4xl mx-auto">
                     <li data-en="Don't turn off notifications for important apps like messaging, phone calls, or banking apps"
                         data-hi="मैसेजिंग, फोन कॉल या बैंकिंग ऐप्स जैसे महत्वपूर्ण ऐप्स के लिए सूचनाएं बंद न करें"
@@ -666,6 +692,93 @@
         document.addEventListener('DOMContentLoaded', applyLanguage);
         window.addEventListener('load', applyLanguage);
         applyLanguage();
+
+        function toggleSpeakTips(button) {
+            if (synth.speaking) {
+                synth.cancel();
+                const icon = button.querySelector('i');
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-volume-up');
+                return;
+            }
+
+            const savedLanguage = localStorage.getItem('techSathiLanguage') || 'en';
+            const tipsText = `Helpful Tips. Don't turn off notifications for important apps like messaging, phone calls, or banking apps. You can always turn notifications back on if you change your mind later. Some apps let you customize notification sounds, so you can use different tones for different apps. Consider using 'Do Not Disturb' mode during sleep or important activities to silence all notifications temporarily.`;
+            const utterance = new SpeechSynthesisUtterance(tipsText);
+            utterance.voice = getVoice(savedLanguage);
+            utterance.lang = utterance.voice ? utterance.voice.lang : savedLanguage;
+            utterance.rate = 0.8;
+            
+            const icon = button.querySelector('i');
+            icon.classList.remove('fa-volume-up');
+            icon.classList.add('fa-pause');
+            
+            utterance.onend = () => {
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-volume-up');
+            };
+            
+            utterance.onerror = (e) => {
+                console.error('Speech error:', e);
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-volume-up');
+            };
+            
+            synth.speak(utterance);
+        }
+
+        function speakIntro(button) {
+            if (synth.speaking) {
+                synth.cancel();
+                const icon = button.querySelector('i');
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-volume-up');
+                return;
+            }
+
+            const titleElement = document.querySelector('h2[data-en="Control Your Notifications"]');
+            const descElement = document.querySelector('p.extra-large-text.max-w-4xl');
+            const title = titleElement ? titleElement.textContent.trim() : '';
+            const description = descElement ? descElement.textContent.trim() : '';
+            const text = `${title}. ${description}`;
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.8;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            const icon = button.querySelector('i');
+            icon.classList.remove('fa-volume-up');
+            icon.classList.add('fa-pause');
+            
+            utterance.onend = () => {
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-volume-up');
+            };
+            
+            utterance.onerror = (e) => {
+                console.error('Speech error:', e);
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-volume-up');
+            };
+            
+            synth.speak(utterance);
+        }
+    
+        // Robust back navigation
+        function goBack() {
+            try {
+                const url = new URL(document.referrer);
+                const sameOrigin = url.origin === window.location.origin;
+                if (document.referrer && sameOrigin) {
+                    window.history.back();
+                    return;
+                }
+            } catch (e) {
+                // ignore URL parsing errors
+            }
+            window.location.href = 'index.html';
+        }
     </script>
 </body>
 </html>
